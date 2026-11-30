@@ -69,3 +69,15 @@ describe("bootstrap", () => {
     });
   });
 });
+
+describe("adversarial filter", async () => {
+  const { classify } = await import("./filter.ts");
+  it("drops items every model gets right, keeps disagreements, flags all-wrong", () => {
+    expect(classify([1, 1])).toBe("easy");
+    expect(classify([1, 0])).toBe("keep");
+    expect(classify([1, 0.5])).toBe("keep");
+    expect(classify([0, 0])).toBe("check");
+    expect(classify([null, null])).toBe("check");
+    expect(classify([1, null])).toBe("easy");
+  });
+});

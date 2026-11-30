@@ -5,7 +5,8 @@ import { parseArgs } from "node:util";
 import { type ModelEntry, ModelRegistry, RunResult, type Split } from "@tugabench/core";
 import { CachedClient } from "./cache.ts";
 import { type ChatClient, MockClient, OpenAICompatibleClient, RateLimiter } from "./client.ts";
-import { DatasetError, loadTasks } from "./datasets.ts";
+import { DatasetError, loadTasks, readJsonl } from "./datasets.ts";
+import { filterRows } from "./filter.ts";
 import {
   agreement,
   buildSample,
@@ -28,6 +29,8 @@ Usage:
   tugabench judge-sample --out <dir> [--n 120] [--version v]
                                          Export a blind sample of judge decisions for human grading
   tugabench judge-agreement <dir>        Compare the filled-in human grades with the judge
+  tugabench filter <candidates.jsonl> --task <id> --models a,b --out <dir> [--judge j] [--epochs 2]
+                                         Keep only candidates that at least one model gets wrong
 
 Run options:
   --model <id>[,<id>]   Model id(s) from models.json (required); several run one after another
@@ -285,6 +288,92 @@ function cmdPublish(args: string[]) {
   console.log(`redacted ${redacted} held-out item results in ${file}`);
 }
 
+async function cmdFilter(args: string[]) {
+  const { values, positionals } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: {
+      task: { type: "string" },
+      models: { type: "string" },
+      judge: { type: "string" },
+      out: { type: "string" },
+      epochs: { type: "string", default: "2" },
+      temperature: { type: "string", default: "0.7" },
+      concurrency: { type: "string", default: "8" },
+      rpm: { type: "string", default: process.env.TUGABENCH_RPM ?? "50" },
+      mock: { type: "boolean", default: false },
+    },
+  });
+  const file = positionals[0];
+  if (!file || !values.task || !values.models || !values.out) {
+    throw new Error(
+      "usage: tugabench filter <candidates.jsonl> --task <id> --models a,b --out <dir>",
+    );
+  }
+  const def = loadTasks(ROOT).find((t) => t.def.id === values.task)?.def;
+  if (!def) throw new Error(`Unknown task: ${values.task}`);
+  const items = readJsonl(resolve(file), def.id, "dev");
+  const existing = new Set(
+    loadTasks(ROOT)
+      .find((t) => t.def.id === def.id)
+      ?.items.map((i) => i.id),
+  );
+  const clash = items.filter((i) => existing.has(i.id)).map((i) => i.id);
+  if (clash.length) throw new Error(`Ids already in ${def.id}: ${clash.join(", ")}`);
+
+  const models = loadModels();
+  const runModels = values.models.split(",").map((id) => findModel(models, id.trim()));
+  const judgeModel = values.judge ? findModel(models, values.judge) : null;
+  const cacheDir = join(ROOT, ".cache");
+  const ns = values.mock ? "mock" : (process.env.TUGABENCH_BASE_URL ?? "");
+  const limiters = new Map<string, RateLimiter>();
+  const rpm = Number(values.rpm);
+  const client = new CachedClient(
+    makeClient(values.mock, false, limiters, rpm),
+    cacheDir,
+    `model:${ns}`,
+  );
+  const judgeClient = judgeModel
+    ? new CachedClient(makeClient(values.mock, true, limiters, rpm), cacheDir, `judge:${ns}`)
+    : null;
+
+  const runs: RunResult[] = [];
+  for (const model of runModels) {
+    runs.push(
+      await runBenchmark({
+        model,
+        client,
+        judge: judgeModel && judgeClient ? { model: judgeModel, client: judgeClient } : null,
+        tasks: [{ def, items }],
+        splits: ["dev"],
+        includeDrafts: true,
+        epochs: Number(values.epochs),
+        temperature: Number(values.temperature),
+        concurrency: Number(values.concurrency),
+        onProgress: (done, total) => {
+          if (done === total || done % 50 === 0) console.error(`${model.id}: ${done}/${total}`);
+        },
+      }),
+    );
+  }
+
+  const rows = filterRows(runs);
+  const verdict = new Map(rows.map((r) => [r.itemId, r.verdict]));
+  mkdirSync(values.out, { recursive: true });
+  const lines = readFileSync(resolve(file), "utf8")
+    .split("\n")
+    .filter((l) => l.trim() && !l.trim().startsWith("//") && !l.includes('"canary"'));
+  for (const v of ["keep", "check", "easy"] as const) {
+    const picked = lines.filter((l) => verdict.get((JSON.parse(l) as { id: string }).id) === v);
+    writeFileSync(join(values.out, `${v}.jsonl`), picked.map((l) => `${l}\n`).join(""));
+  }
+  writeFileSync(join(values.out, "report.json"), `${JSON.stringify(rows, null, 2)}\n`);
+  const count = (v: string) => rows.filter((r) => r.verdict === v).length;
+  console.log(
+    `keep=${count("keep")}  check=${count("check")}  easy=${count("easy")}  (of ${rows.length}); wrote ${values.out}`,
+  );
+}
+
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
   switch (cmd) {
@@ -301,6 +390,8 @@ async function main() {
       return cmdJudgeAgreement(rest);
     case "publish":
       return cmdPublish(rest);
+    case "filter":
+      return cmdFilter(rest);
     default:
       console.log(HELP);
       if (cmd && cmd !== "help" && cmd !== "--help") process.exitCode = 1;

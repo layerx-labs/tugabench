@@ -8,6 +8,30 @@
       "openWeights": false
     },
     {
+      "id": "anthropic/claude-sonnet-5.5",
+      "displayName": "Claude Sonnet 5.5",
+      "provider": "Anthropic",
+      "openWeights": false
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "displayName": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "openWeights": false
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "displayName": "Gemini 4 Neon",
+      "provider": "Google",
+      "openWeights": false
+    },
+    {
+      "id": "mistralai/mistral-large-4-0",
+      "displayName": "Mistral Large 4",
+      "provider": "Mistral",
+      "openWeights": false
+    },
+    {
       "id": "openai/gpt-6-sol",
       "displayName": "GPT-6 Sol",
       "provider": "OpenAI",

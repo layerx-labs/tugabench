@@ -11,7 +11,7 @@ export const CANARY = "TUGABENCH CANARY 7f3c9a2e-5b1d-4e8a-9c6f-2d4b8e1a0c37";
 
 export class DatasetError extends Error {}
 
-function readJsonl(path: string, task: string, split: Split): LoadedItem[] {
+export function readJsonl(path: string, task: string, split: Split): LoadedItem[] {
   const out: LoadedItem[] = [];
   const lines = readFileSync(path, "utf8").split("\n");
   lines.forEach((line, i) => {

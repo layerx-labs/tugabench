@@ -84,6 +84,20 @@ cannot leak into training data. Only its scores are published (`tugabench publis
 Append a line to `datasets/<task>/items.jsonl` and run `npm run validate`. Each item needs a
 `source` and `licence`; time-sensitive facts need `asOf`. New items start as `draft`.
 
+To keep the benchmark from saturating, new questions can be filtered against strong models first
+(the SimpleQA method):
+
+```bash
+npm run tugabench -- filter candidates.jsonl --task pt-knowledge \
+  --models anthropic/claude-opus-5.5,openai/gpt-6.2-sol,google/gemini-4-neon \
+  --judge anthropic/claude-opus-5.5 --out filtered/
+```
+
+It writes `keep.jsonl` (at least one model wrong, at least one right), `check.jsonl` (no model
+right: hard, or a wrong reference; a person must confirm it), `easy.jsonl` (all right; dropped)
+and `report.json` with every model's answer. Questions picked this way are biased against the
+filtering models, so use models from several labs.
+
 ## Licence
 
 Code: Apache-2.0. Data written by LayerX: CC-BY-4.0. Third-party sources are listed per item.
