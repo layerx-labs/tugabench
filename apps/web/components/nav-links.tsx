@@ -3,13 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export function NavLinks({ items }: { items: { href: string; label: string }[] }) {
+export function NavLinks({
+  items,
+  homeHref,
+  label,
+}: {
+  items: { href: string; label: string }[];
+  homeHref: string;
+  label: string;
+}) {
   const path = usePathname() ?? "/";
   const norm = (p: string) => (p.endsWith("/") ? p : `${p}/`);
   return (
-    <nav aria-label="Main" className="-mx-1 flex flex-wrap gap-1 text-sm">
+    <nav aria-label={label} className="-mx-1 flex flex-wrap gap-1 text-sm">
       {items.map((i) => {
-        const active = i.href === "/" ? norm(path) === "/" : norm(path).startsWith(i.href);
+        const active =
+          i.href === homeHref ? norm(path) === homeHref : norm(path).startsWith(i.href);
         return (
           <Link
             key={i.href}

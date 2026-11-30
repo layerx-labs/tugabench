@@ -1,52 +1,41 @@
 /**
- * UI strings. English only for now; add a `pt` dictionary with the same keys to localise.
- * Portuguese dataset text (questions, answers, categories) is shown as-is and never translated.
+ * Locales and UI strings. Portuguese (PT-PT) is the default and lives at unprefixed paths;
+ * English lives under /en/. Both dictionaries share one type (`Messages`, derived from `en`),
+ * so a missing or extra key in `pt` fails `tsc`.
+ *
+ * Dataset text (questions, answers, rubric criteria, category ids) is Portuguese and is shown
+ * as-is; it is never translated.
  */
-const en = {
-  siteName: "TugaBench",
-  tagline: "How well AI models handle European Portuguese and Portugal.",
-  nav: {
-    leaderboard: "Leaderboard",
-    compare: "Compare",
-    charts: "Charts",
-    tasks: "Tasks",
-    methodology: "Methodology",
-  },
-  footer: {
-    by: "TugaBench by LayerX",
-    version: "Benchmark version",
-    github: "GitHub (coming soon)",
-  },
-  fixtures: {
-    title: "Fake data.",
-    body: "No benchmark results have been published yet. Everything on this site is generated fixture data for previewing the design — scores, outputs and costs are invented.",
-  },
-  drafts: "Includes draft items — not an official score.",
-  common: {
-    version: "Version",
-    model: "Model",
-    overall: "Overall",
-    score: "Score",
-    ci: "95% CI",
-    cost: "Cost / run",
-    latency: "Latency p50",
-    openWeights: "Open weights",
-    provider: "Provider",
-    rank: "#",
-    items: "items",
-    all: "All",
-    category: "Category",
-    hidden: "Hidden (held-out split)",
-  },
-  leaderboard: {
-    title: "Leaderboard",
-    intro:
-      "Overall score is the mean of task scores. Bars show 95% bootstrap confidence intervals; overlapping intervals mean the difference is not conclusive.",
-    filterTask: "Rank by",
-    onlyOpen: "Open weights only",
-    chartTitle: "Overall score",
-  },
-} as const;
+import { en, type Messages } from "./messages/en";
+import { pt } from "./messages/pt";
 
-export type Messages = typeof en;
-export const t: Messages = en;
+export type { Messages };
+
+export const LOCALES = ["pt", "en"] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = "pt";
+
+/** Value for `<html lang>` and `hreflang`. */
+export const HTML_LANG: Record<Locale, string> = { pt: "pt-PT", en: "en" };
+
+const MESSAGES: Record<Locale, Messages> = { pt, en };
+
+export function getMessages(locale: Locale): Messages {
+  return MESSAGES[locale];
+}
+
+/** Path for a locale: `/compare/` → `/compare/` (pt) or `/en/compare/` (en). `path` starts with "/". */
+export function localePath(locale: Locale, path: string): string {
+  return locale === DEFAULT_LOCALE ? path : `/${locale}${path}`;
+}
+
+/** Locale-neutral path for a pathname from either tree: `/en/compare/` → `/compare/`. */
+export function stripLocale(pathname: string): string {
+  const p = pathname.endsWith("/") ? pathname : `${pathname}/`;
+  for (const l of LOCALES) {
+    if (l !== DEFAULT_LOCALE && (p === `/${l}/` || p.startsWith(`/${l}/`))) {
+      return p.slice(l.length + 1);
+    }
+  }
+  return p;
+}

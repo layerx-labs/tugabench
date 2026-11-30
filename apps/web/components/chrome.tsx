@@ -1,9 +1,18 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { t } from "@/lib/i18n";
+import { getMessages, type Locale, localePath } from "@/lib/i18n";
+import { LanguageSwitcher } from "./language-switcher";
 import { NavLinks } from "./nav-links";
 
-export function SiteHeader() {
+export function SiteHeader({
+  locale,
+  showLanguageSwitcher = true,
+}: {
+  locale: Locale;
+  showLanguageSwitcher?: boolean;
+}) {
+  const t = getMessages(locale);
+  const href = (p: string) => localePath(locale, p);
   return (
     <header className="border-b border-line bg-surface">
       <div aria-hidden="true" className="flex h-1">
@@ -11,27 +20,37 @@ export function SiteHeader() {
         <span className="flex-1 bg-accent-red" />
       </div>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-        <Link href="/" className="flex items-baseline gap-2 font-semibold tracking-tight">
+        <Link href={href("/")} className="flex items-baseline gap-2 font-semibold tracking-tight">
           <span className="text-lg">
             Tuga<span className="text-accent">Bench</span>
           </span>
           <span className="hidden text-xs font-normal text-muted sm:inline">PT-PT</span>
         </Link>
         <NavLinks
+          label={t.nav.label}
+          homeHref={href("/")}
           items={[
-            { href: "/", label: t.nav.leaderboard },
-            { href: "/compare/", label: t.nav.compare },
-            { href: "/charts/", label: t.nav.charts },
-            { href: "/tasks/", label: t.nav.tasks },
-            { href: "/methodology/", label: t.nav.methodology },
+            { href: href("/"), label: t.nav.leaderboard },
+            { href: href("/compare/"), label: t.nav.compare },
+            { href: href("/charts/"), label: t.nav.charts },
+            { href: href("/tasks/"), label: t.nav.tasks },
+            { href: href("/methodology/"), label: t.nav.methodology },
           ]}
         />
+        {showLanguageSwitcher ? (
+          <LanguageSwitcher
+            locale={locale}
+            label={t.language.label}
+            names={{ pt: t.language.pt, en: t.language.en }}
+          />
+        ) : null}
       </div>
     </header>
   );
 }
 
-export function SiteFooter({ version }: { version: string | undefined }) {
+export function SiteFooter({ locale, version }: { locale: Locale; version: string | undefined }) {
+  const t = getMessages(locale);
   return (
     <footer className="mt-16 border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-xs text-muted">
@@ -48,7 +67,8 @@ export function SiteFooter({ version }: { version: string | undefined }) {
   );
 }
 
-export function FixtureBanner() {
+export function FixtureBanner({ locale }: { locale: Locale }) {
+  const t = getMessages(locale);
   return (
     <div className="border-b border-warn-line bg-warn-bg text-warn-fg">
       <p className="mx-auto max-w-6xl px-4 py-2 text-sm">
@@ -102,13 +122,14 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
   );
 }
 
-export function OpenWeightsBadge() {
+export function OpenWeightsBadge({ locale }: { locale: Locale }) {
+  const t = getMessages(locale);
   return (
     <span
       className="inline-flex items-center rounded border border-accent/40 bg-accent-soft px-1.5 py-px text-[10px] font-medium uppercase tracking-wide text-accent"
-      title="Open weights"
+      title={t.common.openWeights}
     >
-      Open
+      {t.common.openBadge}
     </span>
   );
 }
@@ -123,10 +144,10 @@ export function ModelDot({ color }: { color: string }) {
   );
 }
 
-export function DraftNote() {
+export function DraftNote({ locale }: { locale: Locale }) {
   return (
     <span className="rounded border border-warn-line bg-warn-bg px-1.5 py-px text-[11px] text-warn-fg">
-      {t.drafts}
+      {getMessages(locale).drafts}
     </span>
   );
 }

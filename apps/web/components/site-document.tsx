@@ -1,18 +1,8 @@
-import type { Metadata } from "next";
 import PlausibleProvider from "next-plausible";
 import type { ReactNode } from "react";
 import { FixtureBanner, SiteFooter, SiteHeader } from "@/components/chrome";
 import { getLatestVersion, loadRuns } from "@/lib/data";
-import { t } from "@/lib/i18n";
-import "./globals.css";
-
-export const metadata: Metadata = {
-  title: {
-    default: `${t.siteName} — European Portuguese AI benchmark`,
-    template: "%s · TugaBench",
-  },
-  description: t.tagline,
-};
+import { getMessages, HTML_LANG, type Locale } from "@/lib/i18n";
 
 // Self-hosted Plausible, configured like the other LayerX sites. NEXT_PUBLIC_* values are read at
 // build time (the site is a static export), so on Railway they must be set before the build.
@@ -28,11 +18,24 @@ const plausibleSrc = PLAUSIBLE_CUSTOM_DOMAIN
     }`
   : null;
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+/**
+ * The whole HTML document (html/head/body, analytics, header, footer) for one locale. Each root
+ * layout (PT in `app/(pt)`, EN in `app/en`) and the global 404 render this.
+ */
+export function SiteDocument({
+  locale,
+  children,
+  showLanguageSwitcher = true,
+}: {
+  locale: Locale;
+  children: ReactNode;
+  showLanguageSwitcher?: boolean;
+}) {
   const { usingFixtures } = loadRuns();
   const latest = getLatestVersion();
+  const t = getMessages(locale);
   return (
-    <html lang="en">
+    <html lang={HTML_LANG[locale]}>
       <head>
         {plausibleSrc ? (
           <PlausibleProvider
@@ -49,14 +52,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-surface focus:px-3 focus:py-2"
         >
-          Skip to content
+          {t.skipToContent}
         </a>
-        <SiteHeader />
-        {usingFixtures ? <FixtureBanner /> : null}
+        <SiteHeader locale={locale} showLanguageSwitcher={showLanguageSwitcher} />
+        {usingFixtures ? <FixtureBanner locale={locale} /> : null}
         <main id="main" className="mx-auto max-w-6xl px-4 py-8">
           {children}
         </main>
-        <SiteFooter version={latest?.version} />
+        <SiteFooter locale={locale} version={latest?.version} />
       </body>
     </html>
   );

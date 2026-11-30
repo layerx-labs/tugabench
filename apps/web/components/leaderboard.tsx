@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { type ReactNode, useMemo, useState } from "react";
 import { useAnalytics } from "@/lib/analytics";
-import { ciHalf, pct, seconds, seriesColor, usd } from "@/lib/format";
-import { t } from "@/lib/i18n";
+import { fmt, seriesColor } from "@/lib/format";
+import { getMessages, type Locale, localePath } from "@/lib/i18n";
 import { taskInfo } from "@/lib/tasks";
 import type { ModelRow, VersionData } from "@/lib/types";
 import { CiBar, HBarChart } from "./charts";
 import { DraftNote, ModelDot, OpenWeightsBadge } from "./chrome";
+import { Rich } from "./rich";
 import { useVersion, VersionSelect } from "./version";
 
 type SortKey = "score" | "name" | "cost" | "latency" | `task:${string}`;
@@ -59,7 +60,9 @@ function SortTh({
   );
 }
 
-export function Leaderboard({ versions }: { versions: VersionData[] }) {
+export function Leaderboard({ locale, versions }: { locale: Locale; versions: VersionData[] }) {
+  const t = getMessages(locale);
+  const f = fmt(locale);
   const [data, setVersion] = useVersion(versions);
   const [rankBy, setRankBy] = useState("overall");
   const track = useAnalytics();
@@ -95,7 +98,7 @@ export function Leaderboard({ versions }: { versions: VersionData[] }) {
     });
   }, [filtered, sort, effectiveRankBy]);
 
-  if (!data) return <p className="text-muted">No results yet.</p>;
+  if (!data) return <p className="text-muted">{t.common.noResults}</p>;
 
   const toggleSort = (key: SortKey) => {
     track("LeaderboardSort", { props: { column: key } });
@@ -107,13 +110,18 @@ export function Leaderboard({ versions }: { versions: VersionData[] }) {
   };
 
   const rankLabel =
-    effectiveRankBy === "overall" ? t.common.overall : taskInfo(effectiveRankBy).name;
+    effectiveRankBy === "overall" ? t.common.overall : taskInfo(effectiveRankBy, locale).name;
   const anyDrafts = data.rows.some((r) => r.includesDrafts);
 
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-line bg-surface px-3 py-2">
-        <VersionSelect versions={versions} value={data.version} onChange={setVersion} />
+        <VersionSelect
+          locale={locale}
+          versions={versions}
+          value={data.version}
+          onChange={setVersion}
+        />
         <label className="flex items-center gap-2 text-xs text-muted">
           {t.leaderboard.filterTask}
           <select
@@ -128,7 +136,7 @@ export function Leaderboard({ versions }: { versions: VersionData[] }) {
             <option value="overall">{t.common.overall}</option>
             {tasks.map((task) => (
               <option key={task} value={task}>
-                {taskInfo(task).name}
+                {taskInfo(task, locale).name}
               </option>
             ))}
           </select>
@@ -145,15 +153,16 @@ export function Leaderboard({ versions }: { versions: VersionData[] }) {
           />
           {t.leaderboard.onlyOpen}
         </label>
-        {anyDrafts ? <DraftNote /> : null}
+        {anyDrafts ? <DraftNote locale={locale} /> : null}
       </div>
 
       <section className="mb-8 rounded-lg border border-line bg-surface p-4">
         <h2 className="mb-2 text-sm font-semibold">
-          {rankLabel} <span className="font-normal text-muted">· 95% CI</span>
+          {rankLabel} <span className="font-normal text-muted">· {t.common.ci}</span>
         </h2>
         <HBarChart
-          title={`${rankLabel} score by model`}
+          locale={locale}
+          title={t.leaderboard.chartTitle(rankLabel)}
           data={ranked.flatMap((r) => {
             const m = scoreOf(r, effectiveRankBy);
             return m
@@ -177,13 +186,13 @@ export function Leaderboard({ versions }: { versions: VersionData[] }) {
           <thead className="border-b border-line bg-surface-2 text-left text-xs text-muted">
             <tr>
               <th scope="col" className="w-10 px-3 py-2 text-right font-medium">
-                {t.common.rank}
+                {t.common.rankHeader}
               </th>
               <SortTh sort={sort} onSort={toggleSort} k="name">
                 {t.common.model}
               </SortTh>
               <SortTh sort={sort} onSort={toggleSort} k="score">
-                {rankLabel} <span className="font-normal">± CI</span>
+                {rankLabel} <span className="font-normal">± {t.common.ciShort}</span>
               </SortTh>
               {tasks.map((task) => (
                 <SortTh
@@ -193,7 +202,7 @@ export function Leaderboard({ versions }: { versions: VersionData[] }) {
                   k={`task:${task}`}
                   className="text-right"
                 >
-                  <span title={taskInfo(task).name}>{taskInfo(task).short}</span>
+                  <span title={taskInfo(task, locale).name}>{taskInfo(task, locale).short}</span>
                 </SortTh>
               ))}
               <SortTh sort={sort} onSort={toggleSort} k="cost" className="text-right">
@@ -215,10 +224,13 @@ export function Leaderboard({ versions }: { versions: VersionData[] }) {
                   <td className="px-3 py-2">
                     <div className="flex items-center gap-2">
                       <ModelDot color={seriesColor(r.colorSlot)} />
-                      <Link href={`/models/${r.slug}/`} className="font-medium hover:underline">
+                      <Link
+                        href={localePath(locale, `/models/${r.slug}/`)}
+                        className="font-medium hover:underline"
+                      >
                         {r.displayName}
                       </Link>
-                      {r.openWeights ? <OpenWeightsBadge /> : null}
+                      {r.openWeights ? <OpenWeightsBadge locale={locale} /> : null}
                     </div>
                     <div className="pl-[18px] text-xs text-muted">{r.provider}</div>
                   </td>
@@ -226,8 +238,8 @@ export function Leaderboard({ versions }: { versions: VersionData[] }) {
                     {m ? (
                       <div className="flex items-center gap-3">
                         <span className="w-24 whitespace-nowrap tabular-nums">
-                          <span className="font-semibold">{pct(m.score)}</span>{" "}
-                          <span className="text-xs text-muted">{ciHalf(m.ciLow, m.ciHigh)}</span>
+                          <span className="font-semibold">{f.pct(m.score)}</span>{" "}
+                          <span className="text-xs text-muted">{f.ciHalf(m.ciLow, m.ciHigh)}</span>
                         </span>
                         <CiBar
                           score={m.score}
@@ -248,16 +260,22 @@ export function Leaderboard({ versions }: { versions: VersionData[] }) {
                         className={`px-3 py-2 text-right tabular-nums ${task === effectiveRankBy ? "font-semibold" : ""}`}
                         title={
                           cell
-                            ? `${taskInfo(task).name}: ${pct(cell.metric.score)} (95% CI ${pct(cell.metric.ciLow)}–${pct(cell.metric.ciHigh)}, n=${cell.metric.n})`
+                            ? t.common.cellTitle(
+                                taskInfo(task, locale).name,
+                                f.pct(cell.metric.score),
+                                f.pct(cell.metric.ciLow),
+                                f.pct(cell.metric.ciHigh),
+                                cell.metric.n,
+                              )
                             : undefined
                         }
                       >
-                        {cell ? pct(cell.metric.score) : "–"}
+                        {cell ? f.pct(cell.metric.score) : "–"}
                       </td>
                     );
                   })}
-                  <td className="px-3 py-2 text-right tabular-nums">{usd(r.costUsd)}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{seconds(r.latencyP50Ms)}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{f.usd(r.costUsd)}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{f.seconds(r.latencyP50Ms)}</td>
                 </tr>
               );
             })}
@@ -265,9 +283,10 @@ export function Leaderboard({ versions }: { versions: VersionData[] }) {
         </table>
       </div>
       <p className="mt-2 text-xs text-muted">
-        Scores are 0–100. Cost is the model&apos;s token cost for one full run of version{" "}
-        <span className="font-mono">{data.version}</span> (all tasks × {data.rows[0]?.epochs ?? "?"}{" "}
-        epochs), judge excluded. Latency is the median per-request time.
+        <Rich
+          code="mono"
+          text={t.leaderboard.footnote(data.version, String(data.rows[0]?.epochs ?? "?"))}
+        />
       </p>
     </div>
   );

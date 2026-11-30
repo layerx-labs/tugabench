@@ -12,20 +12,22 @@ import {
   Section,
 } from "@/components/chrome";
 import { allModelSlugs, getModelRun, getQuestions } from "@/lib/data";
-import { ciHalf, isoDate, pct, seconds, seriesColor, usd } from "@/lib/format";
+import { fmt, isoDate, seriesColor } from "@/lib/format";
+import { getMessages, type Locale, localePath } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
 import { categoryLabel, taskInfo } from "@/lib/tasks";
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
+export function modelStaticParams() {
   return allModelSlugs().map((id) => ({ id }));
 }
 
-type Props = { params: Promise<{ id: string }> };
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  return { title: getModelRun(id)?.run.model.displayName ?? "Model" };
+export function modelMetadata(locale: Locale, id: string): Metadata {
+  const t = getMessages(locale);
+  const name = getModelRun(id)?.run.model.displayName;
+  return pageMetadata(locale, `/models/${id}/`, {
+    title: name ?? t.model.fallbackTitle,
+    description: name ? t.model.metaDescription(name) : undefined,
+  });
 }
 
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
@@ -38,14 +40,10 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
   );
 }
 
-const EXTRA_LABELS: Record<string, string> = {
-  attempted: "Attempted",
-  notAttempted: "Not attempted",
-  accuracyGivenAttempted: "Accuracy when attempted",
-};
-
-export default async function ModelPage({ params }: Props) {
-  const { id } = await params;
+export function ModelPage({ locale, id }: { locale: Locale; id: string }) {
+  const t = getMessages(locale);
+  const f = fmt(locale);
+  const extraLabels = t.extras as Record<string, { long: string } | undefined>;
   const found = getModelRun(id);
   if (!found) notFound();
   const { run, version } = found;
@@ -89,15 +87,15 @@ export default async function ModelPage({ params }: Props) {
     <>
       <PageHeader
         kicker={
-          <Link href="/" className="hover:underline">
-            ← Leaderboard
+          <Link href={localePath(locale, "/")} className="hover:underline">
+            ← {t.model.back}
           </Link>
         }
         title={
           <span className="flex flex-wrap items-center gap-2">
             <ModelDot color={color} />
             {row.displayName}
-            {row.openWeights ? <OpenWeightsBadge /> : null}
+            {row.openWeights ? <OpenWeightsBadge locale={locale} /> : null}
           </span>
         }
       >
@@ -105,65 +103,71 @@ export default async function ModelPage({ params }: Props) {
           {row.provider} · <span className="font-mono">{row.id}</span>
         </p>
         <p className="mt-1">
-          Benchmark <span className="font-mono">{version.version}</span> · run{" "}
-          <span className="font-mono">{row.runId}</span> · {isoDate(row.finishedAt)} · temperature{" "}
-          {row.temperature} · {row.epochs} epochs
+          Benchmark <span className="font-mono">{version.version}</span> · {t.model.run}{" "}
+          <span className="font-mono">{row.runId}</span> · {isoDate(row.finishedAt)} ·{" "}
+          {t.model.temperature} {f.plain(row.temperature)} · {t.model.epochs(row.epochs)}
           {row.judge ? (
             <>
               {" "}
-              · judge <span className="font-mono">{row.judge.model}</span> (
+              · {t.model.judge} <span className="font-mono">{row.judge.model}</span> (
               {row.judge.promptVersion})
             </>
           ) : null}
         </p>
         {row.includesDrafts ? (
           <p className="mt-2">
-            <DraftNote />
+            <DraftNote locale={locale} />
           </p>
         ) : null}
       </PageHeader>
 
       <div className="mb-10 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat
-          label="Overall"
-          value={pct(row.overall.score)}
-          sub={`${ciHalf(row.overall.ciLow, row.overall.ciHigh)} · rank ${rank} of ${version.rows.length}`}
+          label={t.common.overall}
+          value={f.pct(row.overall.score)}
+          sub={`${f.ciHalf(row.overall.ciLow, row.overall.ciHigh)} · ${t.model.rankOf(rank, version.rows.length)}`}
         />
         <Stat
-          label="Cost per full run"
-          value={usd(row.costUsd)}
-          sub={row.judgeCostUsd !== null ? `+ ${usd(row.judgeCostUsd)} judge` : undefined}
+          label={t.model.costPerRun}
+          value={f.usd(row.costUsd)}
+          sub={row.judgeCostUsd !== null ? t.model.judgeCost(f.usd(row.judgeCostUsd)) : undefined}
         />
-        <Stat label="Latency p50" value={seconds(row.latencyP50Ms)} sub="per request" />
         <Stat
-          label="Items"
+          label={t.common.latency}
+          value={f.seconds(row.latencyP50Ms)}
+          sub={t.model.perRequest}
+        />
+        <Stat
+          label={t.model.items}
           value={String(row.overall.n)}
-          sub={`${Object.values(row.tasks).reduce((a, t) => a + t.errors, 0)} failed requests`}
+          sub={t.model.failedRequests(
+            Object.values(row.tasks).reduce((a, cell) => a + cell.errors, 0),
+          )}
         />
       </div>
 
-      <Section title="Per task">
+      <Section title={t.model.perTask}>
         <div className="overflow-x-auto rounded-lg border border-line bg-surface">
           <table className="w-full min-w-[640px] text-sm">
             <thead className="border-b border-line bg-surface-2 text-left text-xs text-muted">
               <tr>
                 <th scope="col" className="px-3 py-2 font-medium">
-                  Task
+                  {t.common.task}
                 </th>
                 <th scope="col" className="px-3 py-2 font-medium">
-                  Score ± CI
+                  {t.common.scoreCi}
                 </th>
                 <th scope="col" className="px-3 py-2 text-right font-medium">
-                  Rank
+                  {t.common.rank}
                 </th>
                 <th scope="col" className="px-3 py-2 text-right font-medium">
-                  Cost
+                  {t.common.costShort}
                 </th>
                 <th scope="col" className="px-3 py-2 text-right font-medium">
                   p50 / p95
                 </th>
                 <th scope="col" className="px-3 py-2 font-medium">
-                  Extra
+                  {t.model.extra}
                 </th>
               </tr>
             </thead>
@@ -181,17 +185,20 @@ export default async function ModelPage({ params }: Props) {
                 return (
                   <tr key={task} className="border-b border-line last:border-0">
                     <td className="px-3 py-2">
-                      <Link href={`/tasks/${task}/`} className="font-medium hover:underline">
-                        {taskInfo(task).name}
+                      <Link
+                        href={localePath(locale, `/tasks/${task}/`)}
+                        className="font-medium hover:underline"
+                      >
+                        {taskInfo(task, locale).name}
                       </Link>
                       <div className="text-xs text-muted">n = {cell.metric.n}</div>
                     </td>
                     <td className="px-3 py-2">
                       <div className="flex items-center gap-3">
                         <span className="w-24 tabular-nums">
-                          <span className="font-semibold">{pct(cell.metric.score)}</span>{" "}
+                          <span className="font-semibold">{f.pct(cell.metric.score)}</span>{" "}
                           <span className="text-xs text-muted">
-                            {ciHalf(cell.metric.ciLow, cell.metric.ciHigh)}
+                            {f.ciHalf(cell.metric.ciLow, cell.metric.ciHigh)}
                           </span>
                         </span>
                         <CiBar
@@ -205,14 +212,14 @@ export default async function ModelPage({ params }: Props) {
                     <td className="px-3 py-2 text-right tabular-nums">
                       {taskRank} / {version.rows.length}
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums">{usd(cell.costUsd)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums">{f.usd(cell.costUsd)}</td>
                     <td className="px-3 py-2 text-right tabular-nums whitespace-nowrap">
-                      {seconds(cell.latencyP50Ms)} / {seconds(cell.latencyP95Ms)}
+                      {f.seconds(cell.latencyP50Ms)} / {f.seconds(cell.latencyP95Ms)}
                     </td>
                     <td className="px-3 py-2 text-xs text-muted">
                       {Object.entries(cell.extra).map(([k, v]) => (
                         <div key={k}>
-                          {EXTRA_LABELS[k] ?? k}: <span className="text-fg">{pct(v)}</span>
+                          {extraLabels[k]?.long ?? k}: <span className="text-fg">{f.pct(v)}</span>
                         </div>
                       ))}
                     </td>
@@ -225,14 +232,11 @@ export default async function ModelPage({ params }: Props) {
       </Section>
 
       {byDelta.length > 0 ? (
-        <Section
-          title="Strengths and weaknesses"
-          description="Categories where this model is furthest above or below the average of the other models on the same benchmark version. Small categories have wide intervals; treat as indicative."
-        >
+        <Section title={t.model.strengthsTitle} description={t.model.strengthsNote}>
           <div className="grid gap-4 md:grid-cols-2">
             {[
-              { title: "Strongest", list: strengths },
-              { title: "Weakest", list: weaknesses },
+              { title: t.model.strongest, list: strengths },
+              { title: t.model.weakest, list: weaknesses },
             ].map((g) => (
               <Card key={g.title}>
                 <h3 className="mb-2 text-sm font-semibold">{g.title}</h3>
@@ -243,16 +247,16 @@ export default async function ModelPage({ params }: Props) {
                       className="flex items-baseline justify-between gap-3"
                     >
                       <span>
-                        {categoryLabel(c.cat)}{" "}
-                        <span className="text-xs text-muted">{taskInfo(c.task).short}</span>
+                        {categoryLabel(c.cat, locale)}{" "}
+                        <span className="text-xs text-muted">{taskInfo(c.task, locale).short}</span>
                       </span>
                       <span className="tabular-nums">
-                        {pct(c.m.score)}{" "}
+                        {f.pct(c.m.score)}{" "}
                         <span
                           className={`text-xs ${(c.delta ?? 0) >= 0 ? "text-good" : "text-bad"}`}
                         >
                           {(c.delta ?? 0) >= 0 ? "+" : "−"}
-                          {Math.abs((c.delta ?? 0) * 100).toFixed(1)} vs field
+                          {f.num(Math.abs((c.delta ?? 0) * 100), 1)} {t.model.vsField}
                         </span>
                       </span>
                     </li>
@@ -264,22 +268,24 @@ export default async function ModelPage({ params }: Props) {
         </Section>
       ) : null}
 
-      <Section title="By category">
+      <Section title={t.common.byCategory}>
         <div className="grid gap-4 lg:grid-cols-2">
           {version.tasks.map((task) => {
             const entries = Object.entries(row.tasks[task]?.byCategory ?? {}).sort(
               (a, b) => b[1].score - a[1].score,
             );
             if (entries.length === 0) return null;
+            const taskName = taskInfo(task, locale).name;
             return (
               <Card key={task}>
-                <h3 className="mb-2 text-sm font-semibold">{taskInfo(task).name}</h3>
+                <h3 className="mb-2 text-sm font-semibold">{taskName}</h3>
                 <HBarChart
-                  title={`${row.displayName}: ${taskInfo(task).name} by category`}
+                  locale={locale}
+                  title={t.model.categoryChart(row.displayName, taskName)}
                   minWidth={380}
                   data={entries.map(([cat, m]) => ({
                     key: cat,
-                    label: categoryLabel(cat),
+                    label: categoryLabel(cat, locale),
                     note: `n=${m.n}`,
                     value: m.score,
                     low: m.ciLow,
@@ -294,18 +300,15 @@ export default async function ModelPage({ params }: Props) {
       </Section>
 
       {samples.length > 0 ? (
-        <Section
-          title="Sample answers"
-          description="For each task, this model's best and worst public (dev split) item, first epoch."
-        >
+        <Section title={t.model.samples} description={t.model.samplesNote}>
           <div className="grid gap-4 md:grid-cols-2">
             {samples.map(({ item, question }) => (
               <Card key={`${item.task}:${item.itemId}`}>
                 <div className="mb-2 flex items-center justify-between gap-2 text-xs text-muted">
                   <span>
-                    {taskInfo(item.task).short} · {categoryLabel(item.category)} ·{" "}
+                    {taskInfo(item.task, locale).short} · {categoryLabel(item.category, locale)} ·{" "}
                     <Link
-                      href={`/tasks/${item.task}/${item.itemId}/`}
+                      href={localePath(locale, `/tasks/${item.task}/${item.itemId}/`)}
                       className="font-mono hover:underline"
                     >
                       {item.itemId}
@@ -314,7 +317,7 @@ export default async function ModelPage({ params }: Props) {
                   <span
                     className={`tabular-nums font-medium ${(item.score ?? 0) >= 0.5 ? "text-good" : "text-bad"}`}
                   >
-                    {pct(item.score, 0)}
+                    {f.pct(item.score, 0)}
                   </span>
                 </div>
                 {question ? (

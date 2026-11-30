@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useAnalytics } from "@/lib/analytics";
-import { t } from "@/lib/i18n";
+import { getMessages, type Locale } from "@/lib/i18n";
 import type { VersionData } from "@/lib/types";
 
 /**
@@ -30,14 +30,17 @@ export function useVersion(
 }
 
 export function VersionSelect({
+  locale,
   versions,
   value,
   onChange,
 }: {
+  locale: Locale;
   versions: VersionData[];
   value: string;
   onChange: (v: string) => void;
 }) {
+  const t = getMessages(locale);
   if (versions.length < 2) {
     return (
       <span className="text-xs text-muted">
@@ -56,7 +59,7 @@ export function VersionSelect({
         {versions.map((v, i) => (
           <option key={v.version} value={v.version}>
             {v.version}
-            {i === 0 ? " (latest)" : ""}
+            {i === 0 ? ` (${t.common.latest})` : ""}
           </option>
         ))}
       </select>

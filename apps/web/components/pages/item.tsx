@@ -4,13 +4,12 @@ import { notFound } from "next/navigation";
 import { Card, ModelDot, PageHeader, Section } from "@/components/chrome";
 import { ScorerDetails } from "@/components/scorer-details";
 import { getLatestVersion, getQuestions, getRuns, getTaskItems } from "@/lib/data";
-import { pct, seconds, seriesColor } from "@/lib/format";
-import { t } from "@/lib/i18n";
+import { fmt, seriesColor } from "@/lib/format";
+import { getMessages, HTML_LANG, type Locale, localePath } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
 import { categoryLabel, taskInfo } from "@/lib/tasks";
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
+export function itemStaticParams() {
   const v = getLatestVersion();
   if (!v) return [];
   return v.tasks.flatMap((task) =>
@@ -18,11 +17,13 @@ export function generateStaticParams() {
   );
 }
 
-type Props = { params: Promise<{ task: string; item: string }> };
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { task, item } = await params;
-  return { title: `${item} · ${taskInfo(task).name}` };
+export function itemMetadata(locale: Locale, task: string, item: string): Metadata {
+  const t = getMessages(locale);
+  const name = taskInfo(task, locale).name;
+  return pageMetadata(locale, `/tasks/${task}/${item}/`, {
+    title: t.item.metaTitle(item, name),
+    description: t.item.metaDescription(item, name),
+  });
 }
 
 function scoreClass(s: number | null): string {
@@ -32,8 +33,9 @@ function scoreClass(s: number | null): string {
   return "text-fg";
 }
 
-export default async function ItemPage({ params }: Props) {
-  const { task, item } = await params;
+export function ItemPage({ locale, task, item }: { locale: Locale; task: string; item: string }) {
+  const t = getMessages(locale);
+  const f = fmt(locale);
   const version = getLatestVersion();
   if (!version) notFound();
   const runs = getRuns(version.version);
@@ -62,35 +64,32 @@ export default async function ItemPage({ params }: Props) {
   const idx = allItems.findIndex((i) => i.itemId === item);
   const prev = idx > 0 ? allItems[idx - 1] : undefined;
   const next = idx >= 0 ? allItems[idx + 1] : undefined;
+  const itemHref = (id: string) => localePath(locale, `/tasks/${task}/${id}/`);
 
   return (
     <>
       <PageHeader
         kicker={
-          <Link href={`/tasks/${task}/`} className="hover:underline">
-            ← {taskInfo(task).name}
+          <Link href={localePath(locale, `/tasks/${task}/`)} className="hover:underline">
+            ← {taskInfo(task, locale).name}
           </Link>
         }
         title={<span className="font-mono">{item}</span>}
       >
         <p>
-          {categoryLabel(any.category)} · {isTest ? "held-out test split" : "public dev split"} ·
+          {categoryLabel(any.category, locale)} · {isTest ? t.item.testSplit : t.item.devSplit} ·
           benchmark <span className="font-mono">{version.version}</span>
         </p>
       </PageHeader>
 
-      <Section title="Question">
+      <Section title={t.item.question}>
         <Card>
           {question?.input ? (
             <p lang="pt-PT" className="whitespace-pre-line text-base">
               {question.input}
             </p>
           ) : (
-            <p className="text-sm text-muted">
-              {isTest
-                ? "This item belongs to the private test split; its text is not published."
-                : "Question text not found in datasets/ for this item."}
-            </p>
+            <p className="text-sm text-muted">{isTest ? t.item.testHidden : t.item.notFound}</p>
           )}
           {question?.choices ? (
             <ol className="mt-3 space-y-1 text-sm" lang="pt-PT">
@@ -104,28 +103,32 @@ export default async function ItemPage({ params }: Props) {
                   >
                     <span className="font-mono text-muted">{letter})</span>
                     <span className={correct ? "font-medium" : ""}>{c}</span>
-                    {correct ? <span className="ml-auto text-xs text-accent">answer</span> : null}
+                    {correct ? (
+                      <span lang={HTML_LANG[locale]} className="ml-auto text-xs text-accent">
+                        {t.item.answer}
+                      </span>
+                    ) : null}
                   </li>
                 );
               })}
             </ol>
           ) : question?.answer ? (
             <p className="mt-3 text-sm">
-              <span className="text-muted">Reference answer: </span>
+              <span className="text-muted">{t.item.reference} </span>
               <span lang="pt-PT" className="font-medium">
                 {question.answer}
               </span>
               {question.acceptable?.length ? (
                 <span className="text-muted">
                   {" "}
-                  (also accepted: {question.acceptable.join(", ")})
+                  {t.item.alsoAccepted(question.acceptable.join(", "))}
                 </span>
               ) : null}
             </p>
           ) : null}
           {question?.rubric ? (
             <div className="mt-3">
-              <div className="mb-1 text-xs font-medium text-muted">Rubric</div>
+              <div className="mb-1 text-xs font-medium text-muted">{t.item.rubric}</div>
               <ul className="space-y-0.5 text-sm" lang="pt-PT">
                 {question.rubric.map((c) => (
                   <li key={c.criterion} className="flex gap-3">
@@ -142,17 +145,17 @@ export default async function ItemPage({ params }: Props) {
           ) : null}
           {question?.source ? (
             <p className="mt-3 text-xs text-faint">
-              Source: {question.source} · {question.licence}
-              {question.asOf ? ` · as of ${question.asOf}` : ""}
-              {question.status === "draft" ? " · draft" : ""}
+              {t.item.source}: {question.source} · {question.licence}
+              {question.asOf ? ` · ${t.item.asOf(question.asOf)}` : ""}
+              {question.status === "draft" ? ` · ${t.item.draft}` : ""}
             </p>
           ) : null}
         </Card>
       </Section>
 
       <Section
-        title="Model answers"
-        description={`Each model ran this item ${version.rows[0]?.epochs ?? "several"} times (epochs). Sorted by mean score.`}
+        title={t.item.answers}
+        description={t.item.answersNote(String(version.rows[0]?.epochs ?? t.item.severalEpochs))}
       >
         <div className="space-y-4">
           {ordered.map(({ run, row, epochs, mean }) => {
@@ -164,7 +167,7 @@ export default async function ItemPage({ params }: Props) {
                   <span className="flex items-center gap-2">
                     <ModelDot color={color} />
                     <Link
-                      href={`/models/${row?.slug ?? ""}/`}
+                      href={localePath(locale, `/models/${row?.slug ?? ""}/`)}
                       className="font-medium hover:underline"
                     >
                       {run.model.displayName}
@@ -172,38 +175,38 @@ export default async function ItemPage({ params }: Props) {
                   </span>
                   <span className="flex items-center gap-3 text-xs text-muted">
                     <span>
-                      Epochs:{" "}
+                      {t.item.epochs}{" "}
                       {epochs.map((e) => (
                         <span
                           key={e.epoch}
                           className={`ml-1 inline-block min-w-8 rounded border border-line px-1 text-center tabular-nums ${scoreClass(e.score)}`}
-                          title={e.error ?? `Epoch ${e.epoch + 1}`}
+                          title={e.error ?? t.item.epoch(e.epoch + 1)}
                         >
-                          {e.score === null ? "err" : pct(e.score, 0)}
+                          {e.score === null ? t.item.error : f.pct(e.score, 0)}
                         </span>
                       ))}
                     </span>
                     <span>
-                      Mean{" "}
+                      {t.item.mean}{" "}
                       <span className={`font-semibold tabular-nums ${scoreClass(mean)}`}>
-                        {pct(mean, 0)}
+                        {f.pct(mean, 0)}
                       </span>
                     </span>
                   </span>
                 </div>
-                {first ? <EpochBody e={first} /> : null}
+                {first ? <EpochBody locale={locale} e={first} /> : null}
                 {others.length > 0 ? (
                   <details className="mt-3 border-t border-line pt-2">
                     <summary className="cursor-pointer text-xs text-muted hover:text-fg">
-                      Other epochs ({others.length})
+                      {t.item.otherEpochs(others.length)}
                     </summary>
                     <div className="mt-2 space-y-4">
                       {others.map((e) => (
                         <div key={e.epoch}>
                           <div className="mb-1 text-xs font-medium text-muted">
-                            Epoch {e.epoch + 1}
+                            {t.item.epoch(e.epoch + 1)}
                           </div>
-                          <EpochBody e={e} />
+                          <EpochBody locale={locale} e={e} />
                         </div>
                       ))}
                     </div>
@@ -216,16 +219,16 @@ export default async function ItemPage({ params }: Props) {
       </Section>
 
       {!isTest ? (
-        <nav className="flex justify-between text-sm" aria-label="Item navigation">
+        <nav className="flex justify-between text-sm" aria-label={t.item.nav}>
           {prev ? (
-            <Link href={`/tasks/${task}/${prev.itemId}/`} className="text-accent hover:underline">
+            <Link href={itemHref(prev.itemId)} className="text-accent hover:underline">
               ← {prev.itemId}
             </Link>
           ) : (
             <span />
           )}
           {next ? (
-            <Link href={`/tasks/${task}/${next.itemId}/`} className="text-accent hover:underline">
+            <Link href={itemHref(next.itemId)} className="text-accent hover:underline">
               {next.itemId} →
             </Link>
           ) : null}
@@ -236,8 +239,10 @@ export default async function ItemPage({ params }: Props) {
 }
 
 function EpochBody({
+  locale,
   e,
 }: {
+  locale: Locale;
   e: {
     output: string | null;
     error: string | null;
@@ -246,8 +251,14 @@ function EpochBody({
     usage: { outputTokens: number };
   };
 }) {
+  const t = getMessages(locale);
+  const f = fmt(locale);
   if (e.error) {
-    return <p className="text-sm text-bad">Request failed: {e.error}</p>;
+    return (
+      <p className="text-sm text-bad">
+        {t.item.requestFailed} {e.error}
+      </p>
+    );
   }
   if (e.output === null) {
     return <p className="text-sm italic text-muted">{t.common.hidden}</p>;
@@ -262,10 +273,10 @@ function EpochBody({
           {e.output}
         </p>
         <p className="mt-1 text-[11px] text-faint">
-          {e.usage.outputTokens} output tokens · {seconds(e.latencyMs)}
+          {t.item.outputTokens(f.int(e.usage.outputTokens))} · {f.seconds(e.latencyMs)}
         </p>
       </div>
-      <ScorerDetails details={e.details} />
+      <ScorerDetails locale={locale} details={e.details} />
     </div>
   );
 }

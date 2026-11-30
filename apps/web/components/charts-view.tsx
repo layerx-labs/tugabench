@@ -1,31 +1,38 @@
 "use client";
 
-import { seconds, seriesColor, usd } from "@/lib/format";
+import { fmt, seriesColor } from "@/lib/format";
+import { getMessages, type Locale } from "@/lib/i18n";
 import { taskInfo } from "@/lib/tasks";
 import type { VersionData } from "@/lib/types";
 import { HBarChart, ScatterChart } from "./charts";
 import { useVersion, VersionSelect } from "./version";
 
-export function ChartsView({ versions }: { versions: VersionData[] }) {
+export function ChartsView({ locale, versions }: { locale: Locale; versions: VersionData[] }) {
+  const t = getMessages(locale);
+  const f = fmt(locale);
   const [data, setVersion] = useVersion(versions);
-  if (!data) return <p className="text-muted">No results yet.</p>;
+  if (!data) return <p className="text-muted">{t.common.noResults}</p>;
   const rows = data.rows;
   return (
     <div>
       <div className="mb-6 flex justify-end">
-        <VersionSelect versions={versions} value={data.version} onChange={setVersion} />
+        <VersionSelect
+          locale={locale}
+          versions={versions}
+          value={data.version}
+          onChange={setVersion}
+        />
       </div>
 
       <section className="mb-8 rounded-lg border border-line bg-surface p-4">
-        <h2 className="text-sm font-semibold">Score vs cost</h2>
-        <p className="mb-3 text-xs text-muted">
-          Up and to the left is better. Cost is one full benchmark run, model tokens only.
-        </p>
+        <h2 className="text-sm font-semibold">{t.charts.scoreVsCost}</h2>
+        <p className="mb-3 text-xs text-muted">{t.charts.scoreVsCostNote}</p>
         <ScatterChart
-          title="Overall score against cost per run"
-          xLabel="Cost per full run (USD)"
+          locale={locale}
+          title={t.charts.scoreVsCostChart}
+          xLabel={t.charts.costAxis}
           xLog
-          formatX={(v) => usd(v)}
+          formatX={(v) => f.usd(v)}
           points={rows
             .filter((r) => r.costUsd !== null && r.costUsd > 0)
             .map((r) => ({
@@ -37,24 +44,18 @@ export function ChartsView({ versions }: { versions: VersionData[] }) {
               yHigh: r.overall.ciHigh,
               color: seriesColor(r.colorSlot),
             }))}
-          footnote={
-            rows.some((r) => r.costUsd === null)
-              ? "Models without known pricing are left out."
-              : undefined
-          }
+          footnote={rows.some((r) => r.costUsd === null) ? t.charts.noPricing : undefined}
         />
       </section>
 
       <section className="mb-8 rounded-lg border border-line bg-surface p-4">
-        <h2 className="text-sm font-semibold">Score vs latency</h2>
-        <p className="mb-3 text-xs text-muted">
-          Median time per request across all items. Depends on the provider endpoint as much as on
-          the model.
-        </p>
+        <h2 className="text-sm font-semibold">{t.charts.scoreVsLatency}</h2>
+        <p className="mb-3 text-xs text-muted">{t.charts.scoreVsLatencyNote}</p>
         <ScatterChart
-          title="Overall score against median latency"
-          xLabel="Latency p50 (seconds)"
-          formatX={(v) => seconds(v)}
+          locale={locale}
+          title={t.charts.scoreVsLatencyChart}
+          xLabel={t.charts.latencyAxis}
+          formatX={(v) => f.seconds(v)}
           points={rows
             .filter((r) => r.latencyP50Ms !== null)
             .map((r) => ({
@@ -73,10 +74,12 @@ export function ChartsView({ versions }: { versions: VersionData[] }) {
         {data.tasks.map((task) => (
           <section key={task} className="rounded-lg border border-line bg-surface p-4">
             <h2 className="mb-2 text-sm font-semibold">
-              {taskInfo(task).name} <span className="font-normal text-muted">· 95% CI</span>
+              {taskInfo(task, locale).name}{" "}
+              <span className="font-normal text-muted">· {t.common.ci}</span>
             </h2>
             <HBarChart
-              title={`${taskInfo(task).name} score by model`}
+              locale={locale}
+              title={t.charts.taskChart(taskInfo(task, locale).name)}
               minWidth={420}
               data={[...rows]
                 .filter((r) => r.tasks[task])

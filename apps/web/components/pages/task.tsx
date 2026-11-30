@@ -5,20 +5,21 @@ import { CiBar } from "@/components/charts";
 import { Card, ModelDot, OpenWeightsBadge, PageHeader, Section } from "@/components/chrome";
 import { QuestionExplorer } from "@/components/question-explorer";
 import { getLatestVersion, getQuestions, getTaskItems } from "@/lib/data";
-import { ciHalf, pct, seconds, seriesColor, usd } from "@/lib/format";
-import { categoryLabel, SCORERS, taskInfo } from "@/lib/tasks";
+import { fmt, seriesColor } from "@/lib/format";
+import { getMessages, type Locale, localePath } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
+import { categoryLabel, scorerInfo, taskInfo } from "@/lib/tasks";
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
+export function taskStaticParams() {
   return (getLatestVersion()?.tasks ?? []).map((task) => ({ task }));
 }
 
-type Props = { params: Promise<{ task: string }> };
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { task } = await params;
-  return { title: taskInfo(task).name };
+export function taskMetadata(locale: Locale, task: string): Metadata {
+  const name = taskInfo(task, locale).name;
+  return pageMetadata(locale, `/tasks/${task}/`, {
+    title: name,
+    description: getMessages(locale).task.metaDescription(name),
+  });
 }
 
 /** Background tint for a 0..1 score: one hue (accent green), light to dark. */
@@ -26,11 +27,17 @@ function heat(score: number): string {
   return `color-mix(in oklab, var(--accent) ${Math.round(score * 40)}%, var(--surface))`;
 }
 
-export default async function TaskPage({ params }: Props) {
-  const { task } = await params;
+function extraLabel(locale: Locale, key: string): string {
+  const e = (getMessages(locale).extras as Record<string, { short: string } | undefined>)[key];
+  return e?.short ?? key.charAt(0).toUpperCase() + key.slice(1);
+}
+
+export function TaskPage({ locale, task }: { locale: Locale; task: string }) {
+  const t = getMessages(locale);
+  const f = fmt(locale);
   const version = getLatestVersion();
   if (!version?.tasks.includes(task)) notFound();
-  const info = taskInfo(task);
+  const info = taskInfo(task, locale);
   const rows = version.rows
     .filter((r) => r.tasks[task])
     .sort((a, b) => (b.tasks[task]?.metric.score ?? 0) - (a.tasks[task]?.metric.score ?? 0));
@@ -47,33 +54,30 @@ export default async function TaskPage({ params }: Props) {
     <>
       <PageHeader
         kicker={
-          <Link href="/tasks/" className="hover:underline">
-            ← Tasks
+          <Link href={localePath(locale, "/tasks/")} className="hover:underline">
+            ← {t.task.back}
           </Link>
         }
         title={info.name}
       >
         <p>{info.description}</p>
         <p className="mt-1 font-mono text-xs">
-          {task} · benchmark {version.version} · {items.length} items ({devItems.length} public dev,{" "}
-          {testCount} held-out test)
+          {t.task.summary(task, version.version, items.length, devItems.length, testCount)}
         </p>
       </PageHeader>
 
-      <Section title="How it is scored">
+      <Section title={t.task.howScored}>
         <div className="grid gap-4 md:grid-cols-2">
           <Card>
-            <p className="text-sm text-muted">
-              {info.scoring || "No scoring notes for this task."}
-            </p>
+            <p className="text-sm text-muted">{info.scoring || t.task.noScoringNotes}</p>
           </Card>
           <Card>
             <ul className="space-y-2 text-sm">
               {info.scorers.map((s) => (
                 <li key={s}>
-                  <span className="font-medium">{SCORERS[s].name}</span>{" "}
+                  <span className="font-medium">{scorerInfo(s, locale).name}</span>{" "}
                   <span className="font-mono text-xs text-muted">{s}</span>
-                  <p className="text-muted">{SCORERS[s].summary}</p>
+                  <p className="text-muted">{scorerInfo(s, locale).summary}</p>
                 </li>
               ))}
             </ul>
@@ -81,31 +85,27 @@ export default async function TaskPage({ params }: Props) {
         </div>
       </Section>
 
-      <Section title="Ranking">
+      <Section title={t.task.ranking}>
         <div className="overflow-x-auto rounded-lg border border-line bg-surface">
           <table className="w-full min-w-[640px] text-sm">
             <thead className="border-b border-line bg-surface-2 text-left text-xs text-muted">
               <tr>
                 <th scope="col" className="w-10 px-3 py-2 text-right font-medium">
-                  #
+                  {t.common.rankHeader}
                 </th>
                 <th scope="col" className="px-3 py-2 font-medium">
-                  Model
+                  {t.common.model}
                 </th>
                 <th scope="col" className="px-3 py-2 font-medium">
-                  Score ± CI
+                  {t.common.scoreCi}
                 </th>
                 {extraKeys.map((k) => (
                   <th key={k} scope="col" className="px-3 py-2 text-right font-medium">
-                    {k === "accuracyGivenAttempted"
-                      ? "Acc. if attempted"
-                      : k === "notAttempted"
-                        ? "Not attempted"
-                        : k.charAt(0).toUpperCase() + k.slice(1)}
+                    {extraLabel(locale, k)}
                   </th>
                 ))}
                 <th scope="col" className="px-3 py-2 text-right font-medium">
-                  Cost
+                  {t.common.costShort}
                 </th>
                 <th scope="col" className="px-3 py-2 text-right font-medium">
                   p50
@@ -122,18 +122,21 @@ export default async function TaskPage({ params }: Props) {
                     <td className="px-3 py-2">
                       <span className="flex items-center gap-2">
                         <ModelDot color={seriesColor(r.colorSlot)} />
-                        <Link href={`/models/${r.slug}/`} className="font-medium hover:underline">
+                        <Link
+                          href={localePath(locale, `/models/${r.slug}/`)}
+                          className="font-medium hover:underline"
+                        >
                           {r.displayName}
                         </Link>
-                        {r.openWeights ? <OpenWeightsBadge /> : null}
+                        {r.openWeights ? <OpenWeightsBadge locale={locale} /> : null}
                       </span>
                     </td>
                     <td className="px-3 py-2">
                       <div className="flex items-center gap-3">
                         <span className="w-24 tabular-nums">
-                          <span className="font-semibold">{pct(cell.metric.score)}</span>{" "}
+                          <span className="font-semibold">{f.pct(cell.metric.score)}</span>{" "}
                           <span className="text-xs text-muted">
-                            {ciHalf(cell.metric.ciLow, cell.metric.ciHigh)}
+                            {f.ciHalf(cell.metric.ciLow, cell.metric.ciHigh)}
                           </span>
                         </span>
                         <CiBar
@@ -146,12 +149,12 @@ export default async function TaskPage({ params }: Props) {
                     </td>
                     {extraKeys.map((k) => (
                       <td key={k} className="px-3 py-2 text-right tabular-nums">
-                        {pct(cell.extra[k])}
+                        {f.pct(cell.extra[k])}
                       </td>
                     ))}
-                    <td className="px-3 py-2 text-right tabular-nums">{usd(cell.costUsd)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums">{f.usd(cell.costUsd)}</td>
                     <td className="px-3 py-2 text-right tabular-nums">
-                      {seconds(cell.latencyP50Ms)}
+                      {f.seconds(cell.latencyP50Ms)}
                     </td>
                   </tr>
                 );
@@ -162,20 +165,17 @@ export default async function TaskPage({ params }: Props) {
       </Section>
 
       {cats.length > 0 ? (
-        <Section
-          title="By category"
-          description="Score per category (0–100). Darker is higher. Hover a cell for its 95% CI."
-        >
+        <Section title={t.common.byCategory} description={t.task.byCategoryNote}>
           <div className="overflow-x-auto rounded-lg border border-line bg-surface">
             <table className="w-full min-w-[560px] text-sm">
               <thead className="border-b border-line bg-surface-2 text-left text-xs text-muted">
                 <tr>
                   <th scope="col" className="px-3 py-2 font-medium">
-                    Model
+                    {t.common.model}
                   </th>
                   {cats.map((c) => (
                     <th key={c} scope="col" className="px-3 py-2 text-right font-medium">
-                      {categoryLabel(c)}
+                      {categoryLabel(c, locale)}
                     </th>
                   ))}
                 </tr>
@@ -197,10 +197,10 @@ export default async function TaskPage({ params }: Props) {
                           className="px-3 py-1.5 text-right tabular-nums"
                           style={m ? { background: heat(m.score) } : undefined}
                           title={
-                            m ? `95% CI ${pct(m.ciLow)}–${pct(m.ciHigh)}, n=${m.n}` : undefined
+                            m ? t.common.ciTitle(f.pct(m.ciLow), f.pct(m.ciHigh), m.n) : undefined
                           }
                         >
-                          {m ? pct(m.score) : "–"}
+                          {m ? f.pct(m.score) : "–"}
                         </td>
                       );
                     })}
@@ -212,16 +212,14 @@ export default async function TaskPage({ params }: Props) {
         </Section>
       ) : null}
 
-      <Section
-        title="Question explorer"
-        description={`Public dev-split items with every model's answer and grading. ${testCount > 0 ? `${testCount} held-out test items are scored but not shown.` : ""}`}
-      >
+      <Section title={t.task.explorer} description={t.task.explorerNote(testCount)}>
         <QuestionExplorer
+          locale={locale}
           task={task}
           items={devItems.map((i) => ({
             itemId: i.itemId,
             category: i.category,
-            categoryLabel: categoryLabel(i.category),
+            categoryLabel: categoryLabel(i.category, locale),
             question: questions.get(i.itemId)?.input ?? null,
             meanScore: i.meanScore,
           }))}

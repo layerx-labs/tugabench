@@ -3,6 +3,8 @@
  * Colours come from CSS variables; text always uses text tokens, never the series colour.
  */
 import type { ReactNode } from "react";
+import { fmt } from "@/lib/format";
+import { getMessages, type Locale } from "@/lib/i18n";
 
 const FONT_PX = 11;
 
@@ -37,14 +39,18 @@ export type BarDatum = {
 
 /** Ranked horizontal bars (0–100%) with 95% CI whiskers and a value label. */
 export function HBarChart({
+  locale,
   data,
   title,
   minWidth = 520,
 }: {
+  locale: Locale;
   data: BarDatum[];
   title: string;
   minWidth?: number;
 }) {
+  const f = fmt(locale);
+  const ci = getMessages(locale).common.ci;
   const labelW = Math.min(
     190,
     Math.max(90, ...data.map((d) => textWidth(d.label + (d.note ? ` ${d.note}` : "")) + 16)),
@@ -83,7 +89,7 @@ export function HBarChart({
           return (
             <g key={d.key}>
               <title>
-                {`${d.label}: ${(d.value * 100).toFixed(1)}${d.low !== undefined && d.high !== undefined ? ` (95% CI ${(d.low * 100).toFixed(1)}–${(d.high * 100).toFixed(1)})` : ""}`}
+                {`${d.label}: ${f.pct(d.value)}${d.low !== undefined && d.high !== undefined ? ` (${ci} ${f.pct(d.low)}–${f.pct(d.high)})` : ""}`}
               </title>
               <rect x={0} y={y} width={W} height={rowH} fill="transparent" />
               <text x={labelW - 10} y={cy + 4} textAnchor="end" className="label-strong">
@@ -99,7 +105,7 @@ export function HBarChart({
                 </g>
               ) : null}
               <text x={valueX} y={cy + 4} className="label-strong">
-                {(d.value * 100).toFixed(1)}
+                {f.pct(d.value)}
               </text>
             </g>
           );
@@ -124,7 +130,17 @@ export type Group = {
 };
 
 /** Vertical grouped bars, 0–100%. One group per task or category, one bar per model. */
-export function GroupedBarChart({ groups, title }: { groups: Group[]; title: string }) {
+export function GroupedBarChart({
+  locale,
+  groups,
+  title,
+}: {
+  locale: Locale;
+  groups: Group[];
+  title: string;
+}) {
+  const f = fmt(locale);
+  const ci = getMessages(locale).common.ci;
   const perGroup = Math.max(1, ...groups.map((g) => g.values.length));
   const barW = 14;
   const gap = 2;
@@ -165,7 +181,7 @@ export function GroupedBarChart({ groups, title }: { groups: Group[]; title: str
                 if (v.value === null) return null;
                 return (
                   <g key={v.key}>
-                    <title>{`${g.label} · ${v.label}: ${(v.value * 100).toFixed(1)}${v.low !== undefined && v.high !== undefined ? ` (95% CI ${(v.low * 100).toFixed(1)}–${(v.high * 100).toFixed(1)})` : ""}`}</title>
+                    <title>{`${g.label} · ${v.label}: ${f.pct(v.value)}${v.low !== undefined && v.high !== undefined ? ` (${ci} ${f.pct(v.low)}–${f.pct(v.high)})` : ""}`}</title>
                     <path d={vbarPath(bx, barW, y(v.value), y(0))} fill={v.color} />
                     {v.low !== undefined && v.high !== undefined ? (
                       <g className="whisker" strokeWidth={1.25}>
@@ -227,14 +243,16 @@ function niceLinearTicks(min: number, max: number, count = 5): number[] {
 
 /** Scatter of score (y, 0–100%) against cost or latency (x, optionally log), labelled points. */
 export function ScatterChart({
+  locale,
   points,
   title,
   xLabel,
-  yLabel = "Overall score",
+  yLabel,
   xLog = false,
   formatX,
   footnote,
 }: {
+  locale: Locale;
   points: ScatterPoint[];
   title: string;
   xLabel: string;
@@ -243,12 +261,14 @@ export function ScatterChart({
   formatX: (v: number) => string;
   footnote?: ReactNode;
 }) {
+  const f = fmt(locale);
+  const msg = getMessages(locale);
   const W = 760;
   const H = 380;
   const m = { l: 48, r: 24, t: 14, b: 44 };
   const valid = points.filter((p) => Number.isFinite(p.x) && (!xLog || p.x > 0));
   if (valid.length === 0) {
-    return <p className="text-sm text-muted">No data for this chart.</p>;
+    return <p className="text-sm text-muted">{msg.charts.noData}</p>;
   }
   const xs = valid.map((p) => p.x);
   let xMin = Math.min(...xs);
@@ -327,14 +347,14 @@ export function ScatterChart({
           <line className="axis" x1={m.l} x2={W - m.r} y1={H - m.b} y2={H - m.b} />
           <text x={(m.l + W - m.r) / 2} y={H - 6} textAnchor="middle">
             {xLabel}
-            {xLog ? " (log scale)" : ""}
+            {xLog ? ` ${msg.charts.logScale}` : ""}
           </text>
           <text transform={`translate(12 ${(m.t + H - m.b) / 2}) rotate(-90)`} textAnchor="middle">
-            {yLabel}
+            {yLabel ?? msg.charts.yAxis}
           </text>
           {valid.map((p) => (
             <g key={p.key}>
-              <title>{`${p.label}: ${(p.y * 100).toFixed(1)} · ${formatX(p.x)}`}</title>
+              <title>{`${p.label}: ${f.pct(p.y)} · ${formatX(p.x)}`}</title>
               {p.yLow !== undefined && p.yHigh !== undefined ? (
                 <line
                   className="whisker"

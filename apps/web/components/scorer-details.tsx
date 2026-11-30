@@ -1,3 +1,6 @@
+import { fmt } from "@/lib/format";
+import { getMessages, type Locale } from "@/lib/i18n";
+
 /**
  * Renders `ItemResult.details`, which is scorer-specific and loosely typed in the schema.
  * Known shapes get a proper view; anything else falls back to a JSON block.
@@ -51,7 +54,15 @@ const KNOWN = new Set([
   "reasoningTokens",
 ]);
 
-export function ScorerDetails({ details }: { details: Record<string, unknown> }) {
+export function ScorerDetails({
+  locale,
+  details,
+}: {
+  locale: Locale;
+  details: Record<string, unknown>;
+}) {
+  const t = getMessages(locale).scorer;
+  const f = fmt(locale);
   const rest = Object.fromEntries(Object.entries(details).filter(([k]) => !KNOWN.has(k)));
   const grade = typeof details.grade === "string" ? details.grade : undefined;
   const markers = Array.isArray(details.markers) ? details.markers.map(markerText) : undefined;
@@ -62,41 +73,41 @@ export function ScorerDetails({ details }: { details: Record<string, unknown> })
           <span
             className={`rounded border px-1.5 py-px text-xs font-medium ${GRADE_STYLE[grade] ?? "border-line text-muted"}`}
           >
-            {grade.replace(/_/g, " ")}
+            {(t.grades as Record<string, string | undefined>)[grade] ?? grade.replace(/_/g, " ")}
           </span>
         ) : null}
         {details.extracted !== undefined || details.expected !== undefined ? (
           <span className="text-xs text-muted">
-            Extracted <span className="font-mono text-fg">{String(details.extracted ?? "–")}</span>{" "}
-            · expected <span className="font-mono text-fg">{String(details.expected ?? "–")}</span>
+            {t.extracted}{" "}
+            <span className="font-mono text-fg">{String(details.extracted ?? "–")}</span> ·{" "}
+            {t.expected}{" "}
+            <span className="font-mono text-fg">{String(details.expected ?? "–")}</span>
           </span>
         ) : null}
         {typeof details.lexiconScore === "number" ? (
           <span className="text-xs text-muted">
-            Lexicon{" "}
+            {t.lexicon}{" "}
             <span className="tabular-nums text-fg">{(details.lexiconScore * 100).toFixed(0)}</span>
           </span>
         ) : null}
         {details.truncated === true ? (
           <span
             className="rounded border border-bad/40 px-1.5 py-px text-xs font-medium text-bad"
-            title="The model hit the output token limit before finishing its answer"
+            title={t.truncatedTitle}
           >
-            truncated
+            {t.truncated}
           </span>
         ) : null}
         {typeof details.reasoningTokens === "number" ? (
           <span className="text-xs text-muted">
-            Reasoning{" "}
-            <span className="tabular-nums text-fg">
-              {details.reasoningTokens.toLocaleString("en")}
-            </span>{" "}
-            tokens
+            {t.reasoning}{" "}
+            <span className="tabular-nums text-fg">{f.int(details.reasoningTokens)}</span>{" "}
+            {t.tokens}
           </span>
         ) : null}
         {typeof details.rubricScore === "number" ? (
           <span className="text-xs text-muted">
-            Rubric{" "}
+            {t.rubric}{" "}
             <span className="tabular-nums text-fg">{(details.rubricScore * 100).toFixed(0)}</span>
           </span>
         ) : null}
@@ -104,9 +115,9 @@ export function ScorerDetails({ details }: { details: Record<string, unknown> })
 
       {markers ? (
         <div className="text-xs">
-          <span className="text-muted">PT-BR markers: </span>
+          <span className="text-muted">{t.markers} </span>
           {markers.length === 0 ? (
-            <span className="text-good">none detected</span>
+            <span className="text-good">{t.noMarkers}</span>
           ) : (
             <span className="inline-flex flex-wrap gap-1 align-middle">
               {markers.map((m, i) => (
@@ -136,7 +147,7 @@ export function ScorerDetails({ details }: { details: Record<string, unknown> })
                   className={`mt-px w-4 shrink-0 text-center font-semibold ${good ? "text-good" : "text-bad"}`}
                 >
                   <span aria-hidden="true">{c.met ? "✓" : "✗"}</span>
-                  <span className="sr-only">{c.met ? "Met:" : "Not met:"}</span>
+                  <span className="sr-only">{c.met ? t.met : t.notMet}</span>
                 </span>
                 <span lang="pt-PT" className={c.met ? "text-fg" : "text-muted"}>
                   {c.criterion}

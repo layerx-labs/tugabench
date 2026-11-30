@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAnalytics } from "@/lib/analytics";
-import { pct, seriesColor } from "@/lib/format";
+import { fmt, seriesColor } from "@/lib/format";
+import { getMessages, type Locale, localePath } from "@/lib/i18n";
 import { categoryLabel, taskInfo } from "@/lib/tasks";
 import type { ModelRow, VersionData } from "@/lib/types";
 import { GroupedBarChart, Legend } from "./charts";
@@ -13,19 +14,21 @@ import { useVersion, VersionSelect } from "./version";
 const MIN = 2;
 const MAX = 4;
 
-function Delta({ a, b }: { a: number | undefined; b: number | undefined }) {
+function Delta({ locale, a, b }: { locale: Locale; a: number | undefined; b: number | undefined }) {
   if (a === undefined || b === undefined) return <span className="text-faint">–</span>;
   const d = (b - a) * 100;
   const cls = Math.abs(d) < 0.05 ? "text-muted" : d > 0 ? "text-good" : "text-bad";
   return (
     <span className={`tabular-nums ${cls}`}>
       {d > 0 ? "+" : d < 0 ? "−" : "±"}
-      {Math.abs(d).toFixed(1)}
+      {fmt(locale).num(Math.abs(d), 1)}
     </span>
   );
 }
 
-export function Compare({ versions }: { versions: VersionData[] }) {
+export function Compare({ locale, versions }: { locale: Locale; versions: VersionData[] }) {
+  const t = getMessages(locale);
+  const f = fmt(locale);
   const [data, setVersion] = useVersion(versions);
   const rows = data?.rows ?? [];
   const track = useAnalytics();
@@ -46,7 +49,7 @@ export function Compare({ versions }: { versions: VersionData[] }) {
     });
   }, [data]);
 
-  if (!data) return <p className="text-muted">No results yet.</p>;
+  if (!data) return <p className="text-muted">{t.common.noResults}</p>;
 
   const selected = picked
     .map((id) => rows.find((r) => r.id === id))
@@ -79,10 +82,13 @@ export function Compare({ versions }: { versions: VersionData[] }) {
     <div>
       <div className="mb-6 rounded-lg border border-line bg-surface p-3">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs text-muted">
-            Pick {MIN}–{MAX} models ({selected.length} selected)
-          </span>
-          <VersionSelect versions={versions} value={data.version} onChange={setVersion} />
+          <span className="text-xs text-muted">{t.compare.pick(MIN, MAX, selected.length)}</span>
+          <VersionSelect
+            locale={locale}
+            versions={versions}
+            value={data.version}
+            onChange={setVersion}
+          />
         </div>
         <div className="flex flex-wrap gap-2">
           {rows.map((r) => {
@@ -111,15 +117,18 @@ export function Compare({ versions }: { versions: VersionData[] }) {
 
       <section className="mb-8 rounded-lg border border-line bg-surface p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold">Per task · 95% CI</h2>
+          <h2 className="text-sm font-semibold">
+            {t.compare.perTask} · {t.common.ci}
+          </h2>
           <Legend items={legend} />
         </div>
         <GroupedBarChart
-          title="Score per task for the selected models"
+          locale={locale}
+          title={t.compare.perTaskChart}
           groups={[
             {
               key: "overall",
-              label: "Overall",
+              label: t.common.overall,
               values: selected.map((r) => ({
                 key: r.id,
                 label: r.displayName,
@@ -131,7 +140,7 @@ export function Compare({ versions }: { versions: VersionData[] }) {
             },
             ...data.tasks.map((task) => ({
               key: task,
-              label: taskInfo(task).short,
+              label: taskInfo(task, locale).short,
               values: selected.map((r) => {
                 const m = r.tasks[task]?.metric;
                 return {
@@ -157,18 +166,19 @@ export function Compare({ versions }: { versions: VersionData[] }) {
           <section key={task} className="mb-8 rounded-lg border border-line bg-surface p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-semibold">
-                <Link href={`/tasks/${task}/`} className="hover:underline">
-                  {taskInfo(task).name}
+                <Link href={localePath(locale, `/tasks/${task}/`)} className="hover:underline">
+                  {taskInfo(task, locale).name}
                 </Link>{" "}
-                <span className="font-normal text-muted">by category</span>
+                <span className="font-normal text-muted">{t.compare.byCategory}</span>
               </h2>
               <Legend items={legend} />
             </div>
             <GroupedBarChart
-              title={`${taskInfo(task).name} by category`}
+              locale={locale}
+              title={t.compare.byCategoryChart(taskInfo(task, locale).name)}
               groups={cats.map((c) => ({
                 key: c,
-                label: categoryLabel(c),
+                label: categoryLabel(c, locale),
                 values: selected.map((r) => {
                   const m = r.tasks[task]?.byCategory[c];
                   return {
@@ -188,17 +198,14 @@ export function Compare({ versions }: { versions: VersionData[] }) {
 
       {base ? (
         <section className="mb-8">
-          <h2 className="mb-1 text-sm font-semibold">Deltas vs {base.displayName}</h2>
-          <p className="mb-3 text-xs text-muted">
-            Percentage points relative to the first selected model. Differences smaller than the
-            confidence intervals are not conclusive.
-          </p>
+          <h2 className="mb-1 text-sm font-semibold">{t.compare.deltasTitle(base.displayName)}</h2>
+          <p className="mb-3 text-xs text-muted">{t.compare.deltasNote}</p>
           <div className="overflow-x-auto rounded-lg border border-line bg-surface">
             <table className="w-full min-w-[560px] text-sm">
               <thead className="border-b border-line bg-surface-2 text-left text-xs text-muted">
                 <tr>
                   <th scope="col" className="px-3 py-2 font-medium">
-                    Metric
+                    {t.compare.metric}
                   </th>
                   {selected.map((r) => (
                     <th key={r.id} scope="col" className="px-3 py-2 text-right font-medium">
@@ -214,14 +221,14 @@ export function Compare({ versions }: { versions: VersionData[] }) {
                 {[
                   {
                     key: "overall",
-                    label: "Overall",
+                    label: t.common.overall,
                     get: (r: ModelRow) => r.overall.score,
                     strong: true,
                   },
                   ...data.tasks.flatMap((task) => [
                     {
                       key: task,
-                      label: taskInfo(task).name,
+                      label: taskInfo(task, locale).name,
                       get: (r: ModelRow) => r.tasks[task]?.metric.score,
                       strong: true,
                     },
@@ -233,7 +240,7 @@ export function Compare({ versions }: { versions: VersionData[] }) {
                       .sort()
                       .map((c) => ({
                         key: `${task}:${c}`,
-                        label: categoryLabel(c),
+                        label: categoryLabel(c, locale),
                         get: (r: ModelRow) => r.tasks[task]?.byCategory[c]?.score,
                         strong: false,
                       })),
@@ -248,10 +255,10 @@ export function Compare({ versions }: { versions: VersionData[] }) {
                     </th>
                     {selected.map((r, i) => (
                       <td key={r.id} className="px-3 py-1.5 text-right tabular-nums">
-                        <span className={m.strong ? "font-medium" : ""}>{pct(m.get(r))}</span>
+                        <span className={m.strong ? "font-medium" : ""}>{f.pct(m.get(r))}</span>
                         {i > 0 ? (
                           <span className="ml-2 inline-block w-12 text-xs">
-                            <Delta a={m.get(base)} b={m.get(r)} />
+                            <Delta locale={locale} a={m.get(base)} b={m.get(r)} />
                           </span>
                         ) : null}
                       </td>
