@@ -67,8 +67,9 @@ export default function MethodologyPage() {
               <code>{sample.judge.promptVersion}</code>)
             </>
           ) : null}
-          . A judge never grades its own model&apos;s answers when this can be avoided. Agreement
-          between the judge and human graders is measured on a sample and published.
+          . The judge also appears on the leaderboard and so grades its own answers on judged tasks;
+          LLM judges can favour their own style, so read its scores on those tasks with that in
+          mind. Agreement between the judge and human graders is measured on a sample and published.
         </p>
 
         <h2>Epochs and confidence intervals</h2>
@@ -109,9 +110,11 @@ export default function MethodologyPage() {
 
         <h2>Cost and latency</h2>
         <p>
-          Cost is the model&apos;s token cost for one complete run (all tasks and epochs) at the
-          provider&apos;s list price per million tokens; judge cost is reported separately. Latency
-          is the median time per request and depends on the endpoint used as much as on the model.
+          Cost is the model&apos;s token cost for one complete run (all tasks and epochs), as
+          reported by the endpoint (or the list price per million tokens when it reports none);
+          judge cost is reported separately. Self-hosted models have no per-token price and show
+          n/a. Latency is the median time per request and depends on the endpoint used as much as on
+          the model.
         </p>
 
         <h2>Licensing</h2>

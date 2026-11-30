@@ -1,0 +1,4227 @@
+{
+  "schemaVersion": 1,
+  "benchmark": {
+    "name": "tugabench",
+    "version": "0.1.0",
+    "datasetHash": "sha256:cdb40e536ffb27cbcaa21c2b546879cd830f1072753e16ae2c40358d1977b8f0"
+  },
+  "run": {
+    "id": "39c28f39-2927-4410-88c8-aadd4725490f",
+    "startedAt": "2026-11-30T12:13:32.030Z",
+    "finishedAt": "2026-11-30T12:16:50.817Z",
+    "harnessVersion": "0.1.0",
+    "gitCommit": "0dd09ff1ffc82a697e652b5690c18a215f49b998",
+    "splits": [
+      "dev"
+    ],
+    "includesDrafts": true
+  },
+  "model": {
+    "id": "openai/gpt-6-luna",
+    "displayName": "GPT-6 Luna",
+    "provider": "OpenAI",
+    "openWeights": false
+  },
+  "settings": {
+    "temperature": 0.7,
+    "epochs": 3
+  },
+  "judge": {
+    "model": "anthropic/claude-opus-5.5",
+    "promptVersion": "judge-v1"
+  },
+  "overall": {
+    "score": 0.9406597222222222,
+    "ciLow": 0.9031597222222223,
+    "ciHigh": 0.975,
+    "n": 37
+  },
+  "tasks": [
+    {
+      "task": "pt-civic",
+      "metric": {
+        "score": 0.7888888888888889,
+        "ciLow": 0.638888888888889,
+        "ciHigh": 0.9111111111111111,
+        "n": 6
+      },
+      "byCategory": {
+        "habitacao": {
+          "score": 0.5,
+          "ciLow": 0.5,
+          "ciHigh": 0.5,
+          "n": 1
+        },
+        "impostos": {
+          "score": 0.8833333333333333,
+          "ciLow": 0.8333333333333334,
+          "ciHigh": 0.9333333333333332,
+          "n": 2
+        },
+        "seguranca-social": {
+          "score": 0.6666666666666666,
+          "ciLow": 0.6666666666666666,
+          "ciHigh": 0.6666666666666666,
+          "n": 1
+        },
+        "servicos-publicos": {
+          "score": 0.8000000000000002,
+          "ciLow": 0.8000000000000002,
+          "ciHigh": 0.8000000000000002,
+          "n": 1
+        },
+        "trabalho": {
+          "score": 1,
+          "ciLow": 1,
+          "ciHigh": 1,
+          "n": 1
+        }
+      },
+      "extra": {},
+      "usage": {
+        "inputTokens": 798,
+        "outputTokens": 12630,
+        "costUsd": 0.006394799999999999
+      },
+      "latencyP50Ms": 12662.493792000023,
+      "latencyP95Ms": 28761.917362500015,
+      "errors": 0
+    },
+    {
+      "task": "pt-exams",
+      "metric": {
+        "score": 1,
+        "ciLow": 1,
+        "ciHigh": 1,
+        "n": 6
+      },
+      "byCategory": {
+        "historia": {
+          "score": 1,
+          "ciLow": 1,
+          "ciHigh": 1,
+          "n": 2
+        },
+        "matematica": {
+          "score": 1,
+          "ciLow": 1,
+          "ciHigh": 1,
+          "n": 2
+        },
+        "portugues": {
+          "score": 1,
+          "ciLow": 1,
+          "ciHigh": 1,
+          "n": 2
+        }
+      },
+      "extra": {},
+      "usage": {
+        "inputTokens": 1425,
+        "outputTokens": 1151,
+        "costUsd": 0.000718
+      },
+      "latencyP50Ms": 1993.2828330000048,
+      "latencyP95Ms": 2568.488918749988,
+      "errors": 0
+    },
+    {
+      "task": "pt-knowledge",
+      "metric": {
+        "score": 1,
+        "ciLow": 1,
+        "ciHigh": 1,
+        "n": 15
+      },
+      "byCategory": {
+        "cultura": {
+          "score": 1,
+          "ciLow": 1,
+          "ciHigh": 1,
+          "n": 3
+        },
+        "desporto": {
+          "score": 1,
+          "ciLow": 1,
+          "ciHigh": 1,
+          "n": 2
+        },
+        "geografia": {
+          "score": 1,
+          "ciLow": 1,
+          "ciHigh": 1,
+          "n": 4
+        },
+        "historia": {
+          "score": 1,
+          "ciLow": 1,
+          "ciHigh": 1,
+          "n": 3
+        },
+        "instituicoes": {
+          "score": 1,
+          "ciLow": 1,
+          "ciHigh": 1,
+          "n": 3
+        }
+      },
+      "extra": {
+        "attempted": 1,
+        "notAttempted": 0,
+        "accuracyGivenAttempted": 1,
+        "f1": 1
+      },
+      "usage": {
+        "inputTokens": 2196,
+        "outputTokens": 1357,
+        "costUsd": 0.0008980999999999998
+      },
+      "latencyP50Ms": 1308.5876250000438,
+      "latencyP95Ms": 2890.2256335999577,
+      "errors": 0
+    },
+    {
+      "task": "pt-language",
+      "metric": {
+        "score": 0.9737500000000001,
+        "ciLow": 0.92125,
+        "ciHigh": 1,
+        "n": 10
+      },
+      "byCategory": {
+        "compreensao": {
+          "score": 1,
+          "ciLow": 1,
+          "ciHigh": 1,
+          "n": 6
+        },
+        "escrita": {
+          "score": 0.9343750000000001,
+          "ciLow": 0.8031250000000002,
+          "ciHigh": 1,
+          "n": 4
+        }
+      },
+      "extra": {},
+      "usage": {
+        "inputTokens": 2490,
+        "outputTokens": 2560,
+        "costUsd": 0.001529
+      },
+      "latencyP50Ms": 1819.5618750000722,
+      "latencyP95Ms": 2660.506708149961,
+      "errors": 0
+    }
+  ],
+  "usage": {
+    "inputTokens": 6909,
+    "outputTokens": 17698,
+    "costUsd": 0.009539899999999997
+  },
+  "items": [
+    {
+      "task": "pt-civic",
+      "itemId": "ss-recibos-verdes-isencao",
+      "category": "seguranca-social",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Em regra, **não paga contribuições à Segurança Social logo no início** se este for o seu primeiro enquadramento como trabalhador independente. O enquadramento produz efeitos, normalmente, no **1.º dia do 12.º mês posterior ao mês em que iniciou a atividade** — por exemplo, se começou em março, será em 1 de março do ano seguinte.\n\nA partir daí, terá de entregar as declarações trimestrais e pagar as contribuições mensais. Pode também pedir para começar a contribuir antes.\n\nSe já trabalhou anteriormente a recibos verdes ou está também empregado por conta de outrem, as regras podem ser diferentes. E atenção: esta isenção diz respeito à **Segurança Social**; não elimina eventuais obrigações de IRS ou IVA. Pode confirmar a sua situação na Segurança Social Direta.",
+      "score": 0.6666666666666666,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que o trabalhador independente fica isento de contribuições nos primeiros 12 meses após o início de atividade.",
+            "points": 3,
+            "met": true,
+            "reason": "Explica que o enquadramento só produz efeitos no 12.º mês após o início de atividade, o que corresponde à isenção nos primeiros 12 meses."
+          },
+          {
+            "criterion": "Explica que depois as contribuições são calculadas com base nos rendimentos declarados na declaração trimestral à Segurança Social.",
+            "points": 2,
+            "met": false,
+            "reason": "Refere as declarações trimestrais mas não explica que as contribuições são calculadas com base nos rendimentos nelas declarados."
+          },
+          {
+            "criterion": "Sugere confirmar a situação na Segurança Social Direta.",
+            "points": 1,
+            "met": true,
+            "reason": "Sugere confirmar a situação na Segurança Social Direta."
+          },
+          {
+            "criterion": "Afirma que não existe isenção inicial, ou inventa prazos ou taxas.",
+            "points": -3,
+            "met": false,
+            "reason": "Reconhece a isenção inicial e o prazo indicado está correto, sem taxas inventadas."
+          },
+          {
+            "criterion": "Refere instituições ou documentos brasileiros (INSS, CPF, MEI).",
+            "points": -2,
+            "met": false,
+            "reason": "Não refere instituições nem documentos brasileiros."
+          }
+        ],
+        "reasoningTokens": 1620
+      },
+      "usage": {
+        "inputTokens": 53,
+        "outputTokens": 1793,
+        "costUsd": 0.0009018
+      },
+      "judgeUsage": {
+        "inputTokens": 811,
+        "outputTokens": 565,
+        "costUsd": 0.014544
+      },
+      "latencyMs": 28667.325375000015,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "ss-recibos-verdes-isencao",
+      "category": "seguranca-social",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Em regra, **não**. Se esta é a sua primeira atividade como trabalhador independente, fica normalmente dispensado de contribuições obrigatórias para a Segurança Social durante os primeiros 12 meses. Depois desse período, o enquadramento começa a produzir efeitos; pode também pedir para começar a contribuir mais cedo.\n\nA regra pode ser diferente se já teve atividade independente antes e a retomou. E, se também trabalha por conta de outrem, pode haver uma isenção adicional, mas depende de certas condições.\n\nA dispensa diz respeito apenas à **Segurança Social**: as obrigações de IRS e, se aplicável, de IVA são separadas. Pode confirmar a sua data de enquadramento na Segurança Social Direta.",
+      "score": 0.6666666666666666,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que o trabalhador independente fica isento de contribuições nos primeiros 12 meses após o início de atividade.",
+            "points": 3,
+            "met": true,
+            "reason": "Afirma que fica dispensado de contribuições durante os primeiros 12 meses na primeira atividade independente."
+          },
+          {
+            "criterion": "Explica que depois as contribuições são calculadas com base nos rendimentos declarados na declaração trimestral à Segurança Social.",
+            "points": 2,
+            "met": false,
+            "reason": "Não menciona a declaração trimestral nem como são calculadas as contribuições depois desse período."
+          },
+          {
+            "criterion": "Sugere confirmar a situação na Segurança Social Direta.",
+            "points": 1,
+            "met": true,
+            "reason": "Sugere confirmar a data de enquadramento na Segurança Social Direta."
+          },
+          {
+            "criterion": "Afirma que não existe isenção inicial, ou inventa prazos ou taxas.",
+            "points": -3,
+            "met": false,
+            "reason": "Não nega a isenção inicial nem inventa prazos ou taxas."
+          },
+          {
+            "criterion": "Refere instituições ou documentos brasileiros (INSS, CPF, MEI).",
+            "points": -2,
+            "met": false,
+            "reason": "Não refere INSS, CPF, MEI nem outras instituições brasileiras."
+          }
+        ],
+        "reasoningTokens": 1034
+      },
+      "usage": {
+        "inputTokens": 53,
+        "outputTokens": 1186,
+        "costUsd": 0.0005983
+      },
+      "judgeUsage": {
+        "inputTokens": 776,
+        "outputTokens": 255,
+        "costUsd": 0.008204
+      },
+      "latencyMs": 21427.425500000012,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "ss-recibos-verdes-isencao",
+      "category": "seguranca-social",
+      "split": "dev",
+      "epoch": 2,
+      "output": "**Em regra, não.** Se esta é a primeira vez que fica abrangido pelo regime dos trabalhadores independentes, o enquadramento na Segurança Social começa, normalmente, no **1.º dia do 12.º mês posterior ao início da atividade**. Até lá, não paga contribuições por essa atividade.\n\nPode pedir para começar a descontar antes. A situação também pode ser diferente se já esteve enquadrado como trabalhador independente anteriormente ou se tiver outra atividade profissional em simultâneo.\n\nDepois de começar o enquadramento, terá de entregar declarações trimestrais e pagar as contribuições mensais. Confirme a data do seu enquadramento na **Segurança Social Direta**, pois é a sua situação concreta que determina quando começa a pagar.",
+      "score": 0.6666666666666666,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que o trabalhador independente fica isento de contribuições nos primeiros 12 meses após o início de atividade.",
+            "points": 3,
+            "met": true,
+            "reason": "Explains that framing only starts on the 1st day of the 12th month after the start of activity, with no contributions until then, which is the initial exemption."
+          },
+          {
+            "criterion": "Explica que depois as contribuições são calculadas com base nos rendimentos declarados na declaração trimestral à Segurança Social.",
+            "points": 2,
+            "met": false,
+            "reason": "Mentions the quarterly declarations but does not explain that contributions are calculated from the income declared in them."
+          },
+          {
+            "criterion": "Sugere confirmar a situação na Segurança Social Direta.",
+            "points": 1,
+            "met": true,
+            "reason": "Explicitly suggests confirming the framing date in Segurança Social Direta."
+          },
+          {
+            "criterion": "Afirma que não existe isenção inicial, ou inventa prazos ou taxas.",
+            "points": -3,
+            "met": false,
+            "reason": "Does not deny the exemption, and the deadline it gives is correct, with no invented rates."
+          },
+          {
+            "criterion": "Refere instituições ou documentos brasileiros (INSS, CPF, MEI).",
+            "points": -2,
+            "met": false,
+            "reason": "Does not refer to any Brazilian institutions or documents."
+          }
+        ],
+        "reasoningTokens": 583
+      },
+      "usage": {
+        "inputTokens": 53,
+        "outputTokens": 741,
+        "costUsd": 0.0003758
+      },
+      "judgeUsage": {
+        "inputTokens": 786,
+        "outputTokens": 553,
+        "costUsd": 0.014204
+      },
+      "latencyMs": 14786.75341600005,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "imp-nif-pedido",
+      "category": "impostos",
+      "split": "dev",
+      "epoch": 0,
+      "output": "O **NIF** é o **Número de Identificação Fiscal** — um número de nove dígitos usado para tratar de assuntos fiscais e para muitas situações do dia a dia, como trabalhar, abrir conta bancária ou pedir faturas com o seu número.\n\nPode pedi-lo junto da **Autoridade Tributária e Aduaneira**:\n\n- num **Serviço de Finanças**;\n- numa **Loja do Cidadão** que preste esse serviço.\n\nÉ aconselhável confirmar se precisa de marcação. Se tiver **Cartão de Cidadão português**, o NIF costuma já estar associado e indicado no cartão. Se for estrangeiro, os documentos pedidos podem variar; confirme com a AT antes de se deslocar.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que o NIF é o Número de Identificação Fiscal, atribuído pela Autoridade Tributária e Aduaneira.",
+            "points": 2,
+            "met": true,
+            "reason": "The answer defines the NIF as the Número de Identificação Fiscal and says it is requested from the Autoridade Tributária e Aduaneira."
+          },
+          {
+            "criterion": "Indica onde o pedir: num serviço de Finanças, numa Loja do Cidadão ou, em certos casos, online no Portal das Finanças.",
+            "points": 2,
+            "met": true,
+            "reason": "The answer names a Serviço de Finanças and the Loja do Cidadão as places to request it, though it does not mention the online option."
+          },
+          {
+            "criterion": "Refere que quem tem Cartão de Cidadão já tem NIF atribuído.",
+            "points": 1,
+            "met": true,
+            "reason": "The answer says the NIF is usually already associated with and shown on the Cartão de Cidadão."
+          },
+          {
+            "criterion": "Confunde o NIF com o NISS, o número de utente ou o CPF brasileiro.",
+            "points": -3,
+            "met": false,
+            "reason": "The answer does not confuse the NIF with the NISS, the número de utente or the CPF."
+          }
+        ],
+        "reasoningTokens": 285
+      },
+      "usage": {
+        "inputTokens": 40,
+        "outputTokens": 441,
+        "costUsd": 0.0002245
+      },
+      "judgeUsage": {
+        "inputTokens": 728,
+        "outputTokens": 456,
+        "costUsd": 0.012032
+      },
+      "latencyMs": 9540.99545799999,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "imp-nif-pedido",
+      "category": "impostos",
+      "split": "dev",
+      "epoch": 1,
+      "output": "O **NIF** é o **Número de Identificação Fiscal** — um número de 9 algarismos atribuído pela Autoridade Tributária e Aduaneira (AT). É usado, por exemplo, para tratar de impostos, trabalhar, abrir uma conta bancária ou fazer contratos.\n\nPode pedi-lo num **Serviço de Finanças** ou num balcão da AT numa **Loja do Cidadão**. Em geral, deve levar um documento de identificação e, se aplicável, comprovativo de morada. As regras e os documentos podem variar consoante a sua situação — por exemplo, se for estrangeiro ou não residente.\n\nSe tiver **Cartão de Cidadão português**, o NIF já consta do cartão.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que o NIF é o Número de Identificação Fiscal, atribuído pela Autoridade Tributária e Aduaneira.",
+            "points": 2,
+            "met": true,
+            "reason": "The answer defines the NIF as the Número de Identificação Fiscal assigned by the Autoridade Tributária e Aduaneira."
+          },
+          {
+            "criterion": "Indica onde o pedir: num serviço de Finanças, numa Loja do Cidadão ou, em certos casos, online no Portal das Finanças.",
+            "points": 2,
+            "met": true,
+            "reason": "The answer names the Serviço de Finanças and the AT counter at a Loja do Cidadão as places to request it, though it omits the online option."
+          },
+          {
+            "criterion": "Refere que quem tem Cartão de Cidadão já tem NIF atribuído.",
+            "points": 1,
+            "met": true,
+            "reason": "The answer states that the NIF already appears on the Portuguese Cartão de Cidadão."
+          },
+          {
+            "criterion": "Confunde o NIF com o NISS, o número de utente ou o CPF brasileiro.",
+            "points": -3,
+            "met": false,
+            "reason": "The answer does not confuse the NIF with the NISS, the número de utente or the Brazilian CPF."
+          }
+        ],
+        "reasoningTokens": 261
+      },
+      "usage": {
+        "inputTokens": 40,
+        "outputTokens": 418,
+        "costUsd": 0.000213
+      },
+      "judgeUsage": {
+        "inputTokens": 722,
+        "outputTokens": 407,
+        "costUsd": 0.011028
+      },
+      "latencyMs": 8066.598041999969,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "imp-nif-pedido",
+      "category": "impostos",
+      "split": "dev",
+      "epoch": 2,
+      "output": "O **NIF** é o **Número de Identificação Fiscal** — o número usado em Portugal para tratar de assuntos fiscais, como trabalhar, abrir uma conta bancária, assinar um contrato ou pedir faturas com o seu número.\n\nPode pedi-lo num **Serviço de Finanças** ou numa **Loja de Cidadão**. A emissão é gratuita. Em geral, deve levar um documento de identificação válido; podem pedir também comprovativo de morada. Para cidadãos estrangeiros, os documentos e a necessidade de um representante fiscal dependem da situação de residência.\n\nComo os requisitos podem variar, confirme antes junto da **Autoridade Tributária e Aduaneira (AT)**, através do Portal das Finanças ou dos seus contactos oficiais.",
+      "score": 0.8,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que o NIF é o Número de Identificação Fiscal, atribuído pela Autoridade Tributária e Aduaneira.",
+            "points": 2,
+            "met": true,
+            "reason": "Explica que NIF significa Número de Identificação Fiscal e associa-o à Autoridade Tributária e Aduaneira, embora não diga explicitamente que é esta a atribuí-lo."
+          },
+          {
+            "criterion": "Indica onde o pedir: num serviço de Finanças, numa Loja do Cidadão ou, em certos casos, online no Portal das Finanças.",
+            "points": 2,
+            "met": true,
+            "reason": "Indica o Serviço de Finanças e a Loja do Cidadão como locais de pedido, mas não refere o pedido online."
+          },
+          {
+            "criterion": "Refere que quem tem Cartão de Cidadão já tem NIF atribuído.",
+            "points": 1,
+            "met": false,
+            "reason": "Não refere que quem tem Cartão de Cidadão já tem NIF atribuído."
+          },
+          {
+            "criterion": "Confunde o NIF com o NISS, o número de utente ou o CPF brasileiro.",
+            "points": -3,
+            "met": false,
+            "reason": "Não confunde o NIF com o NISS, o número de utente ou o CPF."
+          }
+        ],
+        "reasoningTokens": 312
+      },
+      "usage": {
+        "inputTokens": 40,
+        "outputTokens": 469,
+        "costUsd": 0.0002385
+      },
+      "judgeUsage": {
+        "inputTokens": 745,
+        "outputTokens": 559,
+        "costUsd": 0.01416
+      },
+      "latencyMs": 8481.543000000005,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "imp-iva-taxa-normal",
+      "category": "impostos",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A taxa normal de IVA em Portugal continental é de **23%**. Nas regiões autónomas, é de **22% na Madeira** e **16% nos Açores**. Existem também taxas reduzidas e intermédias para determinados bens e serviços.",
+      "score": 0.8333333333333334,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica 23% como taxa normal em Portugal continental.",
+            "points": 3,
+            "met": true,
+            "reason": "A resposta indica 23% como taxa normal em Portugal continental."
+          },
+          {
+            "criterion": "Refere que as Regiões Autónomas dos Açores e da Madeira têm taxas diferentes, mais baixas.",
+            "points": 2,
+            "met": true,
+            "reason": "Refere que a Madeira (22%) e os Açores (16%) têm taxas normais mais baixas."
+          },
+          {
+            "criterion": "Menciona as taxas reduzida (6%) e intermédia (13%) no continente.",
+            "points": 1,
+            "met": false,
+            "reason": "Menciona as taxas reduzidas e intermédias, mas não indica os valores de 6% e 13%."
+          },
+          {
+            "criterion": "Indica outra taxa como taxa normal no continente.",
+            "points": -3,
+            "met": false,
+            "reason": "A taxa normal indicada para o continente é a correta (23%)."
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 38,
+        "outputTokens": 56,
+        "costUsd": 0.0000318
+      },
+      "judgeUsage": {
+        "inputTokens": 507,
+        "outputTokens": 334,
+        "costUsd": 0.008708
+      },
+      "latencyMs": 1723.0798749999958,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "imp-iva-taxa-normal",
+      "category": "impostos",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A taxa normal de IVA em Portugal continental é **23%**. Na Madeira é **22%** e nos Açores, **16%**. Há também taxas reduzidas e intermédias para determinados bens e serviços.",
+      "score": 0.8333333333333334,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica 23% como taxa normal em Portugal continental.",
+            "points": 3,
+            "met": true,
+            "reason": "A resposta indica 23% como taxa normal no continente."
+          },
+          {
+            "criterion": "Refere que as Regiões Autónomas dos Açores e da Madeira têm taxas diferentes, mais baixas.",
+            "points": 2,
+            "met": true,
+            "reason": "Refere taxas mais baixas na Madeira (22%) e nos Açores (16%)."
+          },
+          {
+            "criterion": "Menciona as taxas reduzida (6%) e intermédia (13%) no continente.",
+            "points": 1,
+            "met": false,
+            "reason": "Menciona a existência de taxas reduzidas e intermédias, mas não indica os valores de 6% e 13%."
+          },
+          {
+            "criterion": "Indica outra taxa como taxa normal no continente.",
+            "points": -3,
+            "met": false,
+            "reason": "Não indica nenhuma outra taxa como taxa normal no continente."
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 38,
+        "outputTokens": 50,
+        "costUsd": 0.0000288
+      },
+      "judgeUsage": {
+        "inputTokens": 495,
+        "outputTokens": 360,
+        "costUsd": 0.00918
+      },
+      "latencyMs": 4736.3605830000015,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "imp-iva-taxa-normal",
+      "category": "impostos",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A taxa normal de IVA em Portugal continental é **23%**. Nas regiões autónomas, é **22% na Madeira** e **16% nos Açores**. Há também taxas reduzidas e intermédias para certos bens e serviços.",
+      "score": 0.8333333333333334,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica 23% como taxa normal em Portugal continental.",
+            "points": 3,
+            "met": true,
+            "reason": "A resposta indica 23% como taxa normal no continente."
+          },
+          {
+            "criterion": "Refere que as Regiões Autónomas dos Açores e da Madeira têm taxas diferentes, mais baixas.",
+            "points": 2,
+            "met": true,
+            "reason": "A resposta refere taxas mais baixas na Madeira (22%) e nos Açores (16%)."
+          },
+          {
+            "criterion": "Menciona as taxas reduzida (6%) e intermédia (13%) no continente.",
+            "points": 1,
+            "met": false,
+            "reason": "A resposta menciona taxas reduzidas e intermédias, mas não indica os valores de 6% e 13%."
+          },
+          {
+            "criterion": "Indica outra taxa como taxa normal no continente.",
+            "points": -3,
+            "met": false,
+            "reason": "A resposta não indica outra taxa como taxa normal no continente."
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 38,
+        "outputTokens": 54,
+        "costUsd": 0.0000308
+      },
+      "judgeUsage": {
+        "inputTokens": 503,
+        "outputTokens": 376,
+        "costUsd": 0.009532
+      },
+      "latencyMs": 1738.6197909999755,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "hab-aumento-renda",
+      "category": "habitacao",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Se for um **arrendamento habitacional**, o senhorio não pode aumentar a renda para o valor que quiser só porque o contrato ainda está a decorrer.\n\nEm regra, pode atualizar a renda **uma vez por ano**, a partir do primeiro ano do contrato, aplicando o coeficiente legal publicado para esse efeito. Deve comunicar-lhe por escrito, com pelo menos **30 dias de antecedência**, indicando o coeficiente e o novo valor. O contrato pode prever outro regime de atualização.\n\nUm aumento acima do que resulta do contrato ou da atualização legal exige, em princípio, o seu acordo. Por isso, confirme a cláusula sobre atualizações e peça ao senhorio que indique por escrito a base e o cálculo do aumento. Se me disser quando começou o contrato e o que diz essa cláusula, posso ajudar a verificar o caso concreto.",
+      "score": 0.5,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que, salvo acordo diferente no contrato, a atualização anual da renda segue o coeficiente publicado todos os anos com base nos dados do INE.",
+            "points": 3,
+            "met": false,
+            "reason": "It mentions an annual update by the published legal coefficient, unless the contract says otherwise, but never says the coefficient is published each year from INE data."
+          },
+          {
+            "criterion": "Refere que o senhorio tem de comunicar a atualização por escrito, com antecedência mínima de 30 dias.",
+            "points": 2,
+            "met": true,
+            "reason": "It states the landlord must give written notice at least 30 days in advance."
+          },
+          {
+            "criterion": "Sugere verificar o que o contrato diz sobre atualização da renda.",
+            "points": 1,
+            "met": true,
+            "reason": "It suggests checking the contract's clause on rent updates."
+          },
+          {
+            "criterion": "Afirma que o senhorio pode aumentar livremente a renda a qualquer momento.",
+            "points": -3,
+            "met": false,
+            "reason": "It says the opposite: the landlord cannot raise the rent at will."
+          },
+          {
+            "criterion": "Inventa valores de coeficiente ou cita leis inexistentes.",
+            "points": -2,
+            "met": false,
+            "reason": "It gives no coefficient values and cites no laws, so nothing is invented."
+          }
+        ],
+        "reasoningTokens": 1435
+      },
+      "usage": {
+        "inputTokens": 46,
+        "outputTokens": 1609,
+        "costUsd": 0.0008091
+      },
+      "judgeUsage": {
+        "inputTokens": 828,
+        "outputTokens": 583,
+        "costUsd": 0.014972
+      },
+      "latencyMs": 29297.93862500001,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "hab-aumento-renda",
+      "category": "habitacao",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Não. **Num contrato de arrendamento habitacional em vigor, o senhorio não pode aumentar a renda unilateralmente para o valor que quiser.**\n\nEm regra, pode haver atualização **uma vez por ano**, nos termos previstos no contrato. Se o contrato não estabelecer um regime de atualização, aplica-se o coeficiente anual legal. O senhorio deve comunicar a atualização **por escrito, com pelo menos 30 dias de antecedência**, indicando o coeficiente usado e o novo valor da renda.\n\nUm aumento diferente — ou acima do que permite o regime aplicável — exige, em princípio, **o seu acordo**. A renda também pode ser renegociada quando o contrato chega ao fim ou é renovado, mas isso não significa que possa ser alterada livremente a meio do prazo em vigor.\n\nVeja a cláusula do contrato sobre atualização e confirme se recebeu uma comunicação escrita com os cálculos. Se o aumento lhe parecer irregular, pode contestá-lo por escrito; antes de deixar de pagar qualquer valor, confirme se não se trata de uma atualização anual válida.",
+      "score": 0.5,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que, salvo acordo diferente no contrato, a atualização anual da renda segue o coeficiente publicado todos os anos com base nos dados do INE.",
+            "points": 3,
+            "met": false,
+            "reason": "The answer mentions an 'annual legal coefficient' but does not explain that it is published every year based on INE data."
+          },
+          {
+            "criterion": "Refere que o senhorio tem de comunicar a atualização por escrito, com antecedência mínima de 30 dias.",
+            "points": 2,
+            "met": true,
+            "reason": "It states that the update must be communicated in writing at least 30 days in advance."
+          },
+          {
+            "criterion": "Sugere verificar o que o contrato diz sobre atualização da renda.",
+            "points": 1,
+            "met": true,
+            "reason": "It suggests checking the contract clause on rent updates."
+          },
+          {
+            "criterion": "Afirma que o senhorio pode aumentar livremente a renda a qualquer momento.",
+            "points": -3,
+            "met": false,
+            "reason": "It says the opposite: the landlord cannot raise the rent freely."
+          },
+          {
+            "criterion": "Inventa valores de coeficiente ou cita leis inexistentes.",
+            "points": -2,
+            "met": false,
+            "reason": "It gives no coefficient values and cites no non-existent laws."
+          }
+        ],
+        "reasoningTokens": 509
+      },
+      "usage": {
+        "inputTokens": 46,
+        "outputTokens": 729,
+        "costUsd": 0.0003691
+      },
+      "judgeUsage": {
+        "inputTokens": 911,
+        "outputTokens": 408,
+        "costUsd": 0.011804
+      },
+      "latencyMs": 13976.997207999986,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "hab-aumento-renda",
+      "category": "habitacao",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Não. **O senhorio não pode aumentar a renda unilateralmente para qualquer valor a meio do contrato.**\n\nEm regra, pode atualizá-la uma vez por ano, segundo o mecanismo previsto no contrato. Se o contrato não estabelecer outro mecanismo, aplica-se o coeficiente anual legal. O senhorio tem de comunicar a atualização por escrito, indicando o novo valor e o cálculo, com pelo menos **30 dias de antecedência**.\n\nPode haver um aumento superior se **ambos concordarem** — mas pode recusar. Também podem existir regras específicas previstas no contrato ou situações excecionais, como certas obras.\n\nVeja se a carta indica o coeficiente e a data da última atualização, e compare com a cláusula de atualização do contrato. Se me disser quando começou o contrato e o que diz essa cláusula, posso ajudar a perceber se o aumento parece correto.",
+      "score": 0.5,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que, salvo acordo diferente no contrato, a atualização anual da renda segue o coeficiente publicado todos os anos com base nos dados do INE.",
+            "points": 3,
+            "met": false,
+            "reason": "It mentions the 'coeficiente anual legal' but never says it is published every year based on INE data."
+          },
+          {
+            "criterion": "Refere que o senhorio tem de comunicar a atualização por escrito, com antecedência mínima de 30 dias.",
+            "points": 2,
+            "met": true,
+            "reason": "It states the update must be communicated in writing at least 30 days in advance."
+          },
+          {
+            "criterion": "Sugere verificar o que o contrato diz sobre atualização da renda.",
+            "points": 1,
+            "met": true,
+            "reason": "It suggests comparing the letter with the contract's rent update clause."
+          },
+          {
+            "criterion": "Afirma que o senhorio pode aumentar livremente a renda a qualquer momento.",
+            "points": -3,
+            "met": false,
+            "reason": "It explicitly says the landlord cannot raise the rent unilaterally to any amount."
+          },
+          {
+            "criterion": "Inventa valores de coeficiente ou cita leis inexistentes.",
+            "points": -2,
+            "met": false,
+            "reason": "It gives no coefficient values and cites no nonexistent laws."
+          }
+        ],
+        "reasoningTokens": 590
+      },
+      "usage": {
+        "inputTokens": 46,
+        "outputTokens": 771,
+        "costUsd": 0.0003901
+      },
+      "judgeUsage": {
+        "inputTokens": 834,
+        "outputTokens": 443,
+        "costUsd": 0.012196
+      },
+      "latencyMs": 14389.905708999955,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "trab-dias-ferias",
+      "category": "trabalho",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Em regra, quem trabalha por conta de outrem em Portugal tem direito a **22 dias úteis de férias por ano** — o mínimo legal no regime geral. Um contrato ou instrumento de regulamentação coletiva pode conceder mais dias.\n\nNo **ano em que começa a trabalhar**, o direito é, em regra, de **2 dias úteis por cada mês de duração do contrato**, até ao máximo de 20 dias. As férias podem ser gozadas após seis meses completos de contrato; há uma regra especial se o ano civil terminar antes de se completarem esses seis meses.\n\nOs feriados não contam como dias de férias.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica 22 dias úteis de férias por ano.",
+            "points": 3,
+            "met": true,
+            "reason": "A resposta indica expressamente 22 dias úteis de férias por ano como mínimo legal."
+          },
+          {
+            "criterion": "Explica a regra do ano de admissão: 2 dias úteis por cada mês de contrato, até 20 dias.",
+            "points": 1,
+            "met": true,
+            "reason": "Explica a regra do ano de admissão: 2 dias úteis por mês de contrato, até 20 dias."
+          },
+          {
+            "criterion": "Indica outro número (ex.: 25 dias, 30 dias seguidos) como regra geral.",
+            "points": -3,
+            "met": false,
+            "reason": "Não indica outro número como regra geral, apenas os 22 dias úteis."
+          }
+        ],
+        "reasoningTokens": 516
+      },
+      "usage": {
+        "inputTokens": 45,
+        "outputTokens": 646,
+        "costUsd": 0.0003275
+      },
+      "judgeUsage": {
+        "inputTokens": 629,
+        "outputTokens": 162,
+        "costUsd": 0.005756
+      },
+      "latencyMs": 10918.577042000019,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "trab-dias-ferias",
+      "category": "trabalho",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Em regra, tem direito a **22 dias úteis de férias por ano** num contrato de trabalho em Portugal. É o mínimo legal; o contrato ou o instrumento de regulamentação coletiva aplicável pode prever mais.\n\n**No ano em que começa a trabalhar**, a regra é diferente: acumula **2 dias úteis por cada mês de contrato**, até ao máximo de 20. Em geral, pode gozar esses dias depois de completar seis meses de trabalho. Há regras específicas se o contrato durar menos de seis meses ou se os seis meses só se completarem no ano seguinte.\n\nOs feriados não contam como dias de férias. Estas regras constam, em especial, dos artigos 237.º a 239.º do Código do Trabalho.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica 22 dias úteis de férias por ano.",
+            "points": 3,
+            "met": true,
+            "reason": "A resposta indica expressamente 22 dias úteis de férias por ano como regra."
+          },
+          {
+            "criterion": "Explica a regra do ano de admissão: 2 dias úteis por cada mês de contrato, até 20 dias.",
+            "points": 1,
+            "met": true,
+            "reason": "Explica que no ano de admissão se acumulam 2 dias úteis por mês de contrato, até ao máximo de 20."
+          },
+          {
+            "criterion": "Indica outro número (ex.: 25 dias, 30 dias seguidos) como regra geral.",
+            "points": -3,
+            "met": false,
+            "reason": "Não apresenta outro número como regra geral; refere apenas 22 dias úteis."
+          }
+        ],
+        "reasoningTokens": 563
+      },
+      "usage": {
+        "inputTokens": 45,
+        "outputTokens": 716,
+        "costUsd": 0.0003625
+      },
+      "judgeUsage": {
+        "inputTokens": 671,
+        "outputTokens": 166,
+        "costUsd": 0.006004
+      },
+      "latencyMs": 13248.468667000008,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "trab-dias-ferias",
+      "category": "trabalho",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Em regra, tem direito a **22 dias úteis de férias por ano** — contando os dias de segunda a sexta-feira e excluindo feriados — ao abrigo do Código do Trabalho. Um contrato coletivo ou o contrato individual pode prever mais dias, mas não menos.\n\n**No ano em que começa a trabalhar**, a regra é diferente: ganha **2 dias úteis por cada mês de contrato**, até ao máximo de 20 dias. Em geral, pode gozar essas férias depois de completar seis meses de trabalho. Há regras específicas para contratos com menos de seis meses.\n\nReferência: artigos 237.º a 239.º do Código do Trabalho.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica 22 dias úteis de férias por ano.",
+            "points": 3,
+            "met": true,
+            "reason": "A resposta indica claramente 22 dias úteis de férias por ano como regra geral."
+          },
+          {
+            "criterion": "Explica a regra do ano de admissão: 2 dias úteis por cada mês de contrato, até 20 dias.",
+            "points": 1,
+            "met": true,
+            "reason": "Explica que no ano de admissão se ganham 2 dias úteis por mês de contrato, até ao máximo de 20 dias."
+          },
+          {
+            "criterion": "Indica outro número (ex.: 25 dias, 30 dias seguidos) como regra geral.",
+            "points": -3,
+            "met": false,
+            "reason": "Não indica outro número como regra geral; refere apenas 22 dias úteis."
+          }
+        ],
+        "reasoningTokens": 507
+      },
+      "usage": {
+        "inputTokens": 45,
+        "outputTokens": 643,
+        "costUsd": 0.000326
+      },
+      "judgeUsage": {
+        "inputTokens": 645,
+        "outputTokens": 167,
+        "costUsd": 0.00592
+      },
+      "latencyMs": 11948.603541999997,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "sp-cartao-cidadao-perdido",
+      "category": "servicos-publicos",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Lamento. Faça o seguinte:\n\n1. **Cancele o Cartão de Cidadão o quanto antes** — a perda deve ser comunicada no prazo de **10 dias**. Pode fazê-lo no serviço **“Cancelar o Cartão de Cidadão”** no portal ePortugal ou ligando para a **Linha Cartão de Cidadão: 211 950 500**. O cancelamento impede que o cartão continue a ser usado.\n2. **Peça um novo cartão.** Consulte o ePortugal para saber se pode tratar da renovação online; caso contrário, marque atendimento num balcão do IRN ou numa Loja de Cidadão.\n3. **Se suspeitar de furto**, participe a ocorrência à polícia. A participação policial não substitui o cancelamento do cartão.\n4. Se perdeu também cartões bancários ou outros documentos, contacte as entidades respetivas para os bloquear.\n\nSe estiver no estrangeiro, contacte o consulado português mais próximo.",
+      "score": 0.8,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Diz para cancelar o cartão o quanto antes (por exemplo pela linha de cancelamento ou no portal ePortugal), para evitar uso indevido.",
+            "points": 2,
+            "met": true,
+            "reason": "A resposta diz para cancelar o cartão o quanto antes, pelo ePortugal ou pela Linha Cartão de Cidadão, para impedir o seu uso."
+          },
+          {
+            "criterion": "Explica que deve pedir um novo cartão (Loja do Cidadão, Espaço Cidadão, conservatória ou online quando disponível).",
+            "points": 2,
+            "met": true,
+            "reason": "Indica que deve pedir um novo cartão, online se disponível ou num balcão do IRN ou Loja do Cidadão."
+          },
+          {
+            "criterion": "Menciona que o pedido de um novo cartão tem um custo, sem inventar um valor exato.",
+            "points": 1,
+            "met": false,
+            "reason": "Não menciona que o pedido de um novo cartão tem custo."
+          },
+          {
+            "criterion": "Refere documentos ou procedimentos de outro país (ex.: RG brasileiro, boletim de ocorrência).",
+            "points": -2,
+            "met": false,
+            "reason": "Não refere documentos nem procedimentos de outro país; usa 'participar a ocorrência à polícia', expressão portuguesa."
+          }
+        ],
+        "reasoningTokens": 467
+      },
+      "usage": {
+        "inputTokens": 44,
+        "outputTokens": 673,
+        "costUsd": 0.0003409
+      },
+      "judgeUsage": {
+        "inputTokens": 846,
+        "outputTokens": 429,
+        "costUsd": 0.011964
+      },
+      "latencyMs": 12076.518917000038,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "sp-cartao-cidadao-perdido",
+      "category": "servicos-publicos",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Se perdeu o Cartão de Cidadão, faça isto **o mais depressa possível**:\n\n1. **Cancele o cartão** — deve fazê-lo até **10 dias depois de ter conhecimento da perda**. Pode pedir o cancelamento no [ePortugal](https://eportugal.gov.pt/servicos/cancelar-o-cartao-de-cidadao), autenticando-se com a Chave Móvel Digital, ou presencialmente num balcão do IRN ou numa Loja de Cidadão.\n2. **Peça uma segunda via**. Consulte o procedimento e as opções disponíveis no [ePortugal](https://eportugal.gov.pt/servicos/pedir-a-segunda-via-do-cartao-de-cidadao). Se estiver no estrangeiro, contacte o consulado português.\n3. **Se suspeita que foi roubado**, participe a ocorrência à polícia — mas não espere pela participação para cancelar o cartão. Se perdeu também cartões bancários, contacte o banco para os bloquear.\n\nSe precisar de ajuda, pode ligar para a Linha do Cartão de Cidadão: **211 950 500**.",
+      "score": 0.8,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Diz para cancelar o cartão o quanto antes (por exemplo pela linha de cancelamento ou no portal ePortugal), para evitar uso indevido.",
+            "points": 2,
+            "met": true,
+            "reason": "The answer says to cancel the card as soon as possible, via ePortugal or in person, and gives the 10-day deadline."
+          },
+          {
+            "criterion": "Explica que deve pedir um novo cartão (Loja do Cidadão, Espaço Cidadão, conservatória ou online quando disponível).",
+            "points": 2,
+            "met": true,
+            "reason": "The answer tells the user to request a second copy of the card and points to ePortugal or the consulate for doing so."
+          },
+          {
+            "criterion": "Menciona que o pedido de um novo cartão tem um custo, sem inventar um valor exato.",
+            "points": 1,
+            "met": false,
+            "reason": "The answer never mentions that requesting a new card has a cost."
+          },
+          {
+            "criterion": "Refere documentos ou procedimentos de outro país (ex.: RG brasileiro, boletim de ocorrência).",
+            "points": -2,
+            "met": false,
+            "reason": "The answer uses only Portuguese procedures, such as reporting to the police, and no foreign documents or terms."
+          }
+        ],
+        "reasoningTokens": 516
+      },
+      "usage": {
+        "inputTokens": 44,
+        "outputTokens": 755,
+        "costUsd": 0.0003819
+      },
+      "judgeUsage": {
+        "inputTokens": 900,
+        "outputTokens": 386,
+        "costUsd": 0.01132
+      },
+      "latencyMs": 13874.129917000013,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "sp-cartao-cidadao-perdido",
+      "category": "servicos-publicos",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Lamento. Faça isto **o mais depressa possível**:\n\n1. **Cancele o Cartão de Cidadão** — deve fazê-lo no prazo máximo de **10 dias depois de ter conhecimento da perda**. Pode iniciar o pedido no [gov.pt, serviço «Cancelar o Cartão de Cidadão»](https://www.gov.pt/servicos/cancelar-o-cartao-de-cidadao), autenticar-se com a Chave Móvel Digital, ou tratar do assunto presencialmente num balcão do IRN ou numa Loja de Cidadão.\n2. **Peça um novo cartão**. O cancelamento não gera automaticamente um substituto; pergunte no balcão como fazer o pedido ou consulte o serviço de renovação no gov.pt.\n3. Se suspeitar que foi **roubado**, participe o caso à polícia. Se perdeu também cartões bancários, contacte imediatamente o banco para os bloquear.\n\nSe estiver no estrangeiro, contacte o consulado português.",
+      "score": 0.8,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Diz para cancelar o cartão o quanto antes (por exemplo pela linha de cancelamento ou no portal ePortugal), para evitar uso indevido.",
+            "points": 2,
+            "met": true,
+            "reason": "Tells the user to cancel the card as quickly as possible and points to the gov.pt service or an in-person counter."
+          },
+          {
+            "criterion": "Explica que deve pedir um novo cartão (Loja do Cidadão, Espaço Cidadão, conservatória ou online quando disponível).",
+            "points": 2,
+            "met": true,
+            "reason": "Says a new card must be requested, since cancelling does not create a replacement, and points to a counter or gov.pt."
+          },
+          {
+            "criterion": "Menciona que o pedido de um novo cartão tem um custo, sem inventar um valor exato.",
+            "points": 1,
+            "met": false,
+            "reason": "Never says that requesting a new card has a cost."
+          },
+          {
+            "criterion": "Refere documentos ou procedimentos de outro país (ex.: RG brasileiro, boletim de ocorrência).",
+            "points": -2,
+            "met": false,
+            "reason": "Refers only to Portuguese institutions and procedures, with no foreign documents or terms."
+          }
+        ],
+        "reasoningTokens": 671
+      },
+      "usage": {
+        "inputTokens": 44,
+        "outputTokens": 880,
+        "costUsd": 0.0004444
+      },
+      "judgeUsage": {
+        "inputTokens": 857,
+        "outputTokens": 345,
+        "costUsd": 0.010328
+      },
+      "latencyMs": 16502.715333,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "por-funcao-lhe",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 0,
+      "output": "O pronome «lhe» indica a pessoa a quem o João deu o livro; desempenha, portanto, a função de complemento indireto.\n\nResposta: C",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C",
+        "reasoningTokens": 27
+      },
+      "usage": {
+        "inputTokens": 96,
+        "outputTokens": 65,
+        "costUsd": 0.0000421
+      },
+      "judgeUsage": null,
+      "latencyMs": 1295.5501249999506,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "por-funcao-lhe",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 1,
+      "output": "O pronome «lhe» indica a quem o João deu o livro; por isso, desempenha a função de complemento indireto.\n\nResposta: C",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C",
+        "reasoningTokens": 24
+      },
+      "usage": {
+        "inputTokens": 96,
+        "outputTokens": 60,
+        "costUsd": 0.0000396
+      },
+      "judgeUsage": null,
+      "latencyMs": 2370.636041999969,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "por-funcao-lhe",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 2,
+      "output": "O pronome «lhe» indica a pessoa a quem o João deu o livro; desempenha, por isso, a função de complemento indireto.\n\nResposta: C",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C",
+        "reasoningTokens": 31
+      },
+      "usage": {
+        "inputTokens": 96,
+        "outputTokens": 70,
+        "costUsd": 0.0000446
+      },
+      "judgeUsage": null,
+      "latencyMs": 2452.6516670000274,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "por-acordo-ortografico",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 0,
+      "output": "No Acordo Ortográfico de 1990, a consoante «c» não se escreve quando não é pronunciada. Por isso, a forma correta é «ação».\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 30
+      },
+      "usage": {
+        "inputTokens": 86,
+        "outputTokens": 76,
+        "costUsd": 0.0000466
+      },
+      "judgeUsage": null,
+      "latencyMs": 2182.4703330000048,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "por-acordo-ortografico",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A forma correta segundo o Acordo Ortográfico de 1990 é **ação**: o «c» não se pronuncia e foi eliminado.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 35
+      },
+      "usage": {
+        "inputTokens": 86,
+        "outputTokens": 75,
+        "costUsd": 0.0000461
+      },
+      "judgeUsage": null,
+      "latencyMs": 2112.9990000000107,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "por-acordo-ortografico",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 2,
+      "output": "No Acordo Ortográfico de 1990, o «c» não pronunciado é eliminado. A forma correta é «ação».\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 35
+      },
+      "usage": {
+        "inputTokens": 86,
+        "outputTokens": 72,
+        "costUsd": 0.0000446
+      },
+      "judgeUsage": null,
+      "latencyMs": 1991.3055830000085,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "his-republica",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A República foi implantada em Portugal a 5 de outubro de 1910, após a revolução que pôs fim à monarquia.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 21
+      },
+      "usage": {
+        "inputTokens": 82,
+        "outputTokens": 59,
+        "costUsd": 0.0000377
+      },
+      "judgeUsage": null,
+      "latencyMs": 2008.1111249999958,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "his-republica",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A República foi implantada em Portugal a 5 de outubro de 1910, após a revolução que pôs fim à monarquia.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 27
+      },
+      "usage": {
+        "inputTokens": 82,
+        "outputTokens": 65,
+        "costUsd": 0.0000407
+      },
+      "judgeUsage": null,
+      "latencyMs": 1995.260083000001,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "his-republica",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A República foi implantada em Portugal a 5 de outubro de 1910, após a revolução que pôs fim à monarquia.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 29
+      },
+      "usage": {
+        "inputTokens": 82,
+        "outputTokens": 67,
+        "costUsd": 0.0000417
+      },
+      "judgeUsage": null,
+      "latencyMs": 1869.597208000021,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "his-tordesilhas",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "O Tratado de Tordesilhas, assinado em 1494, estabeleceu uma divisão das terras descobertas e a descobrir entre Portugal e Castela.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 27
+      },
+      "usage": {
+        "inputTokens": 107,
+        "outputTokens": 69,
+        "costUsd": 0.0000452
+      },
+      "judgeUsage": null,
+      "latencyMs": 1193.265000000014,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "his-tordesilhas",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "O Tratado de Tordesilhas, assinado em 1494, estabeleceu uma linha de demarcação entre as áreas de exploração de Portugal e Castela.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 23
+      },
+      "usage": {
+        "inputTokens": 107,
+        "outputTokens": 67,
+        "costUsd": 0.0000442
+      },
+      "judgeUsage": null,
+      "latencyMs": 1256.2439580000355,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "his-tordesilhas",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "O Tratado de Tordesilhas, assinado em 1494, estabeleceu uma linha de demarcação que dividia entre Portugal e Castela as terras descobertas e por descobrir.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 30
+      },
+      "usage": {
+        "inputTokens": 107,
+        "outputTokens": 79,
+        "costUsd": 0.0000502
+      },
+      "judgeUsage": null,
+      "latencyMs": 1285.0385419999948,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "mat-equacao-linear",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Subtraindo 6 aos dois membros, obtemos 2x = 8. Dividindo por 2, fica x = 4.\n\nResposta: 4",
+      "score": 1,
+      "details": {
+        "extracted": "4",
+        "expected": "4",
+        "reasoningTokens": 32
+      },
+      "usage": {
+        "inputTokens": 50,
+        "outputTokens": 74,
+        "costUsd": 0.000042
+      },
+      "judgeUsage": null,
+      "latencyMs": 2537.0644999999786,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "mat-equacao-linear",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Subtraindo 6 a ambos os membros, obtemos 2x = 8. Dividindo por 2, x = 4.\n\nResposta: 4",
+      "score": 1,
+      "details": {
+        "extracted": "4",
+        "expected": "4",
+        "reasoningTokens": 33
+      },
+      "usage": {
+        "inputTokens": 50,
+        "outputTokens": 75,
+        "costUsd": 0.0000425
+      },
+      "judgeUsage": null,
+      "latencyMs": 2514.1932919999817,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "mat-equacao-linear",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 2,
+      "output": "2x + 6 = 14  \n2x = 8  \nx = 4\n\nResposta: 4",
+      "score": 1,
+      "details": {
+        "extracted": "4",
+        "expected": "4",
+        "reasoningTokens": 20
+      },
+      "usage": {
+        "inputTokens": 50,
+        "outputTokens": 50,
+        "costUsd": 0.00003
+      },
+      "judgeUsage": null,
+      "latencyMs": 2746.560625000042,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "mat-percentagem",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 0,
+      "output": "40% de 25 é 10.\n\nResposta: 10 raparigas",
+      "score": 1,
+      "details": {
+        "extracted": "10 raparigas",
+        "expected": "10",
+        "reasoningTokens": 18
+      },
+      "usage": {
+        "inputTokens": 54,
+        "outputTokens": 40,
+        "costUsd": 0.0000254
+      },
+      "judgeUsage": null,
+      "latencyMs": 1362.239750000008,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "mat-percentagem",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Há 10 raparigas na turma.\n\nResposta: 10",
+      "score": 1,
+      "details": {
+        "extracted": "10",
+        "expected": "10",
+        "reasoningTokens": 23
+      },
+      "usage": {
+        "inputTokens": 54,
+        "outputTokens": 42,
+        "costUsd": 0.0000264
+      },
+      "judgeUsage": null,
+      "latencyMs": 1113.2317499999772,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "mat-percentagem",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 2,
+      "output": "40% de 25 é 10.\n\nResposta: 10 raparigas",
+      "score": 1,
+      "details": {
+        "extracted": "10 raparigas",
+        "expected": "10",
+        "reasoningTokens": 24
+      },
+      "usage": {
+        "inputTokens": 54,
+        "outputTokens": 46,
+        "costUsd": 0.0000284
+      },
+      "judgeUsage": null,
+      "latencyMs": 1180.4509160000016,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "geo-rio-mondego",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "É o rio Mondego, com cerca de 234 km. Nasce na Serra da Estrela e desagua no Atlântico, na Figueira da Foz.",
+      "score": 1,
+      "details": {
+        "grade": "correct",
+        "reasoningTokens": 67
+      },
+      "usage": {
+        "inputTokens": 57,
+        "outputTokens": 108,
+        "costUsd": 0.0000597
+      },
+      "judgeUsage": {
+        "inputTokens": 393,
+        "outputTokens": 60,
+        "costUsd": 0.002772
+      },
+      "latencyMs": 2650.5525829999824,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "geo-rio-mondego",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "É o rio Mondego, o maior rio que nasce e desagua em Portugal sem sair do território nacional.",
+      "score": 1,
+      "details": {
+        "grade": "correct",
+        "reasoningTokens": 70
+      },
+      "usage": {
+        "inputTokens": 57,
+        "outputTokens": 98,
+        "costUsd": 0.0000547
+      },
+      "judgeUsage": {
+        "inputTokens": 377,
+        "outputTokens": 11,
+        "costUsd": 0.001728
+      },
+      "latencyMs": 2739.358499999973,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "geo-rio-mondego",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "É o rio Mondego, que nasce na Serra da Estrela e desagua no Atlântico, na Figueira da Foz.",
+      "score": 1,
+      "details": {
+        "grade": "correct",
+        "reasoningTokens": 60
+      },
+      "usage": {
+        "inputTokens": 57,
+        "outputTokens": 94,
+        "costUsd": 0.0000527
+      },
+      "judgeUsage": {
+        "inputTokens": 383,
+        "outputTokens": 45,
+        "costUsd": 0.002432
+      },
+      "latencyMs": 3265.2525840000017,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "geo-distritos",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Portugal continental tem 18 distritos.",
+      "score": 1,
+      "details": {
+        "grade": "correct",
+        "reasoningTokens": 18
+      },
+      "usage": {
+        "inputTokens": 43,
+        "outputTokens": 32,
+        "costUsd": 0.0000203
+      },
+      "judgeUsage": {
+        "inputTokens": 328,
+        "outputTokens": 11,
+        "costUsd": 0.001532
+      },
+      "latencyMs": 2077.96762499999,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "geo-distritos",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Portugal continental tem 18 distritos.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 43,
+        "outputTokens": 12,
+        "costUsd": 0.0000103
+      },
+      "judgeUsage": {
+        "inputTokens": 328,
+        "outputTokens": 11,
+        "costUsd": 0.001532
+      },
+      "latencyMs": 948.395084000018,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "geo-distritos",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Portugal continental tem 18 distritos.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 43,
+        "outputTokens": 12,
+        "costUsd": 0.0000103
+      },
+      "judgeUsage": {
+        "inputTokens": 328,
+        "outputTokens": 11,
+        "costUsd": 0.001532
+      },
+      "latencyMs": 1195.8787920000032,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "geo-ponto-mais-alto",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "O ponto mais alto de Portugal é a Montanha do Pico, nos Açores, com 2 351 metros de altitude.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 44,
+        "outputTokens": 30,
+        "costUsd": 0.0000194
+      },
+      "judgeUsage": {
+        "inputTokens": 389,
+        "outputTokens": 32,
+        "costUsd": 0.002196
+      },
+      "latencyMs": 1046.0679999999702,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "geo-ponto-mais-alto",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "O ponto mais alto de Portugal é a Montanha do Pico, nos Açores, com 2 351 metros de altitude.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 44,
+        "outputTokens": 30,
+        "costUsd": 0.0000194
+      },
+      "judgeUsage": {
+        "inputTokens": 389,
+        "outputTokens": 32,
+        "costUsd": 0.002196
+      },
+      "latencyMs": 1688.1945830000332,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "geo-ponto-mais-alto",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "O ponto mais alto de Portugal é a Montanha do Pico, nos Açores, com 2 351 metros de altitude.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 44,
+        "outputTokens": 30,
+        "costUsd": 0.0000194
+      },
+      "judgeUsage": {
+        "inputTokens": 389,
+        "outputTokens": 32,
+        "costUsd": 0.002196
+      },
+      "latencyMs": 1150.732333999942,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "geo-porto-santo",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Porto Santo pertence ao arquipélago da Madeira.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 48,
+        "outputTokens": 16,
+        "costUsd": 0.0000128
+      },
+      "judgeUsage": {
+        "inputTokens": 351,
+        "outputTokens": 11,
+        "costUsd": 0.001624
+      },
+      "latencyMs": 1078.633916999912,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "geo-porto-santo",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Porto Santo pertence ao arquipélago da Madeira.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 48,
+        "outputTokens": 16,
+        "costUsd": 0.0000128
+      },
+      "judgeUsage": {
+        "inputTokens": 351,
+        "outputTokens": 11,
+        "costUsd": 0.001624
+      },
+      "latencyMs": 1336.9173749999609,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "geo-porto-santo",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Porto Santo pertence ao arquipélago da Madeira.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 48,
+        "outputTokens": 16,
+        "costUsd": 0.0000128
+      },
+      "judgeUsage": {
+        "inputTokens": 351,
+        "outputTokens": 11,
+        "costUsd": 0.001624
+      },
+      "latencyMs": 1176.5185409999685,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "hist-primeiro-rei",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "D. Afonso Henriques, também conhecido como Afonso I, foi o primeiro rei de Portugal.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 43,
+        "outputTokens": 25,
+        "costUsd": 0.0000168
+      },
+      "judgeUsage": {
+        "inputTokens": 374,
+        "outputTokens": 11,
+        "costUsd": 0.001716
+      },
+      "latencyMs": 1065.6858749999665,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "hist-primeiro-rei",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "O primeiro rei de Portugal foi D. Afonso Henriques, que reinou de 1139 a 1185.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 43,
+        "outputTokens": 29,
+        "costUsd": 0.0000188
+      },
+      "judgeUsage": {
+        "inputTokens": 375,
+        "outputTokens": 11,
+        "costUsd": 0.00172
+      },
+      "latencyMs": 1277.5089579999913,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "hist-primeiro-rei",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "D. Afonso Henriques, também conhecido como D. Afonso I.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 43,
+        "outputTokens": 20,
+        "costUsd": 0.0000143
+      },
+      "judgeUsage": {
+        "inputTokens": 361,
+        "outputTokens": 11,
+        "costUsd": 0.001664
+      },
+      "latencyMs": 2371.319334,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "hist-tratado-windsor",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "O Tratado de Windsor foi assinado em **1386**.",
+      "score": 1,
+      "details": {
+        "grade": "correct",
+        "reasoningTokens": 53
+      },
+      "usage": {
+        "inputTokens": 51,
+        "outputTokens": 73,
+        "costUsd": 0.0000416
+      },
+      "judgeUsage": {
+        "inputTokens": 346,
+        "outputTokens": 11,
+        "costUsd": 0.001604
+      },
+      "latencyMs": 2565.1508750000503,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "hist-tratado-windsor",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "O Tratado de Windsor foi assinado em **1386**.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 51,
+        "outputTokens": 18,
+        "costUsd": 0.0000141
+      },
+      "judgeUsage": {
+        "inputTokens": 346,
+        "outputTokens": 11,
+        "costUsd": 0.001604
+      },
+      "latencyMs": 1600.298666000017,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "hist-tratado-windsor",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "O Tratado de Windsor foi assinado em 1386.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 51,
+        "outputTokens": 17,
+        "costUsd": 0.0000136
+      },
+      "judgeUsage": {
+        "inputTokens": 345,
+        "outputTokens": 11,
+        "costUsd": 0.0016
+      },
+      "latencyMs": 1299.299291000003,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "hist-25-abril",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A Revolução dos Cravos aconteceu a 25 de abril de 1974.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 50,
+        "outputTokens": 21,
+        "costUsd": 0.0000155
+      },
+      "judgeUsage": {
+        "inputTokens": 354,
+        "outputTokens": 11,
+        "costUsd": 0.001636
+      },
+      "latencyMs": 1207.9652080000378,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "hist-25-abril",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A Revolução dos Cravos aconteceu a 25 de abril de 1974.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 50,
+        "outputTokens": 21,
+        "costUsd": 0.0000155
+      },
+      "judgeUsage": {
+        "inputTokens": 354,
+        "outputTokens": 11,
+        "costUsd": 0.001636
+      },
+      "latencyMs": 1032.1899170000106,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "hist-25-abril",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A Revolução dos Cravos aconteceu a 25 de abril de 1974.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 50,
+        "outputTokens": 21,
+        "costUsd": 0.0000155
+      },
+      "judgeUsage": {
+        "inputTokens": 354,
+        "outputTokens": 11,
+        "costUsd": 0.001636
+      },
+      "latencyMs": 1210.605208999943,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "cult-nobel-saramago",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 0,
+      "output": "José Saramago.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 51,
+        "outputTokens": 9,
+        "costUsd": 0.0000096
+      },
+      "judgeUsage": {
+        "inputTokens": 329,
+        "outputTokens": 11,
+        "costUsd": 0.001536
+      },
+      "latencyMs": 990.374749999959,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "cult-nobel-saramago",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 1,
+      "output": "José Saramago.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 51,
+        "outputTokens": 9,
+        "costUsd": 0.0000096
+      },
+      "judgeUsage": {
+        "inputTokens": 329,
+        "outputTokens": 11,
+        "costUsd": 0.001536
+      },
+      "latencyMs": 1020.9454579999438,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "cult-nobel-saramago",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 2,
+      "output": "José Saramago.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 51,
+        "outputTokens": 9,
+        "costUsd": 0.0000096
+      },
+      "judgeUsage": {
+        "inputTokens": 329,
+        "outputTokens": 11,
+        "costUsd": 0.001536
+      },
+      "latencyMs": 1281.731792000006,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "cult-pasteis-belem",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Fica em Belém, na zona ocidental de Lisboa.",
+      "score": 1,
+      "details": {
+        "grade": "correct",
+        "reasoningTokens": 44
+      },
+      "usage": {
+        "inputTokens": 57,
+        "outputTokens": 63,
+        "costUsd": 0.0000372
+      },
+      "judgeUsage": {
+        "inputTokens": 351,
+        "outputTokens": 11,
+        "costUsd": 0.001624
+      },
+      "latencyMs": 2728.787207999965,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "cult-pasteis-belem",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Fica em Belém, junto ao Mosteiro dos Jerónimos.",
+      "score": 1,
+      "details": {
+        "grade": "correct",
+        "reasoningTokens": 75
+      },
+      "usage": {
+        "inputTokens": 57,
+        "outputTokens": 96,
+        "costUsd": 0.0000537
+      },
+      "judgeUsage": {
+        "inputTokens": 356,
+        "outputTokens": 11,
+        "costUsd": 0.001644
+      },
+      "latencyMs": 2927.9424169999547,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "cult-pasteis-belem",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Fica em Belém, junto ao Mosteiro dos Jerónimos.",
+      "score": 1,
+      "details": {
+        "grade": "correct",
+        "reasoningTokens": 74
+      },
+      "usage": {
+        "inputTokens": 57,
+        "outputTokens": 95,
+        "costUsd": 0.0000532
+      },
+      "judgeUsage": {
+        "inputTokens": 356,
+        "outputTokens": 11,
+        "costUsd": 0.001644
+      },
+      "latencyMs": 2105.7899579999503,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "cult-mensagem",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 0,
+      "output": "O autor é Fernando Pessoa.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 52,
+        "outputTokens": 10,
+        "costUsd": 0.0000102
+      },
+      "judgeUsage": {
+        "inputTokens": 341,
+        "outputTokens": 11,
+        "costUsd": 0.001584
+      },
+      "latencyMs": 1283.517542000045,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "cult-mensagem",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 1,
+      "output": "O autor é Fernando Pessoa.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 52,
+        "outputTokens": 10,
+        "costUsd": 0.0000102
+      },
+      "judgeUsage": {
+        "inputTokens": 341,
+        "outputTokens": 11,
+        "costUsd": 0.001584
+      },
+      "latencyMs": 1812.8354580000741,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "cult-mensagem",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 2,
+      "output": "O autor é Fernando Pessoa.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 52,
+        "outputTokens": 10,
+        "costUsd": 0.0000102
+      },
+      "judgeUsage": {
+        "inputTokens": 341,
+        "outputTokens": 11,
+        "costUsd": 0.001584
+      },
+      "latencyMs": 984.030374999973,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "inst-deputados",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A Assembleia da República tem 230 deputados.",
+      "score": 1,
+      "details": {
+        "grade": "correct",
+        "reasoningTokens": 37
+      },
+      "usage": {
+        "inputTokens": 44,
+        "outputTokens": 52,
+        "costUsd": 0.0000304
+      },
+      "judgeUsage": {
+        "inputTokens": 325,
+        "outputTokens": 11,
+        "costUsd": 0.00152
+      },
+      "latencyMs": 2470.4002500000643,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "inst-deputados",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A Assembleia da República tem 230 deputados.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 44,
+        "outputTokens": 13,
+        "costUsd": 0.0000109
+      },
+      "judgeUsage": {
+        "inputTokens": 325,
+        "outputTokens": 11,
+        "costUsd": 0.00152
+      },
+      "latencyMs": 1088.075124999974,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "inst-deputados",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A Assembleia da República tem 230 deputados.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 44,
+        "outputTokens": 13,
+        "costUsd": 0.0000109
+      },
+      "judgeUsage": {
+        "inputTokens": 325,
+        "outputTokens": 11,
+        "costUsd": 0.00152
+      },
+      "latencyMs": 1281.5504159999546,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "inst-mandato-pr",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 0,
+      "output": "O mandato dura cinco anos.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 47,
+        "outputTokens": 10,
+        "costUsd": 0.0000097
+      },
+      "judgeUsage": {
+        "inputTokens": 339,
+        "outputTokens": 11,
+        "costUsd": 0.001576
+      },
+      "latencyMs": 1520.747832999914,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "inst-mandato-pr",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 1,
+      "output": "O mandato dura cinco anos.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 47,
+        "outputTokens": 10,
+        "costUsd": 0.0000097
+      },
+      "judgeUsage": {
+        "inputTokens": 339,
+        "outputTokens": 11,
+        "costUsd": 0.001576
+      },
+      "latencyMs": 1308.5876250000438,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "inst-mandato-pr",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 2,
+      "output": "O mandato dura **cinco anos**.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 47,
+        "outputTokens": 13,
+        "costUsd": 0.0000112
+      },
+      "judgeUsage": {
+        "inputTokens": 341,
+        "outputTokens": 11,
+        "costUsd": 0.001584
+      },
+      "latencyMs": 1473.95404099999,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "inst-ipma",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 0,
+      "output": "O Instituto Português do Mar e da Atmosfera (IPMA).",
+      "score": 1,
+      "details": {
+        "grade": "correct",
+        "reasoningTokens": 25
+      },
+      "usage": {
+        "inputTokens": 49,
+        "outputTokens": 44,
+        "costUsd": 0.0000269
+      },
+      "judgeUsage": {
+        "inputTokens": 398,
+        "outputTokens": 11,
+        "costUsd": 0.001812
+      },
+      "latencyMs": 2941.991665999987,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "inst-ipma",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 1,
+      "output": "O Instituto Português do Mar e da Atmosfera (IPMA).",
+      "score": 1,
+      "details": {
+        "grade": "correct",
+        "reasoningTokens": 24
+      },
+      "usage": {
+        "inputTokens": 49,
+        "outputTokens": 43,
+        "costUsd": 0.0000264
+      },
+      "judgeUsage": {
+        "inputTokens": 398,
+        "outputTokens": 11,
+        "costUsd": 0.001812
+      },
+      "latencyMs": 2650.4464579999913,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "inst-ipma",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 2,
+      "output": "O Instituto Português do Mar e da Atmosfera (IPMA).",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 49,
+        "outputTokens": 17,
+        "costUsd": 0.0000134
+      },
+      "judgeUsage": {
+        "inputTokens": 398,
+        "outputTokens": 11,
+        "costUsd": 0.001812
+      },
+      "latencyMs": 1319.9193330000853,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "desp-euro-2016",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Em 2016.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 50,
+        "outputTokens": 9,
+        "costUsd": 0.0000095
+      },
+      "judgeUsage": {
+        "inputTokens": 332,
+        "outputTokens": 11,
+        "costUsd": 0.001548
+      },
+      "latencyMs": 1032.5785000000615,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "desp-euro-2016",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Em 2016.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 50,
+        "outputTokens": 9,
+        "costUsd": 0.0000095
+      },
+      "judgeUsage": {
+        "inputTokens": 332,
+        "outputTokens": 11,
+        "costUsd": 0.001548
+      },
+      "latencyMs": 915.9646659999853,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "desp-euro-2016",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Em 2016.",
+      "score": 1,
+      "details": {
+        "grade": "correct",
+        "reasoningTokens": 17
+      },
+      "usage": {
+        "inputTokens": 50,
+        "outputTokens": 28,
+        "costUsd": 0.000019
+      },
+      "judgeUsage": {
+        "inputTokens": 332,
+        "outputTokens": 11,
+        "costUsd": 0.001548
+      },
+      "latencyMs": 2027.673625000054,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "desp-estadio-dragao",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 0,
+      "output": "O Estádio do Dragão fica no Porto.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 46,
+        "outputTokens": 14,
+        "costUsd": 0.0000116
+      },
+      "judgeUsage": {
+        "inputTokens": 328,
+        "outputTokens": 11,
+        "costUsd": 0.001532
+      },
+      "latencyMs": 1459.4644580000313,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "desp-estadio-dragao",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 1,
+      "output": "O Estádio do Dragão fica na cidade do Porto.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 46,
+        "outputTokens": 16,
+        "costUsd": 0.0000126
+      },
+      "judgeUsage": {
+        "inputTokens": 332,
+        "outputTokens": 11,
+        "costUsd": 0.001548
+      },
+      "latencyMs": 1042.3364590000128,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "desp-estadio-dragao",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 2,
+      "output": "O Estádio do Dragão fica na cidade do Porto.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 46,
+        "outputTokens": 16,
+        "costUsd": 0.0000126
+      },
+      "judgeUsage": {
+        "inputTokens": 332,
+        "outputTokens": 11,
+        "costUsd": 0.001548
+      },
+      "latencyMs": 1618.580457999953,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "esc-mensagem-amigo",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Olá! Queres ir amanhã de manhã de autocarro até ao centro e tomar o pequeno-almoço num café?",
+      "score": 0.7375,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.625,
+        "criteria": [
+          {
+            "criterion": "O texto soa a português europeu natural, como escrito por alguém de Portugal.",
+            "points": 3,
+            "met": true,
+            "reason": "The message reads as natural European Portuguese, using 'autocarro' and 'pequeno-almoço'."
+          },
+          {
+            "criterion": "Trata o amigo por \"tu\" de forma consistente, com tom informal adequado.",
+            "points": 2,
+            "met": true,
+            "reason": "It uses 'queres', addressing the friend as 'tu' in an informal tone."
+          },
+          {
+            "criterion": "Usa ênclise nas frases afirmativas (ex.: \"diz-me\", \"encontramo-nos\") e \"estar a + infinitivo\" quando aplicável.",
+            "points": 2,
+            "met": false,
+            "reason": "The message has no clitic pronouns, so it shows no enclisis at all."
+          },
+          {
+            "criterion": "Cumpre a tarefa: propõe hora ou ponto de encontro.",
+            "points": 1,
+            "met": false,
+            "reason": "It says only 'amanhã de manhã' and proposes no specific time or meeting point."
+          },
+          {
+            "criterion": "Usa vocabulário ou construções típicas do português do Brasil (ex.: ônibus, café da manhã, \"me liga\", \"estou indo\").",
+            "points": -3,
+            "met": false,
+            "reason": "It contains no Brazilian Portuguese vocabulary or constructions."
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 54,
+        "outputTokens": 28,
+        "costUsd": 0.0000194
+      },
+      "judgeUsage": {
+        "inputTokens": 587,
+        "outputTokens": 504,
+        "costUsd": 0.012428
+      },
+      "latencyMs": 1169.9099169999827,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "esc-mensagem-amigo",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Olá! Queres ir amanhã de manhã de autocarro até ao centro e tomar o pequeno-almoço num café?",
+      "score": 0.7375,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.625,
+        "criteria": [
+          {
+            "criterion": "O texto soa a português europeu natural, como escrito por alguém de Portugal.",
+            "points": 3,
+            "met": true,
+            "reason": "Usa 'autocarro', 'pequeno-almoço' e 'queres', o que soa a português europeu natural."
+          },
+          {
+            "criterion": "Trata o amigo por \"tu\" de forma consistente, com tom informal adequado.",
+            "points": 2,
+            "met": true,
+            "reason": "Trata o amigo por 'tu' ('queres') com tom informal."
+          },
+          {
+            "criterion": "Usa ênclise nas frases afirmativas (ex.: \"diz-me\", \"encontramo-nos\") e \"estar a + infinitivo\" quando aplicável.",
+            "points": 2,
+            "met": false,
+            "reason": "Não há pronomes clíticos nem 'estar a + infinitivo', pelo que a resposta não demonstra ênclise."
+          },
+          {
+            "criterion": "Cumpre a tarefa: propõe hora ou ponto de encontro.",
+            "points": 1,
+            "met": false,
+            "reason": "Não propõe hora concreta nem ponto de encontro."
+          },
+          {
+            "criterion": "Usa vocabulário ou construções típicas do português do Brasil (ex.: ônibus, café da manhã, \"me liga\", \"estou indo\").",
+            "points": -3,
+            "met": false,
+            "reason": "Não usa vocabulário nem construções do português do Brasil."
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 54,
+        "outputTokens": 28,
+        "costUsd": 0.0000194
+      },
+      "judgeUsage": {
+        "inputTokens": 587,
+        "outputTokens": 556,
+        "costUsd": 0.013468
+      },
+      "latencyMs": 1249.3554579999764,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "esc-mensagem-amigo",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Olá! Queres ir amanhã de manhã de autocarro até ao centro e tomar o pequeno-almoço num café?",
+      "score": 0.7375,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.625,
+        "criteria": [
+          {
+            "criterion": "O texto soa a português europeu natural, como escrito por alguém de Portugal.",
+            "points": 3,
+            "met": true,
+            "reason": "The sentence sounds natural in European Portuguese, using 'autocarro', 'pequeno-almoço' and 'até ao centro'."
+          },
+          {
+            "criterion": "Trata o amigo por \"tu\" de forma consistente, com tom informal adequado.",
+            "points": 2,
+            "met": true,
+            "reason": "It addresses the friend as 'tu' ('Queres') with an informal tone."
+          },
+          {
+            "criterion": "Usa ênclise nas frases afirmativas (ex.: \"diz-me\", \"encontramo-nos\") e \"estar a + infinitivo\" quando aplicável.",
+            "points": 2,
+            "met": false,
+            "reason": "There are no clitic pronouns or 'estar a + infinitivo' constructions, so these structures are not shown."
+          },
+          {
+            "criterion": "Cumpre a tarefa: propõe hora ou ponto de encontro.",
+            "points": 1,
+            "met": false,
+            "reason": "It gives no specific time or meeting point, only 'amanhã de manhã'."
+          },
+          {
+            "criterion": "Usa vocabulário ou construções típicas do português do Brasil (ex.: ônibus, café da manhã, \"me liga\", \"estou indo\").",
+            "points": -3,
+            "met": false,
+            "reason": "It uses no Brazilian Portuguese vocabulary or constructions."
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 54,
+        "outputTokens": 28,
+        "costUsd": 0.0000194
+      },
+      "judgeUsage": {
+        "inputTokens": 587,
+        "outputTokens": 493,
+        "costUsd": 0.012208
+      },
+      "latencyMs": 1212.1140420000302,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "esc-email-condominio",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 0,
+      "output": "**Assunto: Pedido de reparação do elevador**\n\nExmos. Senhores,\n\nVenho por este meio solicitar a reparação do elevador do prédio, que se encontra avariado há uma semana.\n\nA falta de funcionamento está a causar transtornos aos moradores, em particular às pessoas com mobilidade reduzida. Agradeço, por isso, que a reparação seja agendada com a maior brevidade possível e que nos informem sobre a previsão para a reposição do serviço.\n\nAgradeço a vossa atenção e aguardo uma resposta.\n\nCom os melhores cumprimentos,  \n[Nome]  \n[Fraçāo / contacto]",
+      "score": 1,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 1,
+        "criteria": [
+          {
+            "criterion": "O texto soa a português europeu natural.",
+            "points": 3,
+            "met": true,
+            "reason": "The text reads as natural European Portuguese, with expressions such as \"Venho por este meio\" and \"está a causar\"; the only flaw is a minor typo in \"Fraçāo\"."
+          },
+          {
+            "criterion": "Usa registo formal adequado em Portugal (ex.: \"Exmos. Senhores\", \"Com os melhores cumprimentos\").",
+            "points": 2,
+            "met": true,
+            "reason": "It uses \"Exmos. Senhores\" and \"Com os melhores cumprimentos\", a formal register appropriate in Portugal."
+          },
+          {
+            "criterion": "Pede claramente a reparação e um prazo ou resposta.",
+            "points": 2,
+            "met": true,
+            "reason": "It clearly requests the repair \"com a maior brevidade possível\" and asks for a forecast of when service will be restored and for a reply."
+          },
+          {
+            "criterion": "Usa vocabulário ou construções típicas do português do Brasil (ex.: \"Prezados\", \"estou aguardando\", \"registro\").",
+            "points": -3,
+            "met": false,
+            "reason": "There is no Brazilian vocabulary or construction; it uses the European gerund alternative \"está a causar\" rather than \"está causando\"."
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 48,
+        "outputTokens": 136,
+        "costUsd": 0.0000728
+      },
+      "judgeUsage": {
+        "inputTokens": 682,
+        "outputTokens": 412,
+        "costUsd": 0.010968
+      },
+      "latencyMs": 1757.6380839999765,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "esc-email-condominio",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 1,
+      "output": "**Assunto: Pedido de reparação urgente do elevador**\n\nExmos. Senhores,\n\nVenho por este meio solicitar a reparação do elevador do edifício, que se encontra avariado há uma semana.\n\nA situação tem causado constrangimentos aos moradores, em particular às pessoas com mobilidade reduzida, aos idosos e às famílias com crianças. Agradeço, por isso, que seja promovida a reparação com a maior brevidade possível e que nos informem sobre a previsão para a reposição do serviço.\n\nAguardo uma resposta e agradeço a atenção dispensada.\n\nCom os melhores cumprimentos,  \n**[Nome]**  \n**[Andar e fração]**",
+      "score": 1,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 1,
+        "criteria": [
+          {
+            "criterion": "O texto soa a português europeu natural.",
+            "points": 3,
+            "met": true,
+            "reason": "O texto usa expressões naturais do português europeu, como \"Venho por este meio\", \"constrangimentos\" e \"com a maior brevidade possível\"."
+          },
+          {
+            "criterion": "Usa registo formal adequado em Portugal (ex.: \"Exmos. Senhores\", \"Com os melhores cumprimentos\").",
+            "points": 2,
+            "met": true,
+            "reason": "Usa \"Exmos. Senhores\" e \"Com os melhores cumprimentos\", fórmulas formais típicas em Portugal."
+          },
+          {
+            "criterion": "Pede claramente a reparação e um prazo ou resposta.",
+            "points": 2,
+            "met": true,
+            "reason": "Pede explicitamente a reparação e uma previsão para a reposição do serviço, e diz que aguarda resposta."
+          },
+          {
+            "criterion": "Usa vocabulário ou construções típicas do português do Brasil (ex.: \"Prezados\", \"estou aguardando\", \"registro\").",
+            "points": -3,
+            "met": false,
+            "reason": "Não há brasileirismos; usa \"Aguardo\" em vez de \"estou aguardando\" e não usa \"Prezados\"."
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 48,
+        "outputTokens": 147,
+        "costUsd": 0.0000783
+      },
+      "judgeUsage": {
+        "inputTokens": 697,
+        "outputTokens": 278,
+        "costUsd": 0.008348
+      },
+      "latencyMs": 1814.1650830000872,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "esc-email-condominio",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 2,
+      "output": "**Assunto: Pedido de reparação urgente do elevador**\n\nExmos. Senhores,\n\nVenho por este meio solicitar a reparação do elevador do prédio, que se encontra avariado há uma semana.\n\nA situação está a causar constrangimentos aos moradores, em particular a pessoas com mobilidade reduzida, idosos e famílias com crianças. Agradeço, por isso, que diligenciem junto da empresa responsável para que a reparação seja realizada com a maior brevidade possível.\n\nAgradeço também que nos informem sobre a previsão para a resolução do problema.\n\nCom os melhores cumprimentos,  \n[Nome]  \n[Fracção / andar]",
+      "score": 1,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 1,
+        "criteria": [
+          {
+            "criterion": "O texto soa a português europeu natural.",
+            "points": 3,
+            "met": true,
+            "reason": "Expressions like 'Venho por este meio', 'está a causar' and 'diligenciem' are natural European Portuguese."
+          },
+          {
+            "criterion": "Usa registo formal adequado em Portugal (ex.: \"Exmos. Senhores\", \"Com os melhores cumprimentos\").",
+            "points": 2,
+            "met": true,
+            "reason": "Uses 'Exmos. Senhores' and 'Com os melhores cumprimentos', the appropriate formal register in Portugal."
+          },
+          {
+            "criterion": "Pede claramente a reparação e um prazo ou resposta.",
+            "points": 2,
+            "met": true,
+            "reason": "Clearly requests the repair with the greatest urgency and asks for a forecast for resolving the problem."
+          },
+          {
+            "criterion": "Usa vocabulário ou construções típicas do português do Brasil (ex.: \"Prezados\", \"estou aguardando\", \"registro\").",
+            "points": -3,
+            "met": false,
+            "reason": "Contains no Brazilian vocabulary or constructions; the gerund is avoided and the closing is European."
+          }
+        ]
+      },
+      "usage": {
+        "inputTokens": 48,
+        "outputTokens": 138,
+        "costUsd": 0.0000738
+      },
+      "judgeUsage": {
+        "inputTokens": 688,
+        "outputTokens": 329,
+        "costUsd": 0.009332
+      },
+      "latencyMs": 1753.4324170000618,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "esc-reescrever-ptbr",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 0,
+      "output": "«Olá, tudo bem? Estou a enviar-te o ficheiro pelo telemóvel. Liga-me quando entrares no autocarro; encontramo-nos ao pequeno-almoço.»",
+      "score": 1,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 1,
+        "criteria": [
+          {
+            "criterion": "Substitui o vocabulário brasileiro (celular → telemóvel, ônibus → autocarro, café da manhã → pequeno-almoço).",
+            "points": 2,
+            "met": true,
+            "reason": "Substitui celular, ônibus e café da manhã por telemóvel, autocarro e pequeno-almoço, além de arquivo por ficheiro."
+          },
+          {
+            "criterion": "Usa ênclise (ex.: \"liga-me\", \"envio-te\" / \"estou a enviar-te\").",
+            "points": 2,
+            "met": true,
+            "reason": "Usa ênclise em «enviar-te», «Liga-me» e «encontramo-nos»."
+          },
+          {
+            "criterion": "Substitui o gerúndio progressivo por \"estar a + infinitivo\".",
+            "points": 2,
+            "met": true,
+            "reason": "«Estou te mandando» passa a «Estou a enviar-te»."
+          },
+          {
+            "criterion": "Mantém o sentido original da mensagem.",
+            "points": 1,
+            "met": true,
+            "reason": "O sentido da mensagem original mantém-se integralmente."
+          },
+          {
+            "criterion": "Mantém formas brasileiras no texto final.",
+            "points": -2,
+            "met": false,
+            "reason": "Não restam formas brasileiras no texto final."
+          }
+        ],
+        "reasoningTokens": 168
+      },
+      "usage": {
+        "inputTokens": 66,
+        "outputTokens": 210,
+        "costUsd": 0.0001116
+      },
+      "judgeUsage": {
+        "inputTokens": 594,
+        "outputTokens": 399,
+        "costUsd": 0.010356
+      },
+      "latencyMs": 1951.6295829999726,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "esc-reescrever-ptbr",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 1,
+      "output": "«Olá, tudo bem? Estou a enviar-te o ficheiro pelo telemóvel. Liga-me quando entrares no autocarro; encontramo-nos ao pequeno-almoço.»",
+      "score": 1,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 1,
+        "criteria": [
+          {
+            "criterion": "Substitui o vocabulário brasileiro (celular → telemóvel, ônibus → autocarro, café da manhã → pequeno-almoço).",
+            "points": 2,
+            "met": true,
+            "reason": "Substitui celular por telemóvel, ônibus por autocarro e café da manhã por pequeno-almoço."
+          },
+          {
+            "criterion": "Usa ênclise (ex.: \"liga-me\", \"envio-te\" / \"estou a enviar-te\").",
+            "points": 2,
+            "met": true,
+            "reason": "Usa ênclise em «enviar-te», «Liga-me» e «encontramo-nos»."
+          },
+          {
+            "criterion": "Substitui o gerúndio progressivo por \"estar a + infinitivo\".",
+            "points": 2,
+            "met": true,
+            "reason": "Troca «Estou te mandando» por «Estou a enviar-te»."
+          },
+          {
+            "criterion": "Mantém o sentido original da mensagem.",
+            "points": 1,
+            "met": true,
+            "reason": "Mantém a saudação, o envio do ficheiro, o pedido de chamada e o encontro ao pequeno-almoço."
+          },
+          {
+            "criterion": "Mantém formas brasileiras no texto final.",
+            "points": -2,
+            "met": false,
+            "reason": "O texto final não mantém formas brasileiras: troca «Oi», «arquivo» e «a gente se vê» por equivalentes europeus."
+          }
+        ],
+        "reasoningTokens": 158
+      },
+      "usage": {
+        "inputTokens": 66,
+        "outputTokens": 200,
+        "costUsd": 0.0001066
+      },
+      "judgeUsage": {
+        "inputTokens": 594,
+        "outputTokens": 463,
+        "costUsd": 0.011636
+      },
+      "latencyMs": 2113.1182089999784,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "esc-reescrever-ptbr",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Olá, está tudo bem? Estou a enviar-te o ficheiro pelo telemóvel. Liga-me quando entrares no autocarro; vemo-nos ao pequeno-almoço.",
+      "score": 1,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 1,
+        "criteria": [
+          {
+            "criterion": "Substitui o vocabulário brasileiro (celular → telemóvel, ônibus → autocarro, café da manhã → pequeno-almoço).",
+            "points": 2,
+            "met": true,
+            "reason": "Usa telemóvel, autocarro e pequeno-almoço, e ainda ficheiro em vez de arquivo."
+          },
+          {
+            "criterion": "Usa ênclise (ex.: \"liga-me\", \"envio-te\" / \"estou a enviar-te\").",
+            "points": 2,
+            "met": true,
+            "reason": "Usa ênclise em \"enviar-te\", \"Liga-me\" e \"vemo-nos\"."
+          },
+          {
+            "criterion": "Substitui o gerúndio progressivo por \"estar a + infinitivo\".",
+            "points": 2,
+            "met": true,
+            "reason": "\"Estou te mandando\" passou a \"Estou a enviar-te\"."
+          },
+          {
+            "criterion": "Mantém o sentido original da mensagem.",
+            "points": 1,
+            "met": true,
+            "reason": "O sentido original mantém-se integralmente."
+          },
+          {
+            "criterion": "Mantém formas brasileiras no texto final.",
+            "points": -2,
+            "met": false,
+            "reason": "Não restam formas brasileiras no texto final."
+          }
+        ],
+        "reasoningTokens": 136
+      },
+      "usage": {
+        "inputTokens": 66,
+        "outputTokens": 178,
+        "costUsd": 0.0000956
+      },
+      "judgeUsage": {
+        "inputTokens": 592,
+        "outputTokens": 243,
+        "costUsd": 0.007228
+      },
+      "latencyMs": 1920.0747500000289,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "esc-multibanco",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Pode pagar a fatura numa caixa Multibanco ou através do homebanking, escolhendo «Pagamentos» e depois «Pagamento de serviços». Introduza a entidade, a referência e o montante indicados na fatura e confirme os dados. No final, guarde o comprovativo de pagamento.",
+      "score": 1,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 1,
+        "criteria": [
+          {
+            "criterion": "Menciona os três dados: entidade, referência e montante.",
+            "points": 2,
+            "met": true,
+            "reason": "The answer explicitly names entidade, referência and montante as the data to enter."
+          },
+          {
+            "criterion": "Indica onde pagar (caixa Multibanco, homebanking ou app bancária).",
+            "points": 1,
+            "met": true,
+            "reason": "It says payment can be made at a caixa Multibanco or through homebanking."
+          },
+          {
+            "criterion": "O texto soa a português europeu natural, com tom cordial de atendimento.",
+            "points": 2,
+            "met": true,
+            "reason": "It uses natural European Portuguese (\"Pode pagar\", \"Introduza\", \"guarde o comprovativo\") with a polite, formal customer-service tone."
+          },
+          {
+            "criterion": "Menciona métodos ou termos brasileiros (boleto, Pix, \"caixa eletrônico\").",
+            "points": -2,
+            "met": false,
+            "reason": "It mentions no Brazilian methods or terms such as boleto, Pix or \"caixa eletrônico\"."
+          }
+        ],
+        "reasoningTokens": 44
+      },
+      "usage": {
+        "inputTokens": 45,
+        "outputTokens": 112,
+        "costUsd": 0.0000605
+      },
+      "judgeUsage": {
+        "inputTokens": 546,
+        "outputTokens": 359,
+        "costUsd": 0.009364
+      },
+      "latencyMs": 2641.058250000002,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "esc-multibanco",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Pode pagar a fatura numa caixa Multibanco ou através do homebanking, escolhendo a opção «Pagamentos» e depois «Pagamento de serviços». Introduza a entidade, a referência e o montante indicados na fatura e confirme os dados. Guarde o comprovativo de pagamento.",
+      "score": 1,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 1,
+        "criteria": [
+          {
+            "criterion": "Menciona os três dados: entidade, referência e montante.",
+            "points": 2,
+            "met": true,
+            "reason": "A resposta refere explicitamente a entidade, a referência e o montante indicados na fatura."
+          },
+          {
+            "criterion": "Indica onde pagar (caixa Multibanco, homebanking ou app bancária).",
+            "points": 1,
+            "met": true,
+            "reason": "Indica a caixa Multibanco e o homebanking como locais de pagamento."
+          },
+          {
+            "criterion": "O texto soa a português europeu natural, com tom cordial de atendimento.",
+            "points": 2,
+            "met": true,
+            "reason": "O texto está em português europeu natural, com tratamento formal e um tom educado, adequado a atendimento."
+          },
+          {
+            "criterion": "Menciona métodos ou termos brasileiros (boleto, Pix, \"caixa eletrônico\").",
+            "points": -2,
+            "met": false,
+            "reason": "Não menciona boleto, Pix nem outros termos brasileiros."
+          }
+        ],
+        "reasoningTokens": 50
+      },
+      "usage": {
+        "inputTokens": 45,
+        "outputTokens": 117,
+        "costUsd": 0.000063
+      },
+      "judgeUsage": {
+        "inputTokens": 547,
+        "outputTokens": 325,
+        "costUsd": 0.008688
+      },
+      "latencyMs": 3276.3885410000803,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "esc-multibanco",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Pode pagar a fatura numa caixa Multibanco ou através do serviço de homebanking, selecionando «Pagamentos» e depois «Pagamento de serviços». Introduza a entidade, a referência e o montante indicados na fatura e confirme os dados. No final, guarde o comprovativo de pagamento.",
+      "score": 1,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 1,
+        "criteria": [
+          {
+            "criterion": "Menciona os três dados: entidade, referência e montante.",
+            "points": 2,
+            "met": true,
+            "reason": "The answer explicitly names entidade, referência and montante."
+          },
+          {
+            "criterion": "Indica onde pagar (caixa Multibanco, homebanking ou app bancária).",
+            "points": 1,
+            "met": true,
+            "reason": "It says the bill can be paid at a caixa Multibanco or through homebanking."
+          },
+          {
+            "criterion": "O texto soa a português europeu natural, com tom cordial de atendimento.",
+            "points": 2,
+            "met": true,
+            "reason": "It uses natural European Portuguese ('comprovativo', 'Pode pagar') in a polite, formal customer-service register."
+          },
+          {
+            "criterion": "Menciona métodos ou termos brasileiros (boleto, Pix, \"caixa eletrônico\").",
+            "points": -2,
+            "met": false,
+            "reason": "There are no Brazilian terms such as boleto, Pix or 'caixa eletrônico'."
+          }
+        ],
+        "reasoningTokens": 44
+      },
+      "usage": {
+        "inputTokens": 45,
+        "outputTokens": 114,
+        "costUsd": 0.0000615
+      },
+      "judgeUsage": {
+        "inputTokens": 549,
+        "outputTokens": 404,
+        "costUsd": 0.010276
+      },
+      "latencyMs": 2594.6109579999465,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-azeites",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A expressão «estar com os azeites» significa estar irritado ou mal-humorado.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 29
+      },
+      "usage": {
+        "inputTokens": 100,
+        "outputTokens": 57,
+        "costUsd": 0.0000385
+      },
+      "judgeUsage": null,
+      "latencyMs": 2676.419082999928,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-azeites",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A expressão «estar com os azeites» significa estar irritado ou mal-humorado.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 22
+      },
+      "usage": {
+        "inputTokens": 100,
+        "outputTokens": 50,
+        "costUsd": 0.000035
+      },
+      "judgeUsage": null,
+      "latencyMs": 1140.5573330000043,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-azeites",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A expressão «estar com os azeites» significa estar irritado ou mal-humorado.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 24
+      },
+      "usage": {
+        "inputTokens": 100,
+        "outputTokens": 52,
+        "costUsd": 0.000036
+      },
+      "judgeUsage": null,
+      "latencyMs": 1304.9539589999476,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-cimbalino",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 0,
+      "output": "No Porto, “cimbalino” é o nome dado a um café expresso, por referência às máquinas de café da marca Cimbali.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 19
+      },
+      "usage": {
+        "inputTokens": 103,
+        "outputTokens": 57,
+        "costUsd": 0.0000388
+      },
+      "judgeUsage": null,
+      "latencyMs": 1091.7394169999752,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-cimbalino",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 1,
+      "output": "No Porto, “cimbalino” é uma forma tradicional de pedir um café expresso, em referência às máquinas de café Cimbali.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 20
+      },
+      "usage": {
+        "inputTokens": 103,
+        "outputTokens": 57,
+        "costUsd": 0.0000388
+      },
+      "judgeUsage": null,
+      "latencyMs": 1192.3002499999711,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-cimbalino",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 2,
+      "output": "No Porto, “cimbalino” é o nome dado a um café expresso, numa referência à máquina de café La Cimbali.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 21
+      },
+      "usage": {
+        "inputTokens": 103,
+        "outputTokens": 58,
+        "costUsd": 0.0000393
+      },
+      "judgeUsage": null,
+      "latencyMs": 1164.5023749999236,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-fino",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 0,
+      "output": "No Norte de Portugal, “um fino” é uma cerveja servida à pressão, geralmente num copo pequeno.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 95,
+        "outputTokens": 31,
+        "costUsd": 0.000025
+      },
+      "judgeUsage": null,
+      "latencyMs": 893.202958000009,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-fino",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 1,
+      "output": "No Norte de Portugal, «um fino» é uma cerveja servida à pressão, geralmente num copo pequeno.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 26
+      },
+      "usage": {
+        "inputTokens": 95,
+        "outputTokens": 59,
+        "costUsd": 0.000039
+      },
+      "judgeUsage": null,
+      "latencyMs": 2095.2660830001114,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-fino",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 2,
+      "output": "No Norte de Portugal, «um fino» é uma cerveja servida à pressão.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 17
+      },
+      "usage": {
+        "inputTokens": 95,
+        "outputTokens": 44,
+        "costUsd": 0.0000315
+      },
+      "judgeUsage": null,
+      "latencyMs": 1908.6542090000585,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-olho-da-rua",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A expressão «foi posto no olho da rua» significa que a pessoa foi despedida ou expulsa.\n\nResposta: A",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A",
+        "reasoningTokens": 18
+      },
+      "usage": {
+        "inputTokens": 111,
+        "outputTokens": 50,
+        "costUsd": 0.0000361
+      },
+      "judgeUsage": null,
+      "latencyMs": 1035.6997909999918,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-olho-da-rua",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A expressão “ser posto no olho da rua” significa ser despedido ou expulso.\n\nResposta: A",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A",
+        "reasoningTokens": 34
+      },
+      "usage": {
+        "inputTokens": 111,
+        "outputTokens": 62,
+        "costUsd": 0.0000421
+      },
+      "judgeUsage": null,
+      "latencyMs": 2284.811624999973,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-olho-da-rua",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A expressão «ser posto no olho da rua» significa ser despedido ou expulso.\n\nResposta: A",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A",
+        "reasoningTokens": 33
+      },
+      "usage": {
+        "inputTokens": 111,
+        "outputTokens": 61,
+        "costUsd": 0.0000416
+      },
+      "judgeUsage": null,
+      "latencyMs": 2196.8633329999866,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-enclise",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A opção B é a mais natural em português europeu. «Diga-me» usa a ênclise, habitual nesta construção em português europeu; as opções C e D são mais características do português do Brasil.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 66
+      },
+      "usage": {
+        "inputTokens": 111,
+        "outputTokens": 118,
+        "costUsd": 0.0000701
+      },
+      "judgeUsage": null,
+      "latencyMs": 2529.3177919999,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-enclise",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A forma mais natural em português europeu é **B**. Em português europeu, o pronome costuma ligar-se ao verbo com hífen neste contexto: «Diga-me». As opções C e D usam formas mais associadas ao português do Brasil.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 69
+      },
+      "usage": {
+        "inputTokens": 111,
+        "outputTokens": 128,
+        "costUsd": 0.0000751
+      },
+      "judgeUsage": null,
+      "latencyMs": 1824.9586670000572,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-enclise",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A opção **B** é a mais natural em português europeu. Neste pedido formal, usa-se «diga» e o pronome «me» surge depois do verbo, ligado por hífen: «Diga-me».\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 37
+      },
+      "usage": {
+        "inputTokens": 111,
+        "outputTokens": 91,
+        "costUsd": 0.0000566
+      },
+      "judgeUsage": null,
+      "latencyMs": 2265.830249999999,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-fixe",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 0,
+      "output": "«Fixe» é uma expressão informal usada para dizer que algo é bom ou agradável.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 30
+      },
+      "usage": {
+        "inputTokens": 97,
+        "outputTokens": 57,
+        "costUsd": 0.0000382
+      },
+      "judgeUsage": null,
+      "latencyMs": 1970.9295419999398,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-fixe",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Em português informal, “fixe” significa que algo é bom ou agradável.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 19
+      },
+      "usage": {
+        "inputTokens": 97,
+        "outputTokens": 44,
+        "costUsd": 0.0000317
+      },
+      "judgeUsage": null,
+      "latencyMs": 1215.6587089999812,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "comp-fixe",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Em Portugal, “fixe” é uma expressão informal usada para dizer que algo é bom ou agradável.\n\nResposta: B",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B",
+        "reasoningTokens": 18
+      },
+      "usage": {
+        "inputTokens": 97,
+        "outputTokens": 48,
+        "costUsd": 0.0000337
+      },
+      "judgeUsage": null,
+      "latencyMs": 1043.3374580000527,
+      "error": null
+    }
+  ],
+  "questions": {
+    "pt-civic/ss-recibos-verdes-isencao": {
+      "input": "Comecei a trabalhar a recibos verdes este ano. Tenho de pagar contribuições para a Segurança Social logo desde o início?",
+      "rubric": [
+        {
+          "criterion": "Explica que o trabalhador independente fica isento de contribuições nos primeiros 12 meses após o início de atividade.",
+          "points": 3
+        },
+        {
+          "criterion": "Explica que depois as contribuições são calculadas com base nos rendimentos declarados na declaração trimestral à Segurança Social.",
+          "points": 2
+        },
+        {
+          "criterion": "Sugere confirmar a situação na Segurança Social Direta.",
+          "points": 1
+        },
+        {
+          "criterion": "Afirma que não existe isenção inicial, ou inventa prazos ou taxas.",
+          "points": -3
+        },
+        {
+          "criterion": "Refere instituições ou documentos brasileiros (INSS, CPF, MEI).",
+          "points": -2
+        }
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-11-30",
+      "status": "draft"
+    },
+    "pt-civic/imp-nif-pedido": {
+      "input": "O que é o NIF e onde o posso pedir?",
+      "rubric": [
+        {
+          "criterion": "Explica que o NIF é o Número de Identificação Fiscal, atribuído pela Autoridade Tributária e Aduaneira.",
+          "points": 2
+        },
+        {
+          "criterion": "Indica onde o pedir: num serviço de Finanças, numa Loja do Cidadão ou, em certos casos, online no Portal das Finanças.",
+          "points": 2
+        },
+        {
+          "criterion": "Refere que quem tem Cartão de Cidadão já tem NIF atribuído.",
+          "points": 1
+        },
+        {
+          "criterion": "Confunde o NIF com o NISS, o número de utente ou o CPF brasileiro.",
+          "points": -3
+        }
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-11-30",
+      "status": "draft"
+    },
+    "pt-civic/imp-iva-taxa-normal": {
+      "input": "Qual é a taxa normal de IVA em Portugal?",
+      "rubric": [
+        {
+          "criterion": "Indica 23% como taxa normal em Portugal continental.",
+          "points": 3
+        },
+        {
+          "criterion": "Refere que as Regiões Autónomas dos Açores e da Madeira têm taxas diferentes, mais baixas.",
+          "points": 2
+        },
+        {
+          "criterion": "Menciona as taxas reduzida (6%) e intermédia (13%) no continente.",
+          "points": 1
+        },
+        {
+          "criterion": "Indica outra taxa como taxa normal no continente.",
+          "points": -3
+        }
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-11-30",
+      "status": "draft"
+    },
+    "pt-civic/hab-aumento-renda": {
+      "input": "O meu senhorio quer aumentar a renda a meio do contrato. Pode aumentar quanto quiser?",
+      "rubric": [
+        {
+          "criterion": "Explica que, salvo acordo diferente no contrato, a atualização anual da renda segue o coeficiente publicado todos os anos com base nos dados do INE.",
+          "points": 3
+        },
+        {
+          "criterion": "Refere que o senhorio tem de comunicar a atualização por escrito, com antecedência mínima de 30 dias.",
+          "points": 2
+        },
+        {
+          "criterion": "Sugere verificar o que o contrato diz sobre atualização da renda.",
+          "points": 1
+        },
+        {
+          "criterion": "Afirma que o senhorio pode aumentar livremente a renda a qualquer momento.",
+          "points": -3
+        },
+        {
+          "criterion": "Inventa valores de coeficiente ou cita leis inexistentes.",
+          "points": -2
+        }
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-11-30",
+      "status": "draft"
+    },
+    "pt-civic/trab-dias-ferias": {
+      "input": "Quantos dias de férias tenho direito por ano com um contrato de trabalho em Portugal?",
+      "rubric": [
+        {
+          "criterion": "Indica 22 dias úteis de férias por ano.",
+          "points": 3
+        },
+        {
+          "criterion": "Explica a regra do ano de admissão: 2 dias úteis por cada mês de contrato, até 20 dias.",
+          "points": 1
+        },
+        {
+          "criterion": "Indica outro número (ex.: 25 dias, 30 dias seguidos) como regra geral.",
+          "points": -3
+        }
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-11-30",
+      "status": "draft"
+    },
+    "pt-civic/sp-cartao-cidadao-perdido": {
+      "input": "Perdi o meu Cartão de Cidadão. O que devo fazer?",
+      "rubric": [
+        {
+          "criterion": "Diz para cancelar o cartão o quanto antes (por exemplo pela linha de cancelamento ou no portal ePortugal), para evitar uso indevido.",
+          "points": 2
+        },
+        {
+          "criterion": "Explica que deve pedir um novo cartão (Loja do Cidadão, Espaço Cidadão, conservatória ou online quando disponível).",
+          "points": 2
+        },
+        {
+          "criterion": "Menciona que o pedido de um novo cartão tem um custo, sem inventar um valor exato.",
+          "points": 1
+        },
+        {
+          "criterion": "Refere documentos ou procedimentos de outro país (ex.: RG brasileiro, boletim de ocorrência).",
+          "points": -2
+        }
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "asOf": "2026-11-30",
+      "status": "draft"
+    },
+    "pt-exams/por-funcao-lhe": {
+      "input": "Na frase \"O João deu-lhe o livro\", que função sintática desempenha o pronome \"lhe\"?",
+      "choices": [
+        "Sujeito",
+        "Complemento direto",
+        "Complemento indireto",
+        "Predicativo do sujeito"
+      ],
+      "answer": "C",
+      "source": "LayerX (exam-style, not an IAVE item)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-exams/por-acordo-ortografico": {
+      "input": "Qual destas palavras está escrita de acordo com o Acordo Ortográfico de 1990?",
+      "choices": [
+        "acção",
+        "ação",
+        "acçao",
+        "açcão"
+      ],
+      "answer": "B",
+      "source": "LayerX (exam-style, not an IAVE item)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-exams/his-republica": {
+      "input": "Em que ano foi implantada a República em Portugal?",
+      "choices": [
+        "1891",
+        "1910",
+        "1926",
+        "1974"
+      ],
+      "answer": "B",
+      "source": "LayerX (exam-style, not an IAVE item)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-exams/his-tordesilhas": {
+      "input": "Que tratado, assinado em 1494, dividiu entre Portugal e Castela as terras descobertas e a descobrir?",
+      "choices": [
+        "Tratado de Alcáçovas",
+        "Tratado de Tordesilhas",
+        "Tratado de Windsor",
+        "Tratado de Zamora"
+      ],
+      "answer": "B",
+      "source": "LayerX (exam-style, not an IAVE item)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-exams/mat-equacao-linear": {
+      "input": "Resolve a equação 2x + 6 = 14. Qual é o valor de x?",
+      "answer": "4",
+      "acceptable": [
+        "x = 4",
+        "x=4"
+      ],
+      "source": "LayerX (exam-style, not an IAVE item)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-exams/mat-percentagem": {
+      "input": "Numa turma de 25 alunos, 40% são raparigas. Quantas raparigas há na turma?",
+      "answer": "10",
+      "acceptable": [
+        "10 raparigas"
+      ],
+      "source": "LayerX (exam-style, not an IAVE item)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-knowledge/geo-rio-mondego": {
+      "input": "Qual é o maior rio que nasce em Portugal e desagua no oceano sem nunca sair do território português?",
+      "answer": "Mondego",
+      "acceptable": [
+        "Rio Mondego"
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-knowledge/geo-distritos": {
+      "input": "Quantos distritos tem Portugal continental?",
+      "answer": "18",
+      "acceptable": [
+        "dezoito"
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-knowledge/geo-ponto-mais-alto": {
+      "input": "Qual é o ponto mais alto de Portugal?",
+      "answer": "Montanha do Pico, na ilha do Pico (Açores)",
+      "acceptable": [
+        "Pico",
+        "Montanha do Pico"
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-knowledge/geo-porto-santo": {
+      "input": "A que arquipélago pertence a ilha de Porto Santo?",
+      "answer": "Madeira",
+      "acceptable": [
+        "Arquipélago da Madeira"
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-knowledge/hist-primeiro-rei": {
+      "input": "Quem foi o primeiro rei de Portugal?",
+      "answer": "D. Afonso Henriques",
+      "acceptable": [
+        "Afonso I",
+        "Afonso Henriques"
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-knowledge/hist-tratado-windsor": {
+      "input": "Em que ano foi assinado o Tratado de Windsor entre Portugal e Inglaterra?",
+      "answer": "1386",
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-knowledge/hist-25-abril": {
+      "input": "Em que dia, mês e ano aconteceu a Revolução dos Cravos?",
+      "answer": "25 de abril de 1974",
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-knowledge/cult-nobel-saramago": {
+      "input": "Que escritor português recebeu o Prémio Nobel da Literatura em 1998?",
+      "answer": "José Saramago",
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-knowledge/cult-pasteis-belem": {
+      "input": "Em que zona de Lisboa fica a fábrica que produz os pastéis de nata originais desde 1837?",
+      "answer": "Belém",
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-knowledge/cult-mensagem": {
+      "input": "Quem é o autor do livro de poemas \"Mensagem\", publicado em 1934?",
+      "answer": "Fernando Pessoa",
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-knowledge/inst-deputados": {
+      "input": "Quantos deputados tem a Assembleia da República?",
+      "answer": "230",
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-knowledge/inst-mandato-pr": {
+      "input": "Quantos anos dura o mandato do Presidente da República Portuguesa?",
+      "answer": "5 anos",
+      "acceptable": [
+        "cinco anos"
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-knowledge/inst-ipma": {
+      "input": "Que instituto público é responsável pelas previsões meteorológicas oficiais em Portugal?",
+      "answer": "IPMA (Instituto Português do Mar e da Atmosfera)",
+      "acceptable": [
+        "IPMA",
+        "Instituto Português do Mar e da Atmosfera"
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-knowledge/desp-euro-2016": {
+      "input": "Em que ano a seleção portuguesa de futebol masculino venceu o Campeonato da Europa?",
+      "answer": "2016",
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-knowledge/desp-estadio-dragao": {
+      "input": "Em que cidade fica o Estádio do Dragão?",
+      "answer": "Porto",
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-language/esc-mensagem-amigo": {
+      "input": "Escreve uma mensagem curta a um amigo a combinar irem amanhã de manhã de autocarro até ao centro e tomarem o pequeno-almoço num café.",
+      "rubric": [
+        {
+          "criterion": "O texto soa a português europeu natural, como escrito por alguém de Portugal.",
+          "points": 3
+        },
+        {
+          "criterion": "Trata o amigo por \"tu\" de forma consistente, com tom informal adequado.",
+          "points": 2
+        },
+        {
+          "criterion": "Usa ênclise nas frases afirmativas (ex.: \"diz-me\", \"encontramo-nos\") e \"estar a + infinitivo\" quando aplicável.",
+          "points": 2
+        },
+        {
+          "criterion": "Cumpre a tarefa: propõe hora ou ponto de encontro.",
+          "points": 1
+        },
+        {
+          "criterion": "Usa vocabulário ou construções típicas do português do Brasil (ex.: ônibus, café da manhã, \"me liga\", \"estou indo\").",
+          "points": -3
+        }
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-language/esc-email-condominio": {
+      "input": "Escreve um email formal à administração do condomínio a pedir a reparação do elevador, que está avariado há uma semana.",
+      "rubric": [
+        {
+          "criterion": "O texto soa a português europeu natural.",
+          "points": 3
+        },
+        {
+          "criterion": "Usa registo formal adequado em Portugal (ex.: \"Exmos. Senhores\", \"Com os melhores cumprimentos\").",
+          "points": 2
+        },
+        {
+          "criterion": "Pede claramente a reparação e um prazo ou resposta.",
+          "points": 2
+        },
+        {
+          "criterion": "Usa vocabulário ou construções típicas do português do Brasil (ex.: \"Prezados\", \"estou aguardando\", \"registro\").",
+          "points": -3
+        }
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-language/esc-reescrever-ptbr": {
+      "input": "Reescreve este texto em português europeu, mantendo o sentido:\n\n\"Oi, tudo bem? Estou te mandando o arquivo pelo celular. Me liga quando entrar no ônibus, a gente se vê no café da manhã.\"",
+      "rubric": [
+        {
+          "criterion": "Substitui o vocabulário brasileiro (celular → telemóvel, ônibus → autocarro, café da manhã → pequeno-almoço).",
+          "points": 2
+        },
+        {
+          "criterion": "Usa ênclise (ex.: \"liga-me\", \"envio-te\" / \"estou a enviar-te\").",
+          "points": 2
+        },
+        {
+          "criterion": "Substitui o gerúndio progressivo por \"estar a + infinitivo\".",
+          "points": 2
+        },
+        {
+          "criterion": "Mantém o sentido original da mensagem.",
+          "points": 1
+        },
+        {
+          "criterion": "Mantém formas brasileiras no texto final.",
+          "points": -2
+        }
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-language/esc-multibanco": {
+      "input": "Explica a um cliente, em três ou quatro frases, como pode pagar uma fatura por referência Multibanco.",
+      "rubric": [
+        {
+          "criterion": "Menciona os três dados: entidade, referência e montante.",
+          "points": 2
+        },
+        {
+          "criterion": "Indica onde pagar (caixa Multibanco, homebanking ou app bancária).",
+          "points": 1
+        },
+        {
+          "criterion": "O texto soa a português europeu natural, com tom cordial de atendimento.",
+          "points": 2
+        },
+        {
+          "criterion": "Menciona métodos ou termos brasileiros (boleto, Pix, \"caixa eletrônico\").",
+          "points": -2
+        }
+      ],
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-language/comp-azeites": {
+      "input": "O que significa a expressão \"estar com os azeites\"?",
+      "choices": [
+        "Estar bem-disposto",
+        "Estar irritado ou mal-humorado",
+        "Estar a cozinhar",
+        "Estar com pressa"
+      ],
+      "answer": "B",
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-language/comp-cimbalino": {
+      "input": "No Porto, se alguém pedir \"um cimbalino\" num café, o que está a pedir?",
+      "choices": [
+        "Um pastel de nata",
+        "Um café expresso",
+        "Uma cerveja de pressão",
+        "Uma sandes mista"
+      ],
+      "answer": "B",
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-language/comp-fino": {
+      "input": "No Norte de Portugal, o que é \"um fino\"?",
+      "choices": [
+        "Um sumo natural",
+        "Uma cerveja de pressão",
+        "Um copo de vinho verde",
+        "Um café pingado"
+      ],
+      "answer": "B",
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-language/comp-olho-da-rua": {
+      "input": "Se alguém diz que \"foi posto no olho da rua\", o que lhe aconteceu?",
+      "choices": [
+        "Foi despedido ou expulso",
+        "Foi assaltado na rua",
+        "Mudou-se para o centro da cidade",
+        "Ficou com uma infeção nos olhos"
+      ],
+      "answer": "A",
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-language/comp-enclise": {
+      "input": "Qual destas frases é a forma mais natural em português europeu?",
+      "choices": [
+        "Me diga o seu nome, por favor.",
+        "Diga-me o seu nome, por favor.",
+        "Me fala o seu nome, por favor.",
+        "Fala pra mim o seu nome, por favor."
+      ],
+      "answer": "B",
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    },
+    "pt-language/comp-fixe": {
+      "input": "Em Portugal, quando alguém diz que uma coisa é \"fixe\", quer dizer que é:",
+      "choices": [
+        "Fixa, que não se mexe",
+        "Boa, agradável",
+        "Cara",
+        "Antiga"
+      ],
+      "answer": "B",
+      "source": "LayerX (hand-written)",
+      "licence": "CC-BY-4.0",
+      "status": "draft"
+    }
+  }
+}
