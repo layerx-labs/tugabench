@@ -81,3 +81,34 @@ describe("adversarial filter", async () => {
     expect(classify([1, null])).toBe("easy");
   });
 });
+
+describe("exam grade", async () => {
+  const { examGrades } = await import("./exam-grade.ts");
+  const ref = (item: string, points: number, optional = false) => ({
+    code: "714",
+    subject: "Filosofia",
+    year: 2026,
+    phase: "F1" as const,
+    item,
+    points,
+    optional,
+  });
+  it("counts compulsory items and only the best M optional items, scaled to coverage", () => {
+    const [g] = examGrades(
+      [
+        { exam: ref("1", 100), score: 1 },
+        { exam: ref("2", 20, true), score: 1 },
+        { exam: ref("3", 20, true), score: 0.5 },
+        { exam: ref("4", 20, true), score: 0 },
+      ],
+      { "714-2026-F1": 2 },
+    );
+    expect(g?.key).toBe("714-2026-F1");
+    expect(g?.earned).toBe(130);
+    expect(g?.coverable).toBe(140);
+    expect(g?.grade200).toBeCloseTo((130 / 140) * 200);
+  });
+  it("fails loudly when a paper has no optional-pool rule", () => {
+    expect(() => examGrades([{ exam: ref("1", 10), score: 1 }], {})).toThrow(/714-2026-F1/);
+  });
+});

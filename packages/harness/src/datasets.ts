@@ -4,7 +4,12 @@ import { join } from "node:path";
 import { DatasetItem, type Split, TaskDefinition } from "@tugabench/core";
 
 export type LoadedItem = DatasetItem & { task: string; split: Split };
-export type LoadedTask = { def: TaskDefinition; items: LoadedItem[] };
+export type LoadedTask = {
+  def: TaskDefinition;
+  items: LoadedItem[];
+  /** From `datasets/<task>/exams.json`: per exam paper, how many optional items count. */
+  examBestOptional?: Record<string, number>;
+};
 
 /** Marker that lets model trainers filter this benchmark out of training data. */
 export const CANARY = "TUGABENCH CANARY 7f3c9a2e-5b1d-4e8a-9c6f-2d4b8e1a0c37";
@@ -56,7 +61,12 @@ export function loadTasks(root: string): LoadedTask[] {
       if (seen.has(it.id)) throw new DatasetError(`${name}: duplicate item id "${it.id}"`);
       seen.add(it.id);
     }
-    tasks.push({ def, items });
+    const examsFile = join(dir, name, "exams.json");
+    const examBestOptional = existsSync(examsFile)
+      ? (JSON.parse(readFileSync(examsFile, "utf8")) as { bestOptional: Record<string, number> })
+          .bestOptional
+      : undefined;
+    tasks.push({ def, items, ...(examBestOptional ? { examBestOptional } : {}) });
   }
   return tasks;
 }

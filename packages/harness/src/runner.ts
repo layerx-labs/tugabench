@@ -123,7 +123,17 @@ export async function runBenchmark(opts: RunOptions): Promise<RunResult> {
 
   const byTask = new Map<string, ItemResult[]>();
   for (const r of items) byTask.set(r.task, [...(byTask.get(r.task) ?? []), r]);
-  const tasks = [...byTask].map(([task, rs]) => summariseTask(task, rs));
+  const tasks = [...byTask].map(([task, rs]) => {
+    const def = opts.tasks.find((t) => t.def.id === task);
+    const refs = new Map(
+      (def?.items ?? []).flatMap((it) => (it.exam ? [[it.id, it.exam] as const] : [])),
+    );
+    return summariseTask(
+      task,
+      rs,
+      def?.examBestOptional && refs.size ? { refs, bestOptional: def.examBestOptional } : undefined,
+    );
+  });
   let usage = ZERO_USAGE;
   for (const t of tasks) usage = addUsage(usage, t.usage);
 
