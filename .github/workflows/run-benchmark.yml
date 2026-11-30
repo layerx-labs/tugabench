@@ -58,4 +58,4 @@ jobs:
           git add results
           git commit -m "results: $MODEL"
           git push origin "$branch"
-          gh pr create --title "Results: $MODEL" --body "Benchmark run from workflow run ${{ github.run_id }}." --base main
+          gh pr create --title "Results: $MODEL" --body "Benchmark run from workflow run ${{ github.run_id }}." --base master
