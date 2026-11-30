@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useAnalytics } from "@/lib/analytics";
 import { pct, seriesColor } from "@/lib/format";
 import { categoryLabel, taskInfo } from "@/lib/tasks";
 import type { ModelRow, VersionData } from "@/lib/types";
@@ -27,6 +28,7 @@ function Delta({ a, b }: { a: number | undefined; b: number | undefined }) {
 export function Compare({ versions }: { versions: VersionData[] }) {
   const [data, setVersion] = useVersion(versions);
   const rows = data?.rows ?? [];
+  const track = useAnalytics();
   const [picked, setPicked] = useState<string[]>(() => rows.slice(0, 3).map((r) => r.id));
 
   // Keep the selection valid when the version changes; read ?m= once on mount.
@@ -50,18 +52,20 @@ export function Compare({ versions }: { versions: VersionData[] }) {
     .map((id) => rows.find((r) => r.id === id))
     .filter((r): r is ModelRow => !!r);
   const toggle = (id: string) => {
-    setPicked((p) => {
-      const next = p.includes(id)
-        ? p.length > MIN
-          ? p.filter((x) => x !== id)
-          : p
-        : p.length < MAX
-          ? [...p, id]
-          : p;
-      const url = new URL(window.location.href);
-      url.searchParams.set("m", next.join(","));
-      window.history.replaceState(null, "", url);
-      return next;
+    const next = picked.includes(id)
+      ? picked.length > MIN
+        ? picked.filter((x) => x !== id)
+        : picked
+      : picked.length < MAX
+        ? [...picked, id]
+        : picked;
+    if (next === picked) return;
+    setPicked(next);
+    const url = new URL(window.location.href);
+    url.searchParams.set("m", next.join(","));
+    window.history.replaceState(null, "", url);
+    track("CompareModels", {
+      props: { models: [...next].sort().join(","), count: String(next.length) },
     });
   };
   const base = selected[0];

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useAnalytics } from "@/lib/analytics";
 import { t } from "@/lib/i18n";
 import type { VersionData } from "@/lib/types";
 
@@ -12,12 +13,14 @@ export function useVersion(
   versions: VersionData[],
 ): [VersionData | undefined, (v: string) => void] {
   const [selected, setSelected] = useState(versions[0]?.version);
+  const track = useAnalytics();
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get("v");
     if (v && versions.some((x) => x.version === v)) setSelected(v);
   }, [versions]);
   const set = (v: string) => {
     setSelected(v);
+    track("VersionChanged", { props: { version: v } });
     const url = new URL(window.location.href);
     if (v === versions[0]?.version) url.searchParams.delete("v");
     else url.searchParams.set("v", v);

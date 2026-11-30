@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useAnalytics } from "@/lib/analytics";
 
 export type ExplorerItem = {
   itemId: string;
@@ -14,6 +15,7 @@ export type ExplorerItem = {
 export function QuestionExplorer({ task, items }: { task: string; items: ExplorerItem[] }) {
   const [cat, setCat] = useState("all");
   const [q, setQ] = useState("");
+  const track = useAnalytics();
   const cats = [...new Map(items.map((i) => [i.category, i.categoryLabel])).entries()];
   const needle = q.trim().toLowerCase();
   const shown = items.filter(
@@ -28,7 +30,10 @@ export function QuestionExplorer({ task, items }: { task: string; items: Explore
           Category
           <select
             value={cat}
-            onChange={(e) => setCat(e.target.value)}
+            onChange={(e) => {
+              setCat(e.target.value);
+              track("QuestionsFiltered", { props: { task, category: e.target.value } });
+            }}
             className="rounded border border-line bg-surface px-2 py-1 text-xs text-fg"
           >
             <option value="all">All</option>
@@ -43,6 +48,9 @@ export function QuestionExplorer({ task, items }: { task: string; items: Explore
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
+          onBlur={() => {
+            if (q.trim()) track("QuestionsSearched", { props: { task } });
+          }}
           placeholder="Search questions…"
           aria-label="Search questions"
           className="w-full max-w-xs rounded border border-line bg-surface px-2 py-1 text-sm"

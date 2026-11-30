@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { type ReactNode, useMemo, useState } from "react";
+import { useAnalytics } from "@/lib/analytics";
 import { ciHalf, pct, seconds, seriesColor, usd } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { taskInfo } from "@/lib/tasks";
@@ -61,6 +62,7 @@ function SortTh({
 export function Leaderboard({ versions }: { versions: VersionData[] }) {
   const [data, setVersion] = useVersion(versions);
   const [rankBy, setRankBy] = useState("overall");
+  const track = useAnalytics();
   const [openOnly, setOpenOnly] = useState(false);
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "score", dir: -1 });
 
@@ -95,12 +97,14 @@ export function Leaderboard({ versions }: { versions: VersionData[] }) {
 
   if (!data) return <p className="text-muted">No results yet.</p>;
 
-  const toggleSort = (key: SortKey) =>
+  const toggleSort = (key: SortKey) => {
+    track("LeaderboardSort", { props: { column: key } });
     setSort((s) =>
       s.key === key
         ? { key, dir: s.dir === 1 ? -1 : 1 }
         : { key, dir: key === "name" || key === "cost" || key === "latency" ? 1 : -1 },
     );
+  };
 
   const rankLabel =
     effectiveRankBy === "overall" ? t.common.overall : taskInfo(effectiveRankBy).name;
@@ -117,6 +121,7 @@ export function Leaderboard({ versions }: { versions: VersionData[] }) {
             value={effectiveRankBy}
             onChange={(e) => {
               setRankBy(e.target.value);
+              track("LeaderboardRankBy", { props: { task: e.target.value } });
               setSort({ key: "score", dir: -1 });
             }}
           >
@@ -132,7 +137,10 @@ export function Leaderboard({ versions }: { versions: VersionData[] }) {
           <input
             type="checkbox"
             checked={openOnly}
-            onChange={(e) => setOpenOnly(e.target.checked)}
+            onChange={(e) => {
+              setOpenOnly(e.target.checked);
+              track("LeaderboardOpenWeightsOnly", { props: { enabled: String(e.target.checked) } });
+            }}
             className="accent-[var(--accent)]"
           />
           {t.leaderboard.onlyOpen}

@@ -7,6 +7,11 @@ COPY packages/harness/package.json packages/harness/
 COPY apps/web/package.json apps/web/
 RUN npm ci
 COPY . .
+# Railway passes service variables with these names as build args.
+ARG NEXT_PUBLIC_PLAUSIBLE_CUSTOM_DOMAIN
+ARG NEXT_PUBLIC_PLAUSIBLE_DOMAIN
+ARG NEXT_PUBLIC_PLAUSIBLE_ENABLED
+ARG NEXT_PUBLIC_PLAUSIBLE_TRACK_LOCALHOST
 RUN npm run build:web
 
 FROM caddy:2.10-alpine
