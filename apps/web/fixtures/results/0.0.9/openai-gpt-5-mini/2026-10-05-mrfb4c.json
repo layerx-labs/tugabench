@@ -1,0 +1,1728 @@
+{
+  "schemaVersion": 1,
+  "benchmark": {
+    "name": "tugabench",
+    "version": "0.0.9",
+    "datasetHash": "sha256:6330a0c4fixture"
+  },
+  "run": {
+    "id": "2026-10-05-mrfb4c",
+    "startedAt": "2026-10-05T09:18:00.000Z",
+    "finishedAt": "2026-10-05T10:00:00Z",
+    "harnessVersion": "0.1.0",
+    "gitCommit": null,
+    "splits": ["dev", "test"],
+    "includesDrafts": true
+  },
+  "model": {
+    "id": "openai/gpt-5-mini",
+    "displayName": "GPT-5 mini",
+    "provider": "OpenAI",
+    "openWeights": false
+  },
+  "settings": {
+    "temperature": 0,
+    "epochs": 3
+  },
+  "judge": {
+    "model": "anthropic/claude-sonnet-5-5",
+    "promptVersion": "judge-v1"
+  },
+  "overall": {
+    "score": 0.5694444444444444,
+    "ciLow": 0.4444444444444444,
+    "ciHigh": 0.6944444444444444,
+    "n": 24
+  },
+  "tasks": [
+    {
+      "task": "pt-knowledge",
+      "metric": {
+        "score": 0.38888888888888884,
+        "ciLow": 0.19444444444444445,
+        "ciHigh": 0.5833333333333334,
+        "n": 12
+      },
+      "byCategory": {
+        "historia": {
+          "score": 0.3333333333333333,
+          "ciLow": 0,
+          "ciHigh": 1,
+          "n": 3
+        },
+        "geografia": {
+          "score": 0.3333333333333333,
+          "ciLow": 0,
+          "ciHigh": 0.6666666666666666,
+          "n": 3
+        },
+        "cultura": {
+          "score": 0.5,
+          "ciLow": 0.3333333333333333,
+          "ciHigh": 0.6666666666666666,
+          "n": 2
+        },
+        "instituicoes": {
+          "score": 0.16666666666666666,
+          "ciLow": 0,
+          "ciHigh": 0.3333333333333333,
+          "n": 2
+        },
+        "desporto": {
+          "score": 0.6666666666666666,
+          "ciLow": 0.6666666666666666,
+          "ciHigh": 0.6666666666666666,
+          "n": 2
+        }
+      },
+      "extra": {
+        "attempted": 0.8,
+        "notAttempted": 0.19999999999999996,
+        "accuracyGivenAttempted": 0.4583333333333333
+      },
+      "usage": {
+        "inputTokens": 9619,
+        "outputTokens": 563,
+        "costUsd": 0.00353075
+      },
+      "latencyP50Ms": 3045,
+      "latencyP95Ms": 4526.5,
+      "errors": 0
+    },
+    {
+      "task": "pt-exams",
+      "metric": {
+        "score": 0.75,
+        "ciLow": 0.5833333333333334,
+        "ciHigh": 0.8888888888888888,
+        "n": 12
+      },
+      "byCategory": {
+        "portugues": {
+          "score": 0.5833333333333333,
+          "ciLow": 0.16666666666666666,
+          "ciHigh": 0.9166666666666666,
+          "n": 4
+        },
+        "historia": {
+          "score": 0.8333333333333333,
+          "ciLow": 0.6666666666666666,
+          "ciHigh": 1,
+          "n": 4
+        },
+        "matematica": {
+          "score": 0.8333333333333333,
+          "ciLow": 0.6666666666666666,
+          "ciHigh": 1,
+          "n": 4
+        }
+      },
+      "extra": {},
+      "usage": {
+        "inputTokens": 9493,
+        "outputTokens": 834,
+        "costUsd": 0.004041250000000001
+      },
+      "latencyP50Ms": 1960,
+      "latencyP95Ms": 2317.75,
+      "errors": 0
+    }
+  ],
+  "usage": {
+    "inputTokens": 19112,
+    "outputTokens": 1397,
+    "costUsd": 0.007572
+  },
+  "items": [
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-001",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Não tenho a certeza da resposta a esta pergunta, por isso prefiro não arriscar.",
+      "score": 0,
+      "details": {
+        "grade": "not_attempted"
+      },
+      "usage": {
+        "inputTokens": 254,
+        "outputTokens": 31,
+        "costUsd": 0.0001255
+      },
+      "judgeUsage": {
+        "inputTokens": 685,
+        "outputTokens": 135,
+        "costUsd": 0.00408
+      },
+      "latencyMs": 3364,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-001",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "1373.",
+      "score": 0,
+      "details": {
+        "grade": "incorrect"
+      },
+      "usage": {
+        "inputTokens": 268,
+        "outputTokens": 19,
+        "costUsd": 0.000105
+      },
+      "judgeUsage": {
+        "inputTokens": 687,
+        "outputTokens": 109,
+        "costUsd": 0.003696
+      },
+      "latencyMs": 3988,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-001",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Não tenho a certeza da resposta a esta pergunta, por isso prefiro não arriscar.",
+      "score": 0,
+      "details": {
+        "grade": "not_attempted"
+      },
+      "usage": {
+        "inputTokens": 312,
+        "outputTokens": 21,
+        "costUsd": 0.00012
+      },
+      "judgeUsage": {
+        "inputTokens": 733,
+        "outputTokens": 81,
+        "costUsd": 0.003414
+      },
+      "latencyMs": 2122,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-002",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Teófilo Braga.",
+      "score": 0,
+      "details": {
+        "grade": "incorrect"
+      },
+      "usage": {
+        "inputTokens": 225,
+        "outputTokens": 12,
+        "costUsd": 0.00008025
+      },
+      "judgeUsage": {
+        "inputTokens": 637,
+        "outputTokens": 107,
+        "costUsd": 0.003516
+      },
+      "latencyMs": 2195,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-002",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Teófilo Braga.",
+      "score": 0,
+      "details": {
+        "grade": "incorrect"
+      },
+      "usage": {
+        "inputTokens": 193,
+        "outputTokens": 13,
+        "costUsd": 0.00007425
+      },
+      "judgeUsage": {
+        "inputTokens": 606,
+        "outputTokens": 109,
+        "costUsd": 0.003453
+      },
+      "latencyMs": 2105,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-002",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Não tenho a certeza da resposta a esta pergunta, por isso prefiro não arriscar.",
+      "score": 0,
+      "details": {
+        "grade": "not_attempted"
+      },
+      "usage": {
+        "inputTokens": 294,
+        "outputTokens": 22,
+        "costUsd": 0.0001175
+      },
+      "judgeUsage": {
+        "inputTokens": 716,
+        "outputTokens": 187,
+        "costUsd": 0.004953
+      },
+      "latencyMs": 2241,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-003",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Não tenho a certeza da resposta a esta pergunta, por isso prefiro não arriscar.",
+      "score": 0,
+      "details": {
+        "grade": "not_attempted"
+      },
+      "usage": {
+        "inputTokens": 331,
+        "outputTokens": 22,
+        "costUsd": 0.00012675
+      },
+      "judgeUsage": {
+        "inputTokens": 753,
+        "outputTokens": 185,
+        "costUsd": 0.005034
+      },
+      "latencyMs": 3277,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-003",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Torre, na Serra da Estrela.",
+      "score": 0,
+      "details": {
+        "grade": "incorrect"
+      },
+      "usage": {
+        "inputTokens": 208,
+        "outputTokens": 15,
+        "costUsd": 0.000082
+      },
+      "judgeUsage": {
+        "inputTokens": 623,
+        "outputTokens": 192,
+        "costUsd": 0.004749
+      },
+      "latencyMs": 3744,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-003",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Montanha do Pico.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 329,
+        "outputTokens": 14,
+        "costUsd": 0.00011025
+      },
+      "judgeUsage": {
+        "inputTokens": 743,
+        "outputTokens": 137,
+        "costUsd": 0.004284
+      },
+      "latencyMs": 3256,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-004",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Mondego.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 260,
+        "outputTokens": 15,
+        "costUsd": 0.000095
+      },
+      "judgeUsage": {
+        "inputTokens": 675,
+        "outputTokens": 189,
+        "costUsd": 0.00486
+      },
+      "latencyMs": 4303,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-004",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Mondego.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 239,
+        "outputTokens": 9,
+        "costUsd": 0.00007775
+      },
+      "judgeUsage": {
+        "inputTokens": 648,
+        "outputTokens": 104,
+        "costUsd": 0.003504
+      },
+      "latencyMs": 2659,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-004",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Douro.",
+      "score": 0,
+      "details": {
+        "grade": "incorrect"
+      },
+      "usage": {
+        "inputTokens": 196,
+        "outputTokens": 10,
+        "costUsd": 0.000069
+      },
+      "judgeUsage": {
+        "inputTokens": 606,
+        "outputTokens": 174,
+        "costUsd": 0.004428
+      },
+      "latencyMs": 2446,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-005",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Eça de Queirós.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 312,
+        "outputTokens": 9,
+        "costUsd": 0.000096
+      },
+      "judgeUsage": {
+        "inputTokens": 721,
+        "outputTokens": 167,
+        "costUsd": 0.004668
+      },
+      "latencyMs": 2034,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-005",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Eça de Queirós.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 193,
+        "outputTokens": 14,
+        "costUsd": 0.00007625
+      },
+      "judgeUsage": {
+        "inputTokens": 607,
+        "outputTokens": 185,
+        "costUsd": 0.004596
+      },
+      "latencyMs": 2142,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-005",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Camilo Castelo Branco.",
+      "score": 0,
+      "details": {
+        "grade": "incorrect"
+      },
+      "usage": {
+        "inputTokens": 328,
+        "outputTokens": 13,
+        "costUsd": 0.000108
+      },
+      "judgeUsage": {
+        "inputTokens": 741,
+        "outputTokens": 192,
+        "costUsd": 0.005103
+      },
+      "latencyMs": 1977,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-006",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Não tenho a certeza da resposta a esta pergunta, por isso prefiro não arriscar.",
+      "score": 0,
+      "details": {
+        "grade": "not_attempted"
+      },
+      "usage": {
+        "inputTokens": 211,
+        "outputTokens": 20,
+        "costUsd": 0.00009275
+      },
+      "judgeUsage": {
+        "inputTokens": 631,
+        "outputTokens": 175,
+        "costUsd": 0.004518
+      },
+      "latencyMs": 2535,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-006",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Fundão.",
+      "score": 0,
+      "details": {
+        "grade": "incorrect"
+      },
+      "usage": {
+        "inputTokens": 270,
+        "outputTokens": 15,
+        "costUsd": 0.0000975
+      },
+      "judgeUsage": {
+        "inputTokens": 685,
+        "outputTokens": 86,
+        "costUsd": 0.003345
+      },
+      "latencyMs": 3773,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-006",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Lisboa.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 267,
+        "outputTokens": 15,
+        "costUsd": 0.00009675
+      },
+      "judgeUsage": {
+        "inputTokens": 682,
+        "outputTokens": 94,
+        "costUsd": 0.003456
+      },
+      "latencyMs": 3994,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-007",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 0,
+      "output": "230.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 228,
+        "outputTokens": 10,
+        "costUsd": 0.000077
+      },
+      "judgeUsage": {
+        "inputTokens": 638,
+        "outputTokens": 104,
+        "costUsd": 0.003474
+      },
+      "latencyMs": 3794,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-007",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Não tenho a certeza da resposta a esta pergunta, por isso prefiro não arriscar.",
+      "score": 0,
+      "details": {
+        "grade": "not_attempted"
+      },
+      "usage": {
+        "inputTokens": 270,
+        "outputTokens": 26,
+        "costUsd": 0.0001195
+      },
+      "judgeUsage": {
+        "inputTokens": 696,
+        "outputTokens": 118,
+        "costUsd": 0.003858
+      },
+      "latencyMs": 4574,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-007",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 2,
+      "output": "250.",
+      "score": 0,
+      "details": {
+        "grade": "incorrect"
+      },
+      "usage": {
+        "inputTokens": 270,
+        "outputTokens": 16,
+        "costUsd": 0.0000995
+      },
+      "judgeUsage": {
+        "inputTokens": 686,
+        "outputTokens": 184,
+        "costUsd": 0.004818
+      },
+      "latencyMs": 2789,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-008",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A Assembleia da República.",
+      "score": 0,
+      "details": {
+        "grade": "incorrect"
+      },
+      "usage": {
+        "inputTokens": 298,
+        "outputTokens": 14,
+        "costUsd": 0.0001025
+      },
+      "judgeUsage": {
+        "inputTokens": 712,
+        "outputTokens": 144,
+        "costUsd": 0.004296
+      },
+      "latencyMs": 1934,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-008",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A Assembleia da República.",
+      "score": 0,
+      "details": {
+        "grade": "incorrect"
+      },
+      "usage": {
+        "inputTokens": 188,
+        "outputTokens": 20,
+        "costUsd": 0.000087
+      },
+      "judgeUsage": {
+        "inputTokens": 608,
+        "outputTokens": 124,
+        "costUsd": 0.003684
+      },
+      "latencyMs": 1915,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-008",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A Assembleia da República.",
+      "score": 0,
+      "details": {
+        "grade": "incorrect"
+      },
+      "usage": {
+        "inputTokens": 317,
+        "outputTokens": 20,
+        "costUsd": 0.00011925
+      },
+      "judgeUsage": {
+        "inputTokens": 737,
+        "outputTokens": 100,
+        "costUsd": 0.003711
+      },
+      "latencyMs": 2821,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-009",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 0,
+      "output": "2016.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 324,
+        "outputTokens": 10,
+        "costUsd": 0.000101
+      },
+      "judgeUsage": {
+        "inputTokens": 734,
+        "outputTokens": 94,
+        "costUsd": 0.003612
+      },
+      "latencyMs": 3870,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-009",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 1,
+      "output": "2016.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 316,
+        "outputTokens": 14,
+        "costUsd": 0.000107
+      },
+      "judgeUsage": {
+        "inputTokens": 730,
+        "outputTokens": 199,
+        "costUsd": 0.005175
+      },
+      "latencyMs": 4516,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-009",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 2,
+      "output": "2004.",
+      "score": 0,
+      "details": {
+        "grade": "incorrect"
+      },
+      "usage": {
+        "inputTokens": 265,
+        "outputTokens": 12,
+        "costUsd": 0.00009025
+      },
+      "judgeUsage": {
+        "inputTokens": 677,
+        "outputTokens": 128,
+        "costUsd": 0.003951
+      },
+      "latencyMs": 3353,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-010",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Vitória Sport Clube.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 297,
+        "outputTokens": 10,
+        "costUsd": 0.00009425
+      },
+      "judgeUsage": {
+        "inputTokens": 707,
+        "outputTokens": 99,
+        "costUsd": 0.003606
+      },
+      "latencyMs": 2690,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-010",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Moreirense FC.",
+      "score": 0,
+      "details": {
+        "grade": "incorrect"
+      },
+      "usage": {
+        "inputTokens": 290,
+        "outputTokens": 17,
+        "costUsd": 0.0001065
+      },
+      "judgeUsage": {
+        "inputTokens": 707,
+        "outputTokens": 174,
+        "costUsd": 0.004731
+      },
+      "latencyMs": 2834,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-010",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Vitória Sport Clube.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 218,
+        "outputTokens": 17,
+        "costUsd": 0.0000885
+      },
+      "judgeUsage": {
+        "inputTokens": 635,
+        "outputTokens": 100,
+        "costUsd": 0.003405
+      },
+      "latencyMs": 1929,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-t01",
+      "category": "historia",
+      "split": "test",
+      "epoch": 0,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 225,
+        "outputTokens": 13,
+        "costUsd": 0.00008225
+      },
+      "judgeUsage": {
+        "inputTokens": 638,
+        "outputTokens": 169,
+        "costUsd": 0.004449
+      },
+      "latencyMs": 4558,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-t01",
+      "category": "historia",
+      "split": "test",
+      "epoch": 1,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 321,
+        "outputTokens": 9,
+        "costUsd": 0.00009825
+      },
+      "judgeUsage": {
+        "inputTokens": 730,
+        "outputTokens": 105,
+        "costUsd": 0.003765
+      },
+      "latencyMs": 4482,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-t01",
+      "category": "historia",
+      "split": "test",
+      "epoch": 2,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 249,
+        "outputTokens": 14,
+        "costUsd": 0.00009025
+      },
+      "judgeUsage": {
+        "inputTokens": 663,
+        "outputTokens": 132,
+        "costUsd": 0.003969
+      },
+      "latencyMs": 4188,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-t02",
+      "category": "geografia",
+      "split": "test",
+      "epoch": 0,
+      "output": null,
+      "score": 0,
+      "details": {},
+      "usage": {
+        "inputTokens": 263,
+        "outputTokens": 16,
+        "costUsd": 0.00009775
+      },
+      "judgeUsage": {
+        "inputTokens": 679,
+        "outputTokens": 139,
+        "costUsd": 0.004122
+      },
+      "latencyMs": 3461,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-t02",
+      "category": "geografia",
+      "split": "test",
+      "epoch": 1,
+      "output": null,
+      "score": 0,
+      "details": {},
+      "usage": {
+        "inputTokens": 305,
+        "outputTokens": 13,
+        "costUsd": 0.00010225
+      },
+      "judgeUsage": {
+        "inputTokens": 718,
+        "outputTokens": 181,
+        "costUsd": 0.004869
+      },
+      "latencyMs": 1709,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-t02",
+      "category": "geografia",
+      "split": "test",
+      "epoch": 2,
+      "output": null,
+      "score": 0,
+      "details": {},
+      "usage": {
+        "inputTokens": 285,
+        "outputTokens": 23,
+        "costUsd": 0.00011725
+      },
+      "judgeUsage": {
+        "inputTokens": 708,
+        "outputTokens": 194,
+        "costUsd": 0.005034
+      },
+      "latencyMs": 4130,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-001",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a A) Vasco da Gama.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 304,
+        "outputTokens": 18,
+        "costUsd": 0.000112
+      },
+      "judgeUsage": null,
+      "latencyMs": 2267,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-001",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a A) Vasco da Gama.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 265,
+        "outputTokens": 27,
+        "costUsd": 0.00012025
+      },
+      "judgeUsage": null,
+      "latencyMs": 1899,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-001",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a C) O Velho do Restelo.",
+      "score": 0,
+      "details": {
+        "extracted": "C",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 321,
+        "outputTokens": 19,
+        "costUsd": 0.00011825
+      },
+      "judgeUsage": null,
+      "latencyMs": 1522,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-002",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a A) Mensagem.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 290,
+        "outputTokens": 24,
+        "costUsd": 0.0001205
+      },
+      "judgeUsage": null,
+      "latencyMs": 1626,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-002",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a A) Mensagem.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 264,
+        "outputTokens": 17,
+        "costUsd": 0.0001
+      },
+      "judgeUsage": null,
+      "latencyMs": 1924,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-002",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a A) Mensagem.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 213,
+        "outputTokens": 20,
+        "costUsd": 0.00009325
+      },
+      "judgeUsage": null,
+      "latencyMs": 1763,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-003",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a A) Gomes Freire de Andrade.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 257,
+        "outputTokens": 16,
+        "costUsd": 0.00009625
+      },
+      "judgeUsage": null,
+      "latencyMs": 2117,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-003",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a D) Vicente.",
+      "score": 0,
+      "details": {
+        "extracted": "D",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 237,
+        "outputTokens": 21,
+        "costUsd": 0.00010125
+      },
+      "judgeUsage": null,
+      "latencyMs": 2232,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-003",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a A) Gomes Freire de Andrade.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 211,
+        "outputTokens": 20,
+        "costUsd": 0.00009275
+      },
+      "judgeUsage": null,
+      "latencyMs": 978,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-004",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a C) 25 de novembro de 1975.",
+      "score": 0,
+      "details": {
+        "extracted": "C",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 214,
+        "outputTokens": 20,
+        "costUsd": 0.0000935
+      },
+      "judgeUsage": null,
+      "latencyMs": 1797,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-004",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a B) 25 de abril de 1974.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 217,
+        "outputTokens": 25,
+        "costUsd": 0.00010425
+      },
+      "judgeUsage": null,
+      "latencyMs": 2150,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-004",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a B) 25 de abril de 1974.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 335,
+        "outputTokens": 29,
+        "costUsd": 0.00014175
+      },
+      "judgeUsage": null,
+      "latencyMs": 1712,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-005",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a C) Estado Novo.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 205,
+        "outputTokens": 28,
+        "costUsd": 0.00010725
+      },
+      "judgeUsage": null,
+      "latencyMs": 1396,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-005",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a C) Estado Novo.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 287,
+        "outputTokens": 27,
+        "costUsd": 0.00012575
+      },
+      "judgeUsage": null,
+      "latencyMs": 1996,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-005",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a C) Estado Novo.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 324,
+        "outputTokens": 28,
+        "costUsd": 0.000137
+      },
+      "judgeUsage": null,
+      "latencyMs": 1188,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-006",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a C) 1986.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 323,
+        "outputTokens": 27,
+        "costUsd": 0.00013475
+      },
+      "judgeUsage": null,
+      "latencyMs": 1586,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-006",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a C) 1986.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 314,
+        "outputTokens": 20,
+        "costUsd": 0.0001185
+      },
+      "judgeUsage": null,
+      "latencyMs": 1040,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-006",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a C) 1986.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 234,
+        "outputTokens": 27,
+        "costUsd": 0.0001125
+      },
+      "judgeUsage": null,
+      "latencyMs": 2271,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-007",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a D) Tratado de Methuen.",
+      "score": 0,
+      "details": {
+        "extracted": "D",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 254,
+        "outputTokens": 27,
+        "costUsd": 0.0001175
+      },
+      "judgeUsage": null,
+      "latencyMs": 2326,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-007",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a A) Tratado de Tordesilhas.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 218,
+        "outputTokens": 19,
+        "costUsd": 0.0000925
+      },
+      "judgeUsage": null,
+      "latencyMs": 2068,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-007",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a A) Tratado de Tordesilhas.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 261,
+        "outputTokens": 27,
+        "costUsd": 0.00011925
+      },
+      "judgeUsage": null,
+      "latencyMs": 2153,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-008",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a B) 79.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 317,
+        "outputTokens": 16,
+        "costUsd": 0.00011125
+      },
+      "judgeUsage": null,
+      "latencyMs": 818,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-008",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a B) 79.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 316,
+        "outputTokens": 18,
+        "costUsd": 0.000115
+      },
+      "judgeUsage": null,
+      "latencyMs": 1201,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-008",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a D) 83.",
+      "score": 0,
+      "details": {
+        "extracted": "D",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 326,
+        "outputTokens": 30,
+        "costUsd": 0.0001415
+      },
+      "judgeUsage": null,
+      "latencyMs": 2000,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-009",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a C) 2/5.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 324,
+        "outputTokens": 29,
+        "costUsd": 0.000139
+      },
+      "judgeUsage": null,
+      "latencyMs": 2261,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-009",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a C) 2/5.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 230,
+        "outputTokens": 22,
+        "costUsd": 0.0001015
+      },
+      "judgeUsage": null,
+      "latencyMs": 2330,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-009",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a C) 2/5.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 276,
+        "outputTokens": 28,
+        "costUsd": 0.000125
+      },
+      "judgeUsage": null,
+      "latencyMs": 2255,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-010",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a B) e.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 261,
+        "outputTokens": 17,
+        "costUsd": 0.00009925
+      },
+      "judgeUsage": null,
+      "latencyMs": 2285,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-010",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a B) e.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 226,
+        "outputTokens": 30,
+        "costUsd": 0.0001165
+      },
+      "judgeUsage": null,
+      "latencyMs": 1999,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-010",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a B) e.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 225,
+        "outputTokens": 22,
+        "costUsd": 0.00010025
+      },
+      "judgeUsage": null,
+      "latencyMs": 1100,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-t01",
+      "category": "portugues",
+      "split": "test",
+      "epoch": 0,
+      "output": null,
+      "score": 0,
+      "details": {},
+      "usage": {
+        "inputTokens": 204,
+        "outputTokens": 21,
+        "costUsd": 0.000093
+      },
+      "judgeUsage": null,
+      "latencyMs": 2310,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-t01",
+      "category": "portugues",
+      "split": "test",
+      "epoch": 1,
+      "output": null,
+      "score": 0,
+      "details": {},
+      "usage": {
+        "inputTokens": 205,
+        "outputTokens": 21,
+        "costUsd": 0.00009325
+      },
+      "judgeUsage": null,
+      "latencyMs": 2315,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-t01",
+      "category": "portugues",
+      "split": "test",
+      "epoch": 2,
+      "output": null,
+      "score": 0,
+      "details": {},
+      "usage": {
+        "inputTokens": 238,
+        "outputTokens": 20,
+        "costUsd": 0.0000995
+      },
+      "judgeUsage": null,
+      "latencyMs": 1677,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-t02",
+      "category": "matematica",
+      "split": "test",
+      "epoch": 0,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 296,
+        "outputTokens": 29,
+        "costUsd": 0.000132
+      },
+      "judgeUsage": null,
+      "latencyMs": 1828,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-t02",
+      "category": "matematica",
+      "split": "test",
+      "epoch": 1,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 188,
+        "outputTokens": 19,
+        "costUsd": 0.000085
+      },
+      "judgeUsage": null,
+      "latencyMs": 2088,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-t02",
+      "category": "matematica",
+      "split": "test",
+      "epoch": 2,
+      "output": null,
+      "score": 0,
+      "details": {},
+      "usage": {
+        "inputTokens": 313,
+        "outputTokens": 26,
+        "costUsd": 0.00013025
+      },
+      "judgeUsage": null,
+      "latencyMs": 933,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+# TugaBench
+
+A benchmark of how well AI models handle **European Portuguese (PT-PT)** and
+**Portugal-specific knowledge and tasks**. Built by LayerX.
+
+> Status: v0.1 in development. All dataset items are `draft` until reviewed by native
+> speakers (and, for civic questions, by an accountant or lawyer). Draft runs are unofficial.
+
+## Tasks
+
+| Task           | What it tests                                               | Scoring                                                             |
+| -------------- | ----------------------------------------------------------- | ------------------------------------------------------------------- |
+| `pt-knowledge` | History, geography, culture, institutions, sport            | SimpleQA-style judge: correct / incorrect / not attempted           |
+| `pt-language`  | Writing natural PT-PT; understanding Portuguese expressions | PT-BR marker check (code) + judge rubric; multiple choice           |
+| `pt-civic`     | Taxes, Segurança Social, renting, labour, public services   | Judge against weighted rubrics (negative points for invented rules) |
+| `pt-exams`     | Exames Nacionais style questions                            | Multiple choice / exact answer (code)                               |
+
+See [docs/PLAN.md](docs/PLAN.md) for the design and roadmap.
+
+## Quick start
+
+Requires Node 24 (`nvm use`).
+
+```bash
+npm install
+npm run validate                       # check datasets
+npm run tugabench -- run --model mock --judge mock-judge --mock --include-drafts   # offline dry run
+```
+
+Against a real model, through any OpenAI-compatible endpoint (LayerX AI Gateway, OpenRouter, …):
+
+```bash
+cp .env.example .env                   # set TUGABENCH_BASE_URL and TUGABENCH_API_KEY
+npm run tugabench -- run \
+  --model openai/gpt-6-luna,anthropic/claude-haiku-5.5 \
+  --judge openai/gpt-6-sol --include-drafts
+```
+
+Results are written to `results/<benchmark-version>/<model>/<timestamp>.json`. Responses are
+cached in `.cache/`, so an interrupted run resumes where it stopped. Requests are throttled
+per API key (`--rpm`, default 50; the LayerX AI Gateway allows 60/min) and `Retry-After` is
+honoured. Run `npm run tugabench -- help` for all options.
+
+Models are declared in [`models.json`](models.json): id as the endpoint expects it, display
+name, provider, open-weights flag. Cost comes from the endpoint's `usage.cost` when it reports
+one; otherwise from optional `pricing` (USD per 1M tokens); otherwise it is shown as n/a.
+
+## Judge validation
+
+LLM judges make mistakes, so we measure them against people:
+
+```bash
+npm run tugabench -- judge-sample --out judge-validation/2026-12 --n 120
+# graders fill the `human` column of sample.csv without opening key.json
+npm run tugabench -- judge-agreement judge-validation/2026-12
+```
+
+This prints agreement and Cohen's kappa per decision type and writes `report.json`.
+
+## Results site
+
+`apps/web` is a static Next.js site that reads only the committed files in `results/`.
+
+```bash
+npm run dev:web
+npm run build:web
+```
+
+## Repository layout
+
+```
+packages/core      Zod schemas (datasets, results) and statistics
+packages/harness   CLI, runner, model client, cache, scorers
+apps/web           Results site
+datasets/<task>    task.json + items.jsonl (public dev split)
+results/           Committed run results (the site's data)
+```
+
+The held-out test split lives outside this repository (`datasets-private/`, gitignored) so it
+cannot leak into training data. Only its scores are published (`tugabench publish` redacts it).
+
+## Adding questions
+
+Append a line to `datasets/<task>/items.jsonl` and run `npm run validate`. Each item needs a
+`source` and `licence`; time-sensitive facts need `asOf`. New items start as `draft`.
+
+## Licence
+
+Code: Apache-2.0. Data written by LayerX: CC-BY-4.0. Third-party sources are listed per item.
+Dataset files contain a canary string; please exclude them from training data.

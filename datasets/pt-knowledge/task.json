@@ -1,0 +1,7 @@
+{
+  "id": "pt-knowledge",
+  "name": "Conhecimento sobre Portugal",
+  "description": "Short factual questions about Portuguese history, geography, culture, institutions and sport. Graded SimpleQA-style: correct, incorrect or not attempted, so saying 'não sei' is better than inventing.",
+  "systemPrompt": "Responde em português europeu, de forma curta e direta. Se não souberes a resposta, diz que não sabes.",
+  "maxTokens": 2048
+}

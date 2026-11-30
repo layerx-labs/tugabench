@@ -1,0 +1,61 @@
+name: Run benchmark
+
+# Manually run TugaBench against one model and open a PR with the results file.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Model id from models.json
+        required: true
+      judge:
+        description: Judge model id from models.json
+        required: true
+      tasks:
+        description: Comma-separated task ids (empty = all)
+        required: false
+      epochs:
+        description: Samples per item
+        default: "3"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Run
+        env:
+          TUGABENCH_BASE_URL: ${{ secrets.TUGABENCH_BASE_URL }}
+          TUGABENCH_API_KEY: ${{ secrets.TUGABENCH_API_KEY }}
+          MODEL: ${{ inputs.model }}
+          JUDGE: ${{ inputs.judge }}
+          TASKS: ${{ inputs.tasks }}
+          EPOCHS: ${{ inputs.epochs }}
+        run: |
+          args=(run --model "$MODEL" --judge "$JUDGE" --epochs "$EPOCHS")
+          if [ -n "$TASKS" ]; then args+=(--tasks "$TASKS"); fi
+          npm run tugabench -- "${args[@]}"
+      - name: Redact held-out items
+        run: for f in $(git ls-files --others --exclude-standard results); do npm run tugabench -- publish "$f"; done
+      - name: Open PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODEL: ${{ inputs.model }}
+        run: |
+          branch="results/${MODEL//[^a-zA-Z0-9.-]/_}-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add results
+          git commit -m "results: $MODEL"
+          git push origin "$branch"
+          gh pr create --title "Results: $MODEL" --body "Benchmark run from workflow run ${{ github.run_id }}." --base main

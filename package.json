@@ -1,0 +1,30 @@
+{
+  "name": "tugabench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "tugabench": "node --env-file-if-exists=.env packages/harness/src/cli.ts",
+    "validate": "node packages/harness/src/cli.ts validate",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit -p packages/core && tsc --noEmit -p packages/harness && npm run typecheck -w @tugabench/web",
+    "test": "vitest run",
+    "dev:web": "npm run dev -w @tugabench/web",
+    "build:web": "npm run build -w @tugabench/web"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.0",
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

@@ -1,0 +1,218 @@
+export type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
+
+export type CompletionRequest = {
+  model: string;
+  messages: ChatMessage[];
+  temperature: number;
+  maxTokens: number;
+};
+
+export type CompletionResponse = {
+  text: string;
+  inputTokens: number;
+  outputTokens: number;
+  latencyMs: number;
+  /** Cost reported by the endpoint (`usage.cost`, OpenRouter-style), when it reports one. */
+  costUsd?: number | null;
+  /** "stop", "length" (hit max tokens), … */
+  finishReason?: string | null;
+  reasoningTokens?: number;
+};
+
+type ChatCompletionBody = {
+  choices?: { message?: { content?: string | null }; finish_reason?: string | null }[];
+  usage?: {
+    prompt_tokens?: number;
+    completion_tokens?: number;
+    cost?: number;
+    completion_tokens_details?: { reasoning_tokens?: number };
+  };
+};
+
+/**
+ * Some self-hosted models put raw control characters inside JSON strings, which strict
+ * JSON.parse rejects. Retry with every control character escaped.
+ */
+export function parseLenientJson(raw: string): unknown {
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return JSON.parse(
+      raw
+        .trim()
+        // biome-ignore lint/suspicious/noControlCharactersInRegex: escaping them is the point
+        .replace(/[\u0000-\u001f]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`),
+    );
+  }
+}
+
+export interface ChatClient {
+  complete(req: CompletionRequest): Promise<CompletionResponse>;
+}
+
+export class HttpError extends Error {
+  readonly status: number;
+  /** Seconds from a `Retry-After` header, when the server sent one. */
+  readonly retryAfterS: number | null;
+  constructor(status: number, body: string, retryAfterS: number | null = null) {
+    super(`HTTP ${status}: ${body.slice(0, 500)}`);
+    this.status = status;
+    this.retryAfterS = retryAfterS;
+  }
+}
+
+/**
+ * Sliding-window limiter shared by every client that uses the same API key
+ * (the LayerX AI Gateway allows 60 requests per minute per key).
+ */
+export class RateLimiter {
+  readonly #rpm: number;
+  readonly #sent: number[] = [];
+  #queue: Promise<void> = Promise.resolve();
+
+  constructor(rpm: number) {
+    this.#rpm = rpm;
+  }
+
+  /** Resolves when a request may be sent. Calls are served in order. */
+  acquire(): Promise<void> {
+    const turn = this.#queue.then(async () => {
+      for (;;) {
+        const now = Date.now();
+        while (this.#sent.length && now - (this.#sent[0] as number) >= 60_000) this.#sent.shift();
+        if (this.#sent.length < this.#rpm) {
+          this.#sent.push(now);
+          return;
+        }
+        await new Promise((r) => setTimeout(r, 60_000 - (now - (this.#sent[0] as number)) + 10));
+      }
+    });
+    this.#queue = turn;
+    return turn;
+  }
+
+  /** The server said to wait: block everyone until then. */
+  pause(ms: number): void {
+    this.#queue = this.#queue.then(() => new Promise((r) => setTimeout(r, ms)));
+  }
+}
+
+const RETRYABLE = new Set([408, 409, 425, 429, 500, 502, 503, 504]);
+
+/** Client for any OpenAI-compatible `/chat/completions` endpoint (LayerX AI Gateway, OpenRouter, …). */
+export class OpenAICompatibleClient implements ChatClient {
+  readonly #baseUrl: string;
+  readonly #apiKey: string;
+  readonly #maxRetries: number;
+  readonly #timeoutMs: number;
+  readonly #limiter: RateLimiter | null;
+
+  constructor(opts: {
+    baseUrl: string;
+    apiKey: string;
+    maxRetries?: number;
+    timeoutMs?: number;
+    limiter?: RateLimiter | null;
+  }) {
+    this.#baseUrl = opts.baseUrl.replace(/\/+$/, "");
+    this.#apiKey = opts.apiKey;
+    this.#maxRetries = opts.maxRetries ?? 8;
+    this.#timeoutMs = opts.timeoutMs ?? 300_000;
+    this.#limiter = opts.limiter ?? null;
+  }
+
+  async complete(req: CompletionRequest): Promise<CompletionResponse> {
+    let attempt = 0;
+    for (;;) {
+      await this.#limiter?.acquire();
+      try {
+        return await this.#once(req);
+      } catch (err) {
+        const retryable =
+          !(err instanceof HttpError) || RETRYABLE.has(err.status) || err.status >= 500;
+        if (!retryable || attempt >= this.#maxRetries) throw err;
+        const retryAfterMs =
+          err instanceof HttpError && err.retryAfterS !== null ? err.retryAfterS * 1000 : null;
+        if (retryAfterMs !== null && this.#limiter) {
+          this.#limiter.pause(retryAfterMs);
+        } else {
+          const delay =
+            retryAfterMs ?? Math.min(60_000, 1000 * 2 ** attempt) * (0.5 + Math.random());
+          await new Promise((r) => setTimeout(r, delay));
+        }
+        attempt++;
+      }
+    }
+  }
+
+  async #once(req: CompletionRequest): Promise<CompletionResponse> {
+    const started = performance.now();
+    const res = await fetch(`${this.#baseUrl}/chat/completions`, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        authorization: `Bearer ${this.#apiKey}`,
+      },
+      body: JSON.stringify({
+        model: req.model,
+        messages: req.messages,
+        temperature: req.temperature,
+        max_tokens: req.maxTokens,
+      }),
+      signal: AbortSignal.timeout(this.#timeoutMs),
+    });
+    if (!res.ok) {
+      const ra = Number(res.headers.get("retry-after"));
+      throw new HttpError(res.status, await res.text(), Number.isFinite(ra) && ra > 0 ? ra : null);
+    }
+    const body = parseLenientJson(await res.text()) as ChatCompletionBody;
+    const latencyMs = performance.now() - started;
+    const choice = body.choices?.[0];
+    const finishReason = choice?.finish_reason ?? null;
+    const text = choice?.message?.content ?? (finishReason === "length" ? "" : undefined);
+    if (typeof text !== "string") throw new Error("Response has no choices[0].message.content");
+    return {
+      text,
+      inputTokens: body.usage?.prompt_tokens ?? 0,
+      outputTokens: body.usage?.completion_tokens ?? 0,
+      latencyMs,
+      costUsd: typeof body.usage?.cost === "number" ? body.usage.cost : null,
+      finishReason,
+      reasoningTokens: body.usage?.completion_tokens_details?.reasoning_tokens ?? 0,
+    };
+  }
+}
+
+/**
+ * Offline client for tests and `--mock` dry runs. Answers deterministically from the prompt,
+ * and acts as a judge when the prompt asks for JSON grading.
+ */
+export class MockClient implements ChatClient {
+  async complete(req: CompletionRequest): Promise<CompletionResponse> {
+    const prompt = req.messages.map((m) => m.content).join("\n");
+    const h = [...prompt].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+    let text: string;
+    if (prompt.includes('"grade"')) {
+      text = JSON.stringify({ grade: ["A", "B", "C"][h % 3] });
+    } else if (prompt.includes('"criteria"')) {
+      const n = (prompt.match(/^\d+\. \[/gm) ?? []).length;
+      text = JSON.stringify({
+        criteria: Array.from({ length: n }, (_, i) => ({
+          index: i + 1,
+          met: (h >> i) % 2 === 0,
+          reason: "mock",
+        })),
+      });
+    } else if (prompt.includes("A) ")) {
+      text = `Resposta: ${"ABCD"[h % 4]}`;
+    } else {
+      text = "Não tenho a certeza, mas estou a pensar que a resposta é Lisboa.";
+    }
+    return {
+      text,
+      inputTokens: Math.ceil(prompt.length / 4),
+      outputTokens: Math.ceil(text.length / 4),
+      latencyMs: 5 + (h % 50),
+    };
+  }
+}

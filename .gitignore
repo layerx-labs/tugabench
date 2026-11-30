@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.cache/
+.env
+.env.*
+!.env.example
+datasets-private/
+results/.raw/
+*.tsbuildinfo
+.DS_Store
+.vercel

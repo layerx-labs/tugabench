@@ -1,0 +1,13 @@
+{
+  "name": "@tugabench/harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "tugabench": "./src/cli.ts"
+  },
+  "dependencies": {
+    "@tugabench/core": "*",
+    "zod": "^4.1.0"
+  }
+}

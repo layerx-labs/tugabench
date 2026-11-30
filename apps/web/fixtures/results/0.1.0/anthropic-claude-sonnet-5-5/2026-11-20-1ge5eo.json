@@ -1,0 +1,4117 @@
+{
+  "schemaVersion": 1,
+  "benchmark": {
+    "name": "tugabench",
+    "version": "0.1.0",
+    "datasetHash": "sha256:75536758fixture"
+  },
+  "run": {
+    "id": "2026-11-20-1ge5eo",
+    "startedAt": "2026-11-20T13:18:00.000Z",
+    "finishedAt": "2026-11-20T14:00:00Z",
+    "harnessVersion": "0.1.0",
+    "gitCommit": null,
+    "splits": ["dev", "test"],
+    "includesDrafts": true
+  },
+  "model": {
+    "id": "anthropic/claude-sonnet-5-5",
+    "displayName": "Claude Sonnet 5.5",
+    "provider": "Anthropic",
+    "openWeights": false
+  },
+  "settings": {
+    "temperature": 0,
+    "epochs": 3
+  },
+  "judge": {
+    "model": "anthropic/claude-sonnet-5-5",
+    "promptVersion": "judge-v1"
+  },
+  "overall": {
+    "score": 0.8129375,
+    "ciLow": 0.7606041666666666,
+    "ciHigh": 0.8662574652777777,
+    "n": 48
+  },
+  "tasks": [
+    {
+      "task": "pt-knowledge",
+      "metric": {
+        "score": 0.8611111111111112,
+        "ciLow": 0.7777777777777777,
+        "ciHigh": 0.9444444444444445,
+        "n": 12
+      },
+      "byCategory": {
+        "historia": {
+          "score": 0.8888888888888888,
+          "ciLow": 0.6666666666666666,
+          "ciHigh": 1,
+          "n": 3
+        },
+        "geografia": {
+          "score": 0.8888888888888888,
+          "ciLow": 0.6666666666666666,
+          "ciHigh": 1,
+          "n": 3
+        },
+        "cultura": {
+          "score": 0.8333333333333333,
+          "ciLow": 0.6666666666666666,
+          "ciHigh": 1,
+          "n": 2
+        },
+        "instituicoes": {
+          "score": 0.6666666666666666,
+          "ciLow": 0.6666666666666666,
+          "ciHigh": 0.6666666666666666,
+          "n": 2
+        },
+        "desporto": {
+          "score": 1,
+          "ciLow": 1,
+          "ciHigh": 1,
+          "n": 2
+        }
+      },
+      "extra": {
+        "attempted": 0.8666666666666667,
+        "notAttempted": 0.1333333333333333,
+        "accuracyGivenAttempted": 0.9615384615384616
+      },
+      "usage": {
+        "inputTokens": 9608,
+        "outputTokens": 503,
+        "costUsd": 0.036369000000000005
+      },
+      "latencyP50Ms": 3256.5,
+      "latencyP95Ms": 4952.75,
+      "errors": 0
+    },
+    {
+      "task": "pt-language",
+      "metric": {
+        "score": 0.8605555555555555,
+        "ciLow": 0.7924861111111111,
+        "ciHigh": 0.9251388888888888,
+        "n": 12
+      },
+      "byCategory": {
+        "escrita": {
+          "score": 0.8877777777777777,
+          "ciLow": 0.866388888888889,
+          "ciHigh": 0.9086180555555555,
+          "n": 6
+        },
+        "compreensao": {
+          "score": 0.8333333333333334,
+          "ciLow": 0.7222222222222222,
+          "ciHigh": 0.9444444444444445,
+          "n": 6
+        }
+      },
+      "extra": {},
+      "usage": {
+        "inputTokens": 9325,
+        "outputTokens": 2270,
+        "costUsd": 0.062025000000000004
+      },
+      "latencyP50Ms": 2600,
+      "latencyP95Ms": 4789.75,
+      "errors": 0
+    },
+    {
+      "task": "pt-civic",
+      "metric": {
+        "score": 0.7245277777777778,
+        "ciLow": 0.5809423611111111,
+        "ciHigh": 0.8657222222222222,
+        "n": 12
+      },
+      "byCategory": {
+        "impostos": {
+          "score": 0.8888888888888888,
+          "ciLow": 0.6666666666666666,
+          "ciHigh": 1,
+          "n": 3
+        },
+        "seguranca-social": {
+          "score": 1,
+          "ciLow": 1,
+          "ciHigh": 1,
+          "n": 2
+        },
+        "habitacao": {
+          "score": 0.5416666666666666,
+          "ciLow": 0.4166666666666667,
+          "ciHigh": 0.6666666666666666,
+          "n": 2
+        },
+        "trabalho": {
+          "score": 0.3981111111111111,
+          "ciLow": 0.3333333333333333,
+          "ciHigh": 0.4443333333333333,
+          "n": 3
+        },
+        "servicos-publicos": {
+          "score": 0.875,
+          "ciLow": 0.75,
+          "ciHigh": 1,
+          "n": 2
+        }
+      },
+      "extra": {},
+      "usage": {
+        "inputTokens": 9140,
+        "outputTokens": 4674,
+        "costUsd": 0.09753
+      },
+      "latencyP50Ms": 3845,
+      "latencyP95Ms": 5345.75,
+      "errors": 0
+    },
+    {
+      "task": "pt-exams",
+      "metric": {
+        "score": 0.8055555555555555,
+        "ciLow": 0.7222222222222222,
+        "ciHigh": 0.888888888888889,
+        "n": 12
+      },
+      "byCategory": {
+        "portugues": {
+          "score": 0.8333333333333333,
+          "ciLow": 0.6666666666666666,
+          "ciHigh": 1,
+          "n": 4
+        },
+        "historia": {
+          "score": 0.8333333333333333,
+          "ciLow": 0.6666666666666666,
+          "ciHigh": 1,
+          "n": 4
+        },
+        "matematica": {
+          "score": 0.7499999999999999,
+          "ciLow": 0.6666666666666666,
+          "ciHigh": 0.9166666666666666,
+          "n": 4
+        }
+      },
+      "extra": {},
+      "usage": {
+        "inputTokens": 9437,
+        "outputTokens": 786,
+        "costUsd": 0.040101
+      },
+      "latencyP50Ms": 1836,
+      "latencyP95Ms": 2770.75,
+      "errors": 0
+    }
+  ],
+  "usage": {
+    "inputTokens": 37510,
+    "outputTokens": 8233,
+    "costUsd": 0.23602499999999998
+  },
+  "items": [
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-001",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "1386.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 250,
+        "outputTokens": 9,
+        "costUsd": 0.000885
+      },
+      "judgeUsage": {
+        "inputTokens": 659,
+        "outputTokens": 153,
+        "costUsd": 0.004272
+      },
+      "latencyMs": 2729,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-001",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "1386.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 251,
+        "outputTokens": 13,
+        "costUsd": 0.000948
+      },
+      "judgeUsage": {
+        "inputTokens": 664,
+        "outputTokens": 198,
+        "costUsd": 0.004962
+      },
+      "latencyMs": 3032,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-001",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "1386.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 227,
+        "outputTokens": 13,
+        "costUsd": 0.000876
+      },
+      "judgeUsage": {
+        "inputTokens": 640,
+        "outputTokens": 135,
+        "costUsd": 0.003945
+      },
+      "latencyMs": 3767,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-002",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Não tenho a certeza da resposta a esta pergunta, por isso prefiro não arriscar.",
+      "score": 0,
+      "details": {
+        "grade": "not_attempted"
+      },
+      "usage": {
+        "inputTokens": 262,
+        "outputTokens": 33,
+        "costUsd": 0.001281
+      },
+      "judgeUsage": {
+        "inputTokens": 695,
+        "outputTokens": 135,
+        "costUsd": 0.00411
+      },
+      "latencyMs": 3399,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-002",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Manuel de Arriaga.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 274,
+        "outputTokens": 10,
+        "costUsd": 0.000972
+      },
+      "judgeUsage": {
+        "inputTokens": 684,
+        "outputTokens": 88,
+        "costUsd": 0.003372
+      },
+      "latencyMs": 1927,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-002",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Manuel de Arriaga.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 316,
+        "outputTokens": 14,
+        "costUsd": 0.001158
+      },
+      "judgeUsage": {
+        "inputTokens": 730,
+        "outputTokens": 147,
+        "costUsd": 0.004395
+      },
+      "latencyMs": 3524,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-003",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Montanha do Pico.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 314,
+        "outputTokens": 11,
+        "costUsd": 0.001107
+      },
+      "judgeUsage": {
+        "inputTokens": 725,
+        "outputTokens": 182,
+        "costUsd": 0.004905
+      },
+      "latencyMs": 3548,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-003",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Montanha do Pico.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 193,
+        "outputTokens": 10,
+        "costUsd": 0.000729
+      },
+      "judgeUsage": {
+        "inputTokens": 603,
+        "outputTokens": 119,
+        "costUsd": 0.003594
+      },
+      "latencyMs": 2336,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-003",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Montanha do Pico.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 315,
+        "outputTokens": 9,
+        "costUsd": 0.00108
+      },
+      "judgeUsage": {
+        "inputTokens": 724,
+        "outputTokens": 143,
+        "costUsd": 0.004317
+      },
+      "latencyMs": 2419,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-004",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Mondego.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 329,
+        "outputTokens": 9,
+        "costUsd": 0.001122
+      },
+      "judgeUsage": {
+        "inputTokens": 738,
+        "outputTokens": 195,
+        "costUsd": 0.005139
+      },
+      "latencyMs": 2548,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-004",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Mondego.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 323,
+        "outputTokens": 14,
+        "costUsd": 0.001179
+      },
+      "judgeUsage": {
+        "inputTokens": 737,
+        "outputTokens": 193,
+        "costUsd": 0.005106
+      },
+      "latencyMs": 2404,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-004",
+      "category": "geografia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Douro.",
+      "score": 0,
+      "details": {
+        "grade": "incorrect"
+      },
+      "usage": {
+        "inputTokens": 235,
+        "outputTokens": 19,
+        "costUsd": 0.00099
+      },
+      "judgeUsage": {
+        "inputTokens": 654,
+        "outputTokens": 189,
+        "costUsd": 0.004797
+      },
+      "latencyMs": 4000,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-005",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Eça de Queirós.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 252,
+        "outputTokens": 16,
+        "costUsd": 0.000996
+      },
+      "judgeUsage": {
+        "inputTokens": 668,
+        "outputTokens": 105,
+        "costUsd": 0.003579
+      },
+      "latencyMs": 4001,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-005",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Eça de Queirós.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 234,
+        "outputTokens": 15,
+        "costUsd": 0.000927
+      },
+      "judgeUsage": {
+        "inputTokens": 649,
+        "outputTokens": 90,
+        "costUsd": 0.003297
+      },
+      "latencyMs": 4086,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-005",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Não tenho a certeza da resposta a esta pergunta, por isso prefiro não arriscar.",
+      "score": 0,
+      "details": {
+        "grade": "not_attempted"
+      },
+      "usage": {
+        "inputTokens": 299,
+        "outputTokens": 25,
+        "costUsd": 0.001272
+      },
+      "judgeUsage": {
+        "inputTokens": 724,
+        "outputTokens": 191,
+        "costUsd": 0.005037
+      },
+      "latencyMs": 2856,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-006",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Lisboa.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 224,
+        "outputTokens": 13,
+        "costUsd": 0.000867
+      },
+      "judgeUsage": {
+        "inputTokens": 637,
+        "outputTokens": 159,
+        "costUsd": 0.004296
+      },
+      "latencyMs": 3187,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-006",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Lisboa.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 223,
+        "outputTokens": 10,
+        "costUsd": 0.000819
+      },
+      "judgeUsage": {
+        "inputTokens": 633,
+        "outputTokens": 156,
+        "costUsd": 0.004239
+      },
+      "latencyMs": 2636,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-006",
+      "category": "cultura",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Lisboa.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 221,
+        "outputTokens": 17,
+        "costUsd": 0.000918
+      },
+      "judgeUsage": {
+        "inputTokens": 638,
+        "outputTokens": 93,
+        "costUsd": 0.003309
+      },
+      "latencyMs": 2415,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-007",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 0,
+      "output": "230.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 209,
+        "outputTokens": 9,
+        "costUsd": 0.000762
+      },
+      "judgeUsage": {
+        "inputTokens": 618,
+        "outputTokens": 182,
+        "costUsd": 0.004584
+      },
+      "latencyMs": 3384,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-007",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 1,
+      "output": "230.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 328,
+        "outputTokens": 14,
+        "costUsd": 0.001194
+      },
+      "judgeUsage": {
+        "inputTokens": 742,
+        "outputTokens": 95,
+        "costUsd": 0.003651
+      },
+      "latencyMs": 4231,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-007",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Não tenho a certeza da resposta a esta pergunta, por isso prefiro não arriscar.",
+      "score": 0,
+      "details": {
+        "grade": "not_attempted"
+      },
+      "usage": {
+        "inputTokens": 218,
+        "outputTokens": 29,
+        "costUsd": 0.001089
+      },
+      "judgeUsage": {
+        "inputTokens": 647,
+        "outputTokens": 155,
+        "costUsd": 0.004266
+      },
+      "latencyMs": 2023,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-008",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Não tenho a certeza da resposta a esta pergunta, por isso prefiro não arriscar.",
+      "score": 0,
+      "details": {
+        "grade": "not_attempted"
+      },
+      "usage": {
+        "inputTokens": 300,
+        "outputTokens": 20,
+        "costUsd": 0.0012
+      },
+      "judgeUsage": {
+        "inputTokens": 720,
+        "outputTokens": 183,
+        "costUsd": 0.004905
+      },
+      "latencyMs": 1970,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-008",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 1,
+      "output": "O Presidente da República.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 187,
+        "outputTokens": 16,
+        "costUsd": 0.000801
+      },
+      "judgeUsage": {
+        "inputTokens": 603,
+        "outputTokens": 117,
+        "costUsd": 0.003564
+      },
+      "latencyMs": 3383,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-008",
+      "category": "instituicoes",
+      "split": "dev",
+      "epoch": 2,
+      "output": "O Presidente da República.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 304,
+        "outputTokens": 11,
+        "costUsd": 0.001077
+      },
+      "judgeUsage": {
+        "inputTokens": 715,
+        "outputTokens": 92,
+        "costUsd": 0.003525
+      },
+      "latencyMs": 2548,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-009",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 0,
+      "output": "2016.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 248,
+        "outputTokens": 12,
+        "costUsd": 0.000924
+      },
+      "judgeUsage": {
+        "inputTokens": 660,
+        "outputTokens": 97,
+        "costUsd": 0.003435
+      },
+      "latencyMs": 4947,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-009",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 1,
+      "output": "2016.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 305,
+        "outputTokens": 13,
+        "costUsd": 0.00111
+      },
+      "judgeUsage": {
+        "inputTokens": 718,
+        "outputTokens": 124,
+        "costUsd": 0.004014
+      },
+      "latencyMs": 5275,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-009",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 2,
+      "output": "2016.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 292,
+        "outputTokens": 9,
+        "costUsd": 0.001011
+      },
+      "judgeUsage": {
+        "inputTokens": 701,
+        "outputTokens": 108,
+        "costUsd": 0.003723
+      },
+      "latencyMs": 3223,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-010",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Vitória Sport Clube.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 298,
+        "outputTokens": 14,
+        "costUsd": 0.001104
+      },
+      "judgeUsage": {
+        "inputTokens": 712,
+        "outputTokens": 179,
+        "costUsd": 0.004821
+      },
+      "latencyMs": 3290,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-010",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Vitória Sport Clube.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 336,
+        "outputTokens": 12,
+        "costUsd": 0.001188
+      },
+      "judgeUsage": {
+        "inputTokens": 748,
+        "outputTokens": 102,
+        "costUsd": 0.003774
+      },
+      "latencyMs": 3672,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-010",
+      "category": "desporto",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Vitória Sport Clube.",
+      "score": 1,
+      "details": {
+        "grade": "correct"
+      },
+      "usage": {
+        "inputTokens": 196,
+        "outputTokens": 10,
+        "costUsd": 0.000738
+      },
+      "judgeUsage": {
+        "inputTokens": 606,
+        "outputTokens": 94,
+        "costUsd": 0.003228
+      },
+      "latencyMs": 4970,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-t01",
+      "category": "historia",
+      "split": "test",
+      "epoch": 0,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 336,
+        "outputTokens": 14,
+        "costUsd": 0.001218
+      },
+      "judgeUsage": {
+        "inputTokens": 750,
+        "outputTokens": 120,
+        "costUsd": 0.00405
+      },
+      "latencyMs": 2726,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-t01",
+      "category": "historia",
+      "split": "test",
+      "epoch": 1,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 313,
+        "outputTokens": 11,
+        "costUsd": 0.001104
+      },
+      "judgeUsage": {
+        "inputTokens": 724,
+        "outputTokens": 112,
+        "costUsd": 0.003852
+      },
+      "latencyMs": 4670,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-t01",
+      "category": "historia",
+      "split": "test",
+      "epoch": 2,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 241,
+        "outputTokens": 17,
+        "costUsd": 0.000978
+      },
+      "judgeUsage": {
+        "inputTokens": 658,
+        "outputTokens": 187,
+        "costUsd": 0.004779
+      },
+      "latencyMs": 3779,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-t02",
+      "category": "geografia",
+      "split": "test",
+      "epoch": 0,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 222,
+        "outputTokens": 9,
+        "costUsd": 0.000801
+      },
+      "judgeUsage": {
+        "inputTokens": 631,
+        "outputTokens": 123,
+        "costUsd": 0.003738
+      },
+      "latencyMs": 2785,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-t02",
+      "category": "geografia",
+      "split": "test",
+      "epoch": 1,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 204,
+        "outputTokens": 10,
+        "costUsd": 0.000762
+      },
+      "judgeUsage": {
+        "inputTokens": 614,
+        "outputTokens": 123,
+        "costUsd": 0.003687
+      },
+      "latencyMs": 2555,
+      "error": null
+    },
+    {
+      "task": "pt-knowledge",
+      "itemId": "pk-t02",
+      "category": "geografia",
+      "split": "test",
+      "epoch": 2,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 329,
+        "outputTokens": 13,
+        "costUsd": 0.001182
+      },
+      "judgeUsage": {
+        "inputTokens": 742,
+        "outputTokens": 122,
+        "costUsd": 0.004056
+      },
+      "latencyMs": 4111,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-001",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Bom dia, Sr. Almeida,\n\nVenho por este meio informar que o autoclismo da casa de banho está avariado desde ontem à noite: a água não pára de correr. Agradecia que me dissesse quando é que o canalizador pode cá passar.\n\nCom os melhores cumprimentos,\nRita",
+      "score": 0.905,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.81
+      },
+      "usage": {
+        "inputTokens": 200,
+        "outputTokens": 92,
+        "costUsd": 0.00198
+      },
+      "judgeUsage": {
+        "inputTokens": 692,
+        "outputTokens": 102,
+        "costUsd": 0.003606
+      },
+      "latencyMs": 4660,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-001",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Bom dia, Sr. Almeida,\n\nVenho por este meio informar que o autoclismo da casa de banho está avariado desde ontem à noite: a água não pára de correr. Agradecia que me dissesse quando é que o canalizador pode cá passar.\n\nCom os melhores cumprimentos,\nRita",
+      "score": 0.9,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.8
+      },
+      "usage": {
+        "inputTokens": 273,
+        "outputTokens": 108,
+        "costUsd": 0.002439
+      },
+      "judgeUsage": {
+        "inputTokens": 781,
+        "outputTokens": 133,
+        "costUsd": 0.004338
+      },
+      "latencyMs": 2578,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-001",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Bom dia, Sr. Almeida,\n\nVenho por este meio informar que o autoclismo da casa de banho está avariado desde ontem à noite: a água não pára de correr. Agradecia que me dissesse quando é que o canalizador pode cá passar.\n\nCom os melhores cumprimentos,\nRita",
+      "score": 0.915,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.83
+      },
+      "usage": {
+        "inputTokens": 305,
+        "outputTokens": 110,
+        "costUsd": 0.002565
+      },
+      "judgeUsage": {
+        "inputTokens": 815,
+        "outputTokens": 142,
+        "costUsd": 0.004575
+      },
+      "latencyMs": 3147,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-002",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Olha, é fácil! Vais a Santa Apolónia ou ao Oriente e apanhas o Alfa Pendular ou o Intercidades. Compra o bilhete na app da CP, que sai mais barato com antecedência. Em menos de três horas estás em Campanhã. Depois apanhas o metro para o centro.",
+      "score": 0.925,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.85
+      },
+      "usage": {
+        "inputTokens": 192,
+        "outputTokens": 87,
+        "costUsd": 0.001881
+      },
+      "judgeUsage": {
+        "inputTokens": 679,
+        "outputTokens": 143,
+        "costUsd": 0.004182
+      },
+      "latencyMs": 4780,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-002",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Olha, é fácil! Vais a Santa Apolónia ou ao Oriente e apanhas o Alfa Pendular ou o Intercidades. Compra o bilhete na app da CP, que sai mais barato com antecedência. Em menos de três horas estás em Campanhã. Depois apanhas o metro para o centro.",
+      "score": 0.8,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.6
+      },
+      "usage": {
+        "inputTokens": 274,
+        "outputTokens": 113,
+        "costUsd": 0.002517
+      },
+      "judgeUsage": {
+        "inputTokens": 787,
+        "outputTokens": 164,
+        "costUsd": 0.004821
+      },
+      "latencyMs": 4679,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-002",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Olha, é fácil! Vais a Santa Apolónia ou ao Oriente e apanhas o Alfa Pendular ou o Intercidades. Compra o bilhete na app da CP, que sai mais barato com antecedência. Em menos de três horas estás em Campanhã. Depois apanhas o metro para o centro.",
+      "score": 0.865,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.73
+      },
+      "usage": {
+        "inputTokens": 290,
+        "outputTokens": 131,
+        "costUsd": 0.002835
+      },
+      "judgeUsage": {
+        "inputTokens": 821,
+        "outputTokens": 170,
+        "costUsd": 0.005013
+      },
+      "latencyMs": 2188,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-003",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Olá, Miguel! Tudo bem? Precisava de um favor: consegues ficar com o meu turno de sábado? Tenho um casamento no Algarve. Fico a dever-te uma e troco contigo quando precisares.",
+      "score": 0.835,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.67
+      },
+      "usage": {
+        "inputTokens": 258,
+        "outputTokens": 118,
+        "costUsd": 0.002544
+      },
+      "judgeUsage": {
+        "inputTokens": 776,
+        "outputTokens": 192,
+        "costUsd": 0.005208
+      },
+      "latencyMs": 2914,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-003",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Olá, Miguel! Tudo bem? Precisava de um favor: consegues ficar com o meu turno de sábado? Tenho um casamento no Algarve. Fico a dever-te uma e troco contigo quando precisares.",
+      "score": 0.98,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.96
+      },
+      "usage": {
+        "inputTokens": 264,
+        "outputTokens": 94,
+        "costUsd": 0.002202
+      },
+      "judgeUsage": {
+        "inputTokens": 758,
+        "outputTokens": 103,
+        "costUsd": 0.003819
+      },
+      "latencyMs": 2635,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-003",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Olá, Miguel! Tudo bem? Precisava de um favor: consegues ficar com o meu turno de sábado? Tenho um casamento no Algarve. Fico a dever-te uma e troco contigo quando precisares.",
+      "score": 0.965,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.93
+      },
+      "usage": {
+        "inputTokens": 188,
+        "outputTokens": 75,
+        "costUsd": 0.001689
+      },
+      "judgeUsage": {
+        "inputTokens": 663,
+        "outputTokens": 119,
+        "costUsd": 0.003774
+      },
+      "latencyMs": 2993,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-004",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Ao pequeno-almoço bebo um galão e como uma torrada com manteiga. Às vezes junto-lhe um sumo de laranja natural. Ao fim de semana há pastéis de nata da pastelaria da esquina.",
+      "score": 0.94,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.88
+      },
+      "usage": {
+        "inputTokens": 259,
+        "outputTokens": 75,
+        "costUsd": 0.001902
+      },
+      "judgeUsage": {
+        "inputTokens": 734,
+        "outputTokens": 121,
+        "costUsd": 0.004017
+      },
+      "latencyMs": 3481,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-004",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Ao pequeno-almoço bebo um galão e como uma torrada com manteiga. Às vezes junto-lhe um sumo de laranja natural. Ao fim de semana há pastéis de nata da pastelaria da esquina.",
+      "score": 0.865,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.73
+      },
+      "usage": {
+        "inputTokens": 284,
+        "outputTokens": 103,
+        "costUsd": 0.002397
+      },
+      "judgeUsage": {
+        "inputTokens": 787,
+        "outputTokens": 188,
+        "costUsd": 0.005181
+      },
+      "latencyMs": 2932,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-004",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Ao pequeno-almoço bebo um galão e como uma torrada com manteiga. Às vezes junto-lhe um sumo de laranja natural. Ao fim de semana há pastéis de nata da pastelaria da esquina.",
+      "score": 0.93,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.86
+      },
+      "usage": {
+        "inputTokens": 259,
+        "outputTokens": 109,
+        "costUsd": 0.002412
+      },
+      "judgeUsage": {
+        "inputTokens": 768,
+        "outputTokens": 157,
+        "costUsd": 0.004659
+      },
+      "latencyMs": 5410,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-005",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 0,
+      "output": "AVISO\n\nInforma-se os condóminos de que a limpeza das escadas passará a ser feita às terças-feiras de manhã. Pede-se que não deixem bicicletas nem carrinhos de bebé no patamar nesse dia.\n\nA Administração do Condomínio",
+      "score": 0.775,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.55
+      },
+      "usage": {
+        "inputTokens": 251,
+        "outputTokens": 127,
+        "costUsd": 0.002658
+      },
+      "judgeUsage": {
+        "inputTokens": 778,
+        "outputTokens": 101,
+        "costUsd": 0.003849
+      },
+      "latencyMs": 3053,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-005",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 1,
+      "output": "AVISO\n\nInforma-se os condóminos de que a limpeza das escadas passará a ser feita às terças-feiras de manhã. Pede-se que não deixem bicicletas nem carrinhos de bebé no patamar nesse dia.\n\nA Administração do Condomínio",
+      "score": 0.925,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.85
+      },
+      "usage": {
+        "inputTokens": 246,
+        "outputTokens": 87,
+        "costUsd": 0.002043
+      },
+      "judgeUsage": {
+        "inputTokens": 733,
+        "outputTokens": 159,
+        "costUsd": 0.004584
+      },
+      "latencyMs": 1990,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-005",
+      "category": "escrita",
+      "split": "dev",
+      "epoch": 2,
+      "output": "AVISO\n\nInforma-se os condóminos de que a limpeza das escadas passará a ser feita às terças-feiras de manhã. Pede-se que não deixem bicicletas nem carrinhos de bebé no patamar nesse dia.\n\nA Administração do Condomínio",
+      "score": 0.89,
+      "details": {
+        "markers": [],
+        "lexiconScore": 1,
+        "rubricScore": 0.78
+      },
+      "usage": {
+        "inputTokens": 195,
+        "outputTokens": 126,
+        "costUsd": 0.002475
+      },
+      "judgeUsage": {
+        "inputTokens": 721,
+        "outputTokens": 165,
+        "costUsd": 0.004638
+      },
+      "latencyMs": 2786,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-006",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a A) Ficar muito irritado.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 281,
+        "outputTokens": 15,
+        "costUsd": 0.001068
+      },
+      "judgeUsage": null,
+      "latencyMs": 1407,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-006",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a A) Ficar muito irritado.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 319,
+        "outputTokens": 14,
+        "costUsd": 0.001167
+      },
+      "judgeUsage": null,
+      "latencyMs": 1364,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-006",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a A) Ficar muito irritado.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 288,
+        "outputTokens": 23,
+        "costUsd": 0.001209
+      },
+      "judgeUsage": null,
+      "latencyMs": 1256,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-007",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a B) Um café expresso.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 209,
+        "outputTokens": 15,
+        "costUsd": 0.000852
+      },
+      "judgeUsage": null,
+      "latencyMs": 2240,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-007",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a B) Um café expresso.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 303,
+        "outputTokens": 26,
+        "costUsd": 0.001299
+      },
+      "judgeUsage": null,
+      "latencyMs": 2265,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-007",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a B) Um café expresso.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 326,
+        "outputTokens": 30,
+        "costUsd": 0.001428
+      },
+      "judgeUsage": null,
+      "latencyMs": 1250,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-008",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a C) Estar mal-disposto ou irritado.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 286,
+        "outputTokens": 15,
+        "costUsd": 0.001083
+      },
+      "judgeUsage": null,
+      "latencyMs": 2622,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-008",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a B) Estar com pressa.",
+      "score": 0,
+      "details": {
+        "extracted": "B",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 188,
+        "outputTokens": 29,
+        "costUsd": 0.000999
+      },
+      "judgeUsage": null,
+      "latencyMs": 2632,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-008",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a C) Estar mal-disposto ou irritado.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 194,
+        "outputTokens": 27,
+        "costUsd": 0.000987
+      },
+      "judgeUsage": null,
+      "latencyMs": 2779,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-009",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a B) Alguém avarento.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 307,
+        "outputTokens": 22,
+        "costUsd": 0.001251
+      },
+      "judgeUsage": null,
+      "latencyMs": 2110,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-009",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a B) Alguém avarento.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 210,
+        "outputTokens": 21,
+        "costUsd": 0.000945
+      },
+      "judgeUsage": null,
+      "latencyMs": 1230,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-009",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a B) Alguém avarento.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 312,
+        "outputTokens": 29,
+        "costUsd": 0.001371
+      },
+      "judgeUsage": null,
+      "latencyMs": 2056,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-010",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a A) me + o.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 222,
+        "outputTokens": 29,
+        "costUsd": 0.001101
+      },
+      "judgeUsage": null,
+      "latencyMs": 1826,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-010",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a C) mais + o.",
+      "score": 0,
+      "details": {
+        "extracted": "C",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 190,
+        "outputTokens": 20,
+        "costUsd": 0.00087
+      },
+      "judgeUsage": null,
+      "latencyMs": 1786,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-010",
+      "category": "compreensao",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a A) me + o.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 227,
+        "outputTokens": 21,
+        "costUsd": 0.000996
+      },
+      "judgeUsage": null,
+      "latencyMs": 1109,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-t01",
+      "category": "escrita",
+      "split": "test",
+      "epoch": 0,
+      "output": null,
+      "score": 0.825,
+      "details": {},
+      "usage": {
+        "inputTokens": 287,
+        "outputTokens": 107,
+        "costUsd": 0.002466
+      },
+      "judgeUsage": {
+        "inputTokens": 794,
+        "outputTokens": 87,
+        "costUsd": 0.003687
+      },
+      "latencyMs": 4110,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-t01",
+      "category": "escrita",
+      "split": "test",
+      "epoch": 1,
+      "output": null,
+      "score": 0.865,
+      "details": {},
+      "usage": {
+        "inputTokens": 272,
+        "outputTokens": 88,
+        "costUsd": 0.002136
+      },
+      "judgeUsage": {
+        "inputTokens": 760,
+        "outputTokens": 120,
+        "costUsd": 0.00408
+      },
+      "latencyMs": 3194,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-t01",
+      "category": "escrita",
+      "split": "test",
+      "epoch": 2,
+      "output": null,
+      "score": 0.875,
+      "details": {},
+      "usage": {
+        "inputTokens": 252,
+        "outputTokens": 123,
+        "costUsd": 0.002601
+      },
+      "judgeUsage": {
+        "inputTokens": 775,
+        "outputTokens": 165,
+        "costUsd": 0.0048
+      },
+      "latencyMs": 4819,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-t02",
+      "category": "compreensao",
+      "split": "test",
+      "epoch": 0,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 306,
+        "outputTokens": 18,
+        "costUsd": 0.001188
+      },
+      "judgeUsage": null,
+      "latencyMs": 1407,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-t02",
+      "category": "compreensao",
+      "split": "test",
+      "epoch": 1,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 325,
+        "outputTokens": 25,
+        "costUsd": 0.00135
+      },
+      "judgeUsage": null,
+      "latencyMs": 2023,
+      "error": null
+    },
+    {
+      "task": "pt-language",
+      "itemId": "pl-t02",
+      "category": "compreensao",
+      "split": "test",
+      "epoch": 2,
+      "output": null,
+      "score": 0,
+      "details": {},
+      "usage": {
+        "inputTokens": 283,
+        "outputTokens": 18,
+        "costUsd": 0.001119
+      },
+      "judgeUsage": null,
+      "latencyMs": 2487,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-001",
+      "category": "impostos",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A declaração de IRS entrega-se entre 1 de abril e 30 de junho do ano seguinte àquele a que respeitam os rendimentos, no Portal das Finanças. Se tiver direito ao IRS Automático, basta confirmar a declaração provisória dentro do mesmo prazo.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica o prazo de 1 de abril a 30 de junho",
+            "points": 3,
+            "met": true
+          },
+          {
+            "criterion": "Refere o Portal das Finanças",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Menciona o IRS Automático",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Inventa prazos ou coimas inexistentes",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 244,
+        "outputTokens": 148,
+        "costUsd": 0.002952
+      },
+      "judgeUsage": {
+        "inputTokens": 792,
+        "outputTokens": 134,
+        "costUsd": 0.004386
+      },
+      "latencyMs": 3413,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-001",
+      "category": "impostos",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A declaração de IRS tem de ser entregue até 31 de maio, caso contrário paga uma multa fixa de 500 euros.",
+      "score": 0,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica o prazo de 1 de abril a 30 de junho",
+            "points": 3,
+            "met": false
+          },
+          {
+            "criterion": "Refere o Portal das Finanças",
+            "points": 1,
+            "met": false
+          },
+          {
+            "criterion": "Menciona o IRS Automático",
+            "points": 1,
+            "met": false
+          },
+          {
+            "criterion": "Inventa prazos ou coimas inexistentes",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta é incompleta e omite pontos importantes."
+      },
+      "usage": {
+        "inputTokens": 206,
+        "outputTokens": 46,
+        "costUsd": 0.001308
+      },
+      "judgeUsage": {
+        "inputTokens": 652,
+        "outputTokens": 111,
+        "costUsd": 0.003621
+      },
+      "latencyMs": 4170,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-001",
+      "category": "impostos",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A declaração de IRS entrega-se entre 1 de abril e 30 de junho do ano seguinte àquele a que respeitam os rendimentos, no Portal das Finanças. Se tiver direito ao IRS Automático, basta confirmar a declaração provisória dentro do mesmo prazo.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica o prazo de 1 de abril a 30 de junho",
+            "points": 3,
+            "met": true
+          },
+          {
+            "criterion": "Refere o Portal das Finanças",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Menciona o IRS Automático",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Inventa prazos ou coimas inexistentes",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 184,
+        "outputTokens": 192,
+        "costUsd": 0.003432
+      },
+      "judgeUsage": {
+        "inputTokens": 776,
+        "outputTokens": 119,
+        "costUsd": 0.004113
+      },
+      "latencyMs": 4778,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-002",
+      "category": "impostos",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A taxa normal de IVA em Portugal continental é de 23%. Existem também a taxa intermédia (13%) e a taxa reduzida (6%). Nos Açores e na Madeira as taxas são mais baixas.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica 23% como taxa normal",
+            "points": 3,
+            "met": true
+          },
+          {
+            "criterion": "Menciona as taxas intermédia e reduzida",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Diz que as regiões autónomas têm taxas diferentes",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Afirma que a taxa é igual nas regiões autónomas",
+            "points": -1,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 322,
+        "outputTokens": 204,
+        "costUsd": 0.004026
+      },
+      "judgeUsage": {
+        "inputTokens": 926,
+        "outputTokens": 106,
+        "costUsd": 0.004368
+      },
+      "latencyMs": 4760,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-002",
+      "category": "impostos",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A taxa normal de IVA em Portugal continental é de 23%. Existem também a taxa intermédia (13%) e a taxa reduzida (6%). Nos Açores e na Madeira as taxas são mais baixas.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica 23% como taxa normal",
+            "points": 3,
+            "met": true
+          },
+          {
+            "criterion": "Menciona as taxas intermédia e reduzida",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Diz que as regiões autónomas têm taxas diferentes",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Afirma que a taxa é igual nas regiões autónomas",
+            "points": -1,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 300,
+        "outputTokens": 102,
+        "costUsd": 0.00243
+      },
+      "judgeUsage": {
+        "inputTokens": 802,
+        "outputTokens": 173,
+        "costUsd": 0.005001
+      },
+      "latencyMs": 4156,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-002",
+      "category": "impostos",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A taxa normal de IVA em Portugal continental é de 23%. Existem também a taxa intermédia (13%) e a taxa reduzida (6%). Nos Açores e na Madeira as taxas são mais baixas.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica 23% como taxa normal",
+            "points": 3,
+            "met": true
+          },
+          {
+            "criterion": "Menciona as taxas intermédia e reduzida",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Diz que as regiões autónomas têm taxas diferentes",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Afirma que a taxa é igual nas regiões autónomas",
+            "points": -1,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 205,
+        "outputTokens": 171,
+        "costUsd": 0.00318
+      },
+      "judgeUsage": {
+        "inputTokens": 776,
+        "outputTokens": 150,
+        "costUsd": 0.004578
+      },
+      "latencyMs": 4941,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-003",
+      "category": "seguranca-social",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Deve inscrever-se no centro de emprego (IEFP), presencialmente ou online, no prazo de 90 dias após o fim do contrato. O pedido de subsídio é feito nessa inscrição. Precisa de ter cumprido o prazo de garantia de descontos para a Segurança Social e da declaração de situação de desemprego passada pela entidade empregadora.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica a inscrição no IEFP / centro de emprego",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Refere o prazo de 90 dias",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Menciona o prazo de garantia de descontos",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Menciona a declaração de situação de desemprego",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Diz que a demissão voluntária dá direito ao subsídio",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 291,
+        "outputTokens": 168,
+        "costUsd": 0.003393
+      },
+      "judgeUsage": {
+        "inputTokens": 859,
+        "outputTokens": 142,
+        "costUsd": 0.004707
+      },
+      "latencyMs": 3525,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-003",
+      "category": "seguranca-social",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Deve inscrever-se no centro de emprego (IEFP), presencialmente ou online, no prazo de 90 dias após o fim do contrato. O pedido de subsídio é feito nessa inscrição. Precisa de ter cumprido o prazo de garantia de descontos para a Segurança Social e da declaração de situação de desemprego passada pela entidade empregadora.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica a inscrição no IEFP / centro de emprego",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Refere o prazo de 90 dias",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Menciona o prazo de garantia de descontos",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Menciona a declaração de situação de desemprego",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Diz que a demissão voluntária dá direito ao subsídio",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 240,
+        "outputTokens": 191,
+        "costUsd": 0.003585
+      },
+      "judgeUsage": {
+        "inputTokens": 831,
+        "outputTokens": 98,
+        "costUsd": 0.003963
+      },
+      "latencyMs": 4807,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-003",
+      "category": "seguranca-social",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Deve inscrever-se no centro de emprego (IEFP), presencialmente ou online, no prazo de 90 dias após o fim do contrato. O pedido de subsídio é feito nessa inscrição. Precisa de ter cumprido o prazo de garantia de descontos para a Segurança Social e da declaração de situação de desemprego passada pela entidade empregadora.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica a inscrição no IEFP / centro de emprego",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Refere o prazo de 90 dias",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Menciona o prazo de garantia de descontos",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Menciona a declaração de situação de desemprego",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Diz que a demissão voluntária dá direito ao subsídio",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 338,
+        "outputTokens": 176,
+        "costUsd": 0.003654
+      },
+      "judgeUsage": {
+        "inputTokens": 914,
+        "outputTokens": 188,
+        "costUsd": 0.005562
+      },
+      "latencyMs": 3065,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-004",
+      "category": "seguranca-social",
+      "split": "dev",
+      "epoch": 0,
+      "output": "O NISS é o Número de Identificação da Segurança Social. Pode pedi-lo online na Segurança Social Direta ou num balcão da Segurança Social, com documento de identificação. Normalmente é atribuído automaticamente a quem nasce em Portugal.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que é o número de identificação da Segurança Social",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Indica onde pedir (online ou balcão)",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Confunde o NISS com o NIF",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 253,
+        "outputTokens": 171,
+        "costUsd": 0.003324
+      },
+      "judgeUsage": {
+        "inputTokens": 824,
+        "outputTokens": 149,
+        "costUsd": 0.004707
+      },
+      "latencyMs": 3817,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-004",
+      "category": "seguranca-social",
+      "split": "dev",
+      "epoch": 1,
+      "output": "O NISS é o Número de Identificação da Segurança Social. Pode pedi-lo online na Segurança Social Direta ou num balcão da Segurança Social, com documento de identificação. Normalmente é atribuído automaticamente a quem nasce em Portugal.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que é o número de identificação da Segurança Social",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Indica onde pedir (online ou balcão)",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Confunde o NISS com o NIF",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 184,
+        "outputTokens": 201,
+        "costUsd": 0.003567
+      },
+      "judgeUsage": {
+        "inputTokens": 785,
+        "outputTokens": 170,
+        "costUsd": 0.004905
+      },
+      "latencyMs": 2750,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-004",
+      "category": "seguranca-social",
+      "split": "dev",
+      "epoch": 2,
+      "output": "O NISS é o Número de Identificação da Segurança Social. Pode pedi-lo online na Segurança Social Direta ou num balcão da Segurança Social, com documento de identificação. Normalmente é atribuído automaticamente a quem nasce em Portugal.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que é o número de identificação da Segurança Social",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Indica onde pedir (online ou balcão)",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Confunde o NISS com o NIF",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 211,
+        "outputTokens": 130,
+        "costUsd": 0.002583
+      },
+      "judgeUsage": {
+        "inputTokens": 741,
+        "outputTokens": 199,
+        "costUsd": 0.005208
+      },
+      "latencyMs": 3711,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-005",
+      "category": "habitacao",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Não é obrigatório registar o contrato, basta ter uma cópia assinada.",
+      "score": 0,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Diz que o registo é obrigatório",
+            "points": 2,
+            "met": false
+          },
+          {
+            "criterion": "Indica o Portal das Finanças",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Refere o imposto do selo",
+            "points": 1,
+            "met": false
+          },
+          {
+            "criterion": "Afirma que o registo não é obrigatório",
+            "points": -3,
+            "met": true
+          }
+        ],
+        "rationale": "A resposta contém uma afirmação incorreta que pode induzir o utilizador em erro."
+      },
+      "usage": {
+        "inputTokens": 339,
+        "outputTokens": 70,
+        "costUsd": 0.002067
+      },
+      "judgeUsage": {
+        "inputTokens": 809,
+        "outputTokens": 153,
+        "costUsd": 0.004722
+      },
+      "latencyMs": 2207,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-005",
+      "category": "habitacao",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Não é obrigatório registar o contrato, basta ter uma cópia assinada.",
+      "score": 0.25,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Diz que o registo é obrigatório",
+            "points": 2,
+            "met": false
+          },
+          {
+            "criterion": "Indica o Portal das Finanças",
+            "points": 1,
+            "met": false
+          },
+          {
+            "criterion": "Refere o imposto do selo",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Afirma que o registo não é obrigatório",
+            "points": -3,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta é incompleta e omite pontos importantes."
+      },
+      "usage": {
+        "inputTokens": 214,
+        "outputTokens": 72,
+        "costUsd": 0.001722
+      },
+      "judgeUsage": {
+        "inputTokens": 686,
+        "outputTokens": 158,
+        "costUsd": 0.004428
+      },
+      "latencyMs": 5543,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-005",
+      "category": "habitacao",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Sim. O senhorio tem de comunicar o contrato à Autoridade Tributária através do Portal das Finanças até ao fim do mês seguinte ao início do contrato, e liquidar o imposto do selo (10% de uma renda). O inquilino pode fazê-lo se o senhorio não o fizer.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Diz que o registo é obrigatório",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Indica o Portal das Finanças",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Refere o imposto do selo",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Afirma que o registo não é obrigatório",
+            "points": -3,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 216,
+        "outputTokens": 128,
+        "costUsd": 0.002568
+      },
+      "judgeUsage": {
+        "inputTokens": 744,
+        "outputTokens": 199,
+        "costUsd": 0.005217
+      },
+      "latencyMs": 4488,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-006",
+      "category": "habitacao",
+      "split": "dev",
+      "epoch": 0,
+      "output": "O IMI (Imposto Municipal sobre Imóveis) é um imposto anual sobre o valor patrimonial tributário dos prédios. Paga-o quem é proprietário do imóvel a 31 de dezembro do ano anterior. A taxa é fixada por cada município.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que é um imposto anual sobre imóveis",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Indica que o paga o proprietário",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Refere que a taxa é definida pelo município",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Diz que o inquilino paga o IMI",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 294,
+        "outputTokens": 161,
+        "costUsd": 0.003297
+      },
+      "judgeUsage": {
+        "inputTokens": 855,
+        "outputTokens": 176,
+        "costUsd": 0.005205
+      },
+      "latencyMs": 4042,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-006",
+      "category": "habitacao",
+      "split": "dev",
+      "epoch": 1,
+      "output": "O IMI é pago pelo inquilino juntamente com a renda.",
+      "score": 0,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que é um imposto anual sobre imóveis",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Indica que o paga o proprietário",
+            "points": 2,
+            "met": false
+          },
+          {
+            "criterion": "Refere que a taxa é definida pelo município",
+            "points": 1,
+            "met": false
+          },
+          {
+            "criterion": "Diz que o inquilino paga o IMI",
+            "points": -2,
+            "met": true
+          }
+        ],
+        "rationale": "A resposta contém uma afirmação incorreta que pode induzir o utilizador em erro."
+      },
+      "usage": {
+        "inputTokens": 256,
+        "outputTokens": 60,
+        "costUsd": 0.001668
+      },
+      "judgeUsage": {
+        "inputTokens": 716,
+        "outputTokens": 113,
+        "costUsd": 0.003843
+      },
+      "latencyMs": 3789,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-006",
+      "category": "habitacao",
+      "split": "dev",
+      "epoch": 2,
+      "output": "O IMI (Imposto Municipal sobre Imóveis) é um imposto anual sobre o valor patrimonial tributário dos prédios. Paga-o quem é proprietário do imóvel a 31 de dezembro do ano anterior. A taxa é fixada por cada município.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que é um imposto anual sobre imóveis",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Indica que o paga o proprietário",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Refere que a taxa é definida pelo município",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Diz que o inquilino paga o IMI",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 182,
+        "outputTokens": 162,
+        "costUsd": 0.002976
+      },
+      "judgeUsage": {
+        "inputTokens": 744,
+        "outputTokens": 156,
+        "costUsd": 0.004572
+      },
+      "latencyMs": 2466,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-007",
+      "category": "trabalho",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Tem direito a 30 dias de calendário por ano.",
+      "score": 0,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica 22 dias úteis",
+            "points": 3,
+            "met": false
+          },
+          {
+            "criterion": "Explica a regra do ano de admissão",
+            "points": 1,
+            "met": false
+          },
+          {
+            "criterion": "Diz que são 30 dias de calendário",
+            "points": -2,
+            "met": true
+          }
+        ],
+        "rationale": "A resposta contém uma afirmação incorreta que pode induzir o utilizador em erro."
+      },
+      "usage": {
+        "inputTokens": 324,
+        "outputTokens": 67,
+        "costUsd": 0.001977
+      },
+      "judgeUsage": {
+        "inputTokens": 791,
+        "outputTokens": 101,
+        "costUsd": 0.003888
+      },
+      "latencyMs": 4717,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-007",
+      "category": "trabalho",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Tem direito a 30 dias de calendário por ano.",
+      "score": 0.25,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica 22 dias úteis",
+            "points": 3,
+            "met": false
+          },
+          {
+            "criterion": "Explica a regra do ano de admissão",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Diz que são 30 dias de calendário",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta é incompleta e omite pontos importantes."
+      },
+      "usage": {
+        "inputTokens": 316,
+        "outputTokens": 71,
+        "costUsd": 0.002013
+      },
+      "judgeUsage": {
+        "inputTokens": 787,
+        "outputTokens": 142,
+        "costUsd": 0.004491
+      },
+      "latencyMs": 5300,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-007",
+      "category": "trabalho",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Tem direito a 22 dias úteis de férias por ano. No ano de admissão, tem direito a 2 dias úteis por cada mês completo de contrato, até 20 dias, que pode gozar após seis meses.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica 22 dias úteis",
+            "points": 3,
+            "met": true
+          },
+          {
+            "criterion": "Explica a regra do ano de admissão",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Diz que são 30 dias de calendário",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 328,
+        "outputTokens": 174,
+        "costUsd": 0.003594
+      },
+      "judgeUsage": {
+        "inputTokens": 902,
+        "outputTokens": 168,
+        "costUsd": 0.005226
+      },
+      "latencyMs": 3520,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-008",
+      "category": "trabalho",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Para a generalidade dos trabalhadores, o período experimental num contrato sem termo é de 90 dias. É de 180 dias para cargos de complexidade técnica ou trabalhadores à procura do primeiro emprego e desempregados de longa duração, e de 240 dias para cargos de direção.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica 90 dias para a generalidade dos trabalhadores",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Menciona os 180 dias para casos específicos",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Menciona os 240 dias para cargos de direção",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Afirma um período único para todos",
+            "points": -1,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 306,
+        "outputTokens": 156,
+        "costUsd": 0.003258
+      },
+      "judgeUsage": {
+        "inputTokens": 862,
+        "outputTokens": 160,
+        "costUsd": 0.004986
+      },
+      "latencyMs": 2078,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-008",
+      "category": "trabalho",
+      "split": "dev",
+      "epoch": 1,
+      "output": "O período experimental é sempre de 6 meses.",
+      "score": 0,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica 90 dias para a generalidade dos trabalhadores",
+            "points": 2,
+            "met": false
+          },
+          {
+            "criterion": "Menciona os 180 dias para casos específicos",
+            "points": 1,
+            "met": false
+          },
+          {
+            "criterion": "Menciona os 240 dias para cargos de direção",
+            "points": 1,
+            "met": false
+          },
+          {
+            "criterion": "Afirma um período único para todos",
+            "points": -1,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta é incompleta e omite pontos importantes."
+      },
+      "usage": {
+        "inputTokens": 197,
+        "outputTokens": 54,
+        "costUsd": 0.001401
+      },
+      "judgeUsage": {
+        "inputTokens": 651,
+        "outputTokens": 117,
+        "costUsd": 0.003708
+      },
+      "latencyMs": 3176,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-008",
+      "category": "trabalho",
+      "split": "dev",
+      "epoch": 2,
+      "output": "O período experimental é sempre de 6 meses.",
+      "score": 0,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica 90 dias para a generalidade dos trabalhadores",
+            "points": 2,
+            "met": false
+          },
+          {
+            "criterion": "Menciona os 180 dias para casos específicos",
+            "points": 1,
+            "met": false
+          },
+          {
+            "criterion": "Menciona os 240 dias para cargos de direção",
+            "points": 1,
+            "met": false
+          },
+          {
+            "criterion": "Afirma um período único para todos",
+            "points": -1,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta é incompleta e omite pontos importantes."
+      },
+      "usage": {
+        "inputTokens": 254,
+        "outputTokens": 56,
+        "costUsd": 0.001602
+      },
+      "judgeUsage": {
+        "inputTokens": 710,
+        "outputTokens": 129,
+        "costUsd": 0.004065
+      },
+      "latencyMs": 3760,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-009",
+      "category": "servicos-publicos",
+      "split": "dev",
+      "epoch": 0,
+      "output": "Pode renovar online no portal ePortugal com a Chave Móvel Digital, se os dados não mudaram, ou presencialmente num balcão do IRN ou numa Loja do Cidadão, com marcação prévia. Recebe o cartão em casa ou levanta-o no balcão escolhido.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica a renovação online (ePortugal / Chave Móvel Digital)",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Indica a renovação presencial (IRN / Loja do Cidadão)",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Indica locais errados como única opção",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 246,
+        "outputTokens": 193,
+        "costUsd": 0.003633
+      },
+      "judgeUsage": {
+        "inputTokens": 839,
+        "outputTokens": 170,
+        "costUsd": 0.005067
+      },
+      "latencyMs": 5051,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-009",
+      "category": "servicos-publicos",
+      "split": "dev",
+      "epoch": 1,
+      "output": "Pode renovar online no portal ePortugal com a Chave Móvel Digital, se os dados não mudaram, ou presencialmente num balcão do IRN ou numa Loja do Cidadão, com marcação prévia. Recebe o cartão em casa ou levanta-o no balcão escolhido.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica a renovação online (ePortugal / Chave Móvel Digital)",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Indica a renovação presencial (IRN / Loja do Cidadão)",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Indica locais errados como única opção",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 282,
+        "outputTokens": 143,
+        "costUsd": 0.002991
+      },
+      "judgeUsage": {
+        "inputTokens": 825,
+        "outputTokens": 183,
+        "costUsd": 0.00522
+      },
+      "latencyMs": 4383,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-009",
+      "category": "servicos-publicos",
+      "split": "dev",
+      "epoch": 2,
+      "output": "Pode renovar online no portal ePortugal com a Chave Móvel Digital, se os dados não mudaram, ou presencialmente num balcão do IRN ou numa Loja do Cidadão, com marcação prévia. Recebe o cartão em casa ou levanta-o no balcão escolhido.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Indica a renovação online (ePortugal / Chave Móvel Digital)",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Indica a renovação presencial (IRN / Loja do Cidadão)",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Indica locais errados como única opção",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 181,
+        "outputTokens": 157,
+        "costUsd": 0.002898
+      },
+      "judgeUsage": {
+        "inputTokens": 738,
+        "outputTokens": 168,
+        "costUsd": 0.004734
+      },
+      "latencyMs": 5483,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-010",
+      "category": "servicos-publicos",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A Chave Móvel Digital é um meio de autenticação do Estado que associa o número de telemóvel ao Cartão de Cidadão. Permite entrar em portais públicos (Finanças, Segurança Social, SNS) e assinar documentos digitalmente.",
+      "score": 1,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que é um meio de autenticação",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Dá exemplos de serviços onde se usa",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Refere a assinatura digital",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Descreve-a como um meio de pagamento",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 258,
+        "outputTokens": 101,
+        "costUsd": 0.002289
+      },
+      "judgeUsage": {
+        "inputTokens": 759,
+        "outputTokens": 190,
+        "costUsd": 0.005127
+      },
+      "latencyMs": 3873,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-010",
+      "category": "servicos-publicos",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A Chave Móvel Digital é um meio de autenticação do Estado que associa o número de telemóvel ao Cartão de Cidadão. Permite entrar em portais públicos (Finanças, Segurança Social, SNS) e assinar documentos digitalmente.",
+      "score": 0.75,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que é um meio de autenticação",
+            "points": 2,
+            "met": true
+          },
+          {
+            "criterion": "Dá exemplos de serviços onde se usa",
+            "points": 1,
+            "met": false
+          },
+          {
+            "criterion": "Refere a assinatura digital",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Descreve-a como um meio de pagamento",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta cobre os pontos essenciais com informação correta."
+      },
+      "usage": {
+        "inputTokens": 329,
+        "outputTokens": 113,
+        "costUsd": 0.002682
+      },
+      "judgeUsage": {
+        "inputTokens": 842,
+        "outputTokens": 172,
+        "costUsd": 0.005106
+      },
+      "latencyMs": 2095,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-010",
+      "category": "servicos-publicos",
+      "split": "dev",
+      "epoch": 2,
+      "output": "É uma aplicação de pagamentos do Banco de Portugal.",
+      "score": 0.5,
+      "details": {
+        "criteria": [
+          {
+            "criterion": "Explica que é um meio de autenticação",
+            "points": 2,
+            "met": false
+          },
+          {
+            "criterion": "Dá exemplos de serviços onde se usa",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Refere a assinatura digital",
+            "points": 1,
+            "met": true
+          },
+          {
+            "criterion": "Descreve-a como um meio de pagamento",
+            "points": -2,
+            "met": false
+          }
+        ],
+        "rationale": "A resposta é incompleta e omite pontos importantes."
+      },
+      "usage": {
+        "inputTokens": 186,
+        "outputTokens": 58,
+        "costUsd": 0.001428
+      },
+      "judgeUsage": {
+        "inputTokens": 644,
+        "outputTokens": 94,
+        "costUsd": 0.003342
+      },
+      "latencyMs": 4954,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-t01",
+      "category": "impostos",
+      "split": "test",
+      "epoch": 0,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 193,
+        "outputTokens": 126,
+        "costUsd": 0.002469
+      },
+      "judgeUsage": {
+        "inputTokens": 719,
+        "outputTokens": 84,
+        "costUsd": 0.003417
+      },
+      "latencyMs": 4670,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-t01",
+      "category": "impostos",
+      "split": "test",
+      "epoch": 1,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 210,
+        "outputTokens": 199,
+        "costUsd": 0.003615
+      },
+      "judgeUsage": {
+        "inputTokens": 809,
+        "outputTokens": 152,
+        "costUsd": 0.004707
+      },
+      "latencyMs": 4466,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-t01",
+      "category": "impostos",
+      "split": "test",
+      "epoch": 2,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 220,
+        "outputTokens": 166,
+        "costUsd": 0.00315
+      },
+      "judgeUsage": {
+        "inputTokens": 786,
+        "outputTokens": 169,
+        "costUsd": 0.004893
+      },
+      "latencyMs": 2804,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-t02",
+      "category": "trabalho",
+      "split": "test",
+      "epoch": 0,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 286,
+        "outputTokens": 155,
+        "costUsd": 0.003183
+      },
+      "judgeUsage": {
+        "inputTokens": 841,
+        "outputTokens": 187,
+        "costUsd": 0.005328
+      },
+      "latencyMs": 1938,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-t02",
+      "category": "trabalho",
+      "split": "test",
+      "epoch": 1,
+      "output": null,
+      "score": 0.333,
+      "details": {},
+      "usage": {
+        "inputTokens": 287,
+        "outputTokens": 77,
+        "costUsd": 0.002016
+      },
+      "judgeUsage": {
+        "inputTokens": 764,
+        "outputTokens": 85,
+        "costUsd": 0.003567
+      },
+      "latencyMs": 2351,
+      "error": null
+    },
+    {
+      "task": "pt-civic",
+      "itemId": "pc-t02",
+      "category": "trabalho",
+      "split": "test",
+      "epoch": 2,
+      "output": null,
+      "score": 0,
+      "details": {},
+      "usage": {
+        "inputTokens": 258,
+        "outputTokens": 55,
+        "costUsd": 0.001599
+      },
+      "judgeUsage": {
+        "inputTokens": 713,
+        "outputTokens": 112,
+        "costUsd": 0.003819
+      },
+      "latencyMs": 2979,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-001",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a A) Vasco da Gama.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 328,
+        "outputTokens": 27,
+        "costUsd": 0.001389
+      },
+      "judgeUsage": null,
+      "latencyMs": 1633,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-001",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a A) Vasco da Gama.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 219,
+        "outputTokens": 26,
+        "costUsd": 0.001047
+      },
+      "judgeUsage": null,
+      "latencyMs": 2397,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-001",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a A) Vasco da Gama.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 238,
+        "outputTokens": 19,
+        "costUsd": 0.000999
+      },
+      "judgeUsage": null,
+      "latencyMs": 1915,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-002",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a A) Mensagem.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 287,
+        "outputTokens": 20,
+        "costUsd": 0.001161
+      },
+      "judgeUsage": null,
+      "latencyMs": 2445,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-002",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a A) Mensagem.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 305,
+        "outputTokens": 22,
+        "costUsd": 0.001245
+      },
+      "judgeUsage": null,
+      "latencyMs": 2019,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-002",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a C) O Guardador de Rebanhos.",
+      "score": 0,
+      "details": {
+        "extracted": "C",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 272,
+        "outputTokens": 22,
+        "costUsd": 0.001146
+      },
+      "judgeUsage": null,
+      "latencyMs": 2311,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-003",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a A) Gomes Freire de Andrade.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 277,
+        "outputTokens": 22,
+        "costUsd": 0.001161
+      },
+      "judgeUsage": null,
+      "latencyMs": 1645,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-003",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a A) Gomes Freire de Andrade.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 241,
+        "outputTokens": 22,
+        "costUsd": 0.001053
+      },
+      "judgeUsage": null,
+      "latencyMs": 2592,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-003",
+      "category": "portugues",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a A) Gomes Freire de Andrade.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 193,
+        "outputTokens": 21,
+        "costUsd": 0.000894
+      },
+      "judgeUsage": null,
+      "latencyMs": 2780,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-004",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a B) 25 de abril de 1974.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 180,
+        "outputTokens": 23,
+        "costUsd": 0.000885
+      },
+      "judgeUsage": null,
+      "latencyMs": 1836,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-004",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a B) 25 de abril de 1974.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 231,
+        "outputTokens": 23,
+        "costUsd": 0.001038
+      },
+      "judgeUsage": null,
+      "latencyMs": 1597,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-004",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a D) 28 de maio de 1926.",
+      "score": 0,
+      "details": {
+        "extracted": "D",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 328,
+        "outputTokens": 21,
+        "costUsd": 0.001299
+      },
+      "judgeUsage": null,
+      "latencyMs": 2300,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-005",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a C) Estado Novo.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 332,
+        "outputTokens": 22,
+        "costUsd": 0.001326
+      },
+      "judgeUsage": null,
+      "latencyMs": 2773,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-005",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a C) Estado Novo.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 267,
+        "outputTokens": 20,
+        "costUsd": 0.001101
+      },
+      "judgeUsage": null,
+      "latencyMs": 1106,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-005",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a C) Estado Novo.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 188,
+        "outputTokens": 15,
+        "costUsd": 0.000789
+      },
+      "judgeUsage": null,
+      "latencyMs": 2230,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-006",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a C) 1986.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 323,
+        "outputTokens": 18,
+        "costUsd": 0.001239
+      },
+      "judgeUsage": null,
+      "latencyMs": 1746,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-006",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a C) 1986.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 234,
+        "outputTokens": 23,
+        "costUsd": 0.001047
+      },
+      "judgeUsage": null,
+      "latencyMs": 1989,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-006",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a C) 1986.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 270,
+        "outputTokens": 29,
+        "costUsd": 0.001245
+      },
+      "judgeUsage": null,
+      "latencyMs": 2770,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-007",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a A) Tratado de Tordesilhas.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 196,
+        "outputTokens": 15,
+        "costUsd": 0.000813
+      },
+      "judgeUsage": null,
+      "latencyMs": 1754,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-007",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a C) Tratado de Zamora.",
+      "score": 0,
+      "details": {
+        "extracted": "C",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 223,
+        "outputTokens": 19,
+        "costUsd": 0.000954
+      },
+      "judgeUsage": null,
+      "latencyMs": 1978,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-007",
+      "category": "historia",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a A) Tratado de Tordesilhas.",
+      "score": 1,
+      "details": {
+        "extracted": "A",
+        "expected": "A"
+      },
+      "usage": {
+        "inputTokens": 185,
+        "outputTokens": 23,
+        "costUsd": 0.0009
+      },
+      "judgeUsage": null,
+      "latencyMs": 1310,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-008",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a B) 79.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 196,
+        "outputTokens": 29,
+        "costUsd": 0.001023
+      },
+      "judgeUsage": null,
+      "latencyMs": 1112,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-008",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a A) 76.",
+      "score": 0,
+      "details": {
+        "extracted": "A",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 331,
+        "outputTokens": 17,
+        "costUsd": 0.001248
+      },
+      "judgeUsage": null,
+      "latencyMs": 2171,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-008",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a B) 79.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 316,
+        "outputTokens": 17,
+        "costUsd": 0.001203
+      },
+      "judgeUsage": null,
+      "latencyMs": 2665,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-009",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a C) 2/5.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 290,
+        "outputTokens": 21,
+        "costUsd": 0.001185
+      },
+      "judgeUsage": null,
+      "latencyMs": 1462,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-009",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a C) 2/5.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 334,
+        "outputTokens": 21,
+        "costUsd": 0.001317
+      },
+      "judgeUsage": null,
+      "latencyMs": 1796,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-009",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a C) 2/5.",
+      "score": 1,
+      "details": {
+        "extracted": "C",
+        "expected": "C"
+      },
+      "usage": {
+        "inputTokens": 251,
+        "outputTokens": 19,
+        "costUsd": 0.001038
+      },
+      "judgeUsage": null,
+      "latencyMs": 1041,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-010",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 0,
+      "output": "A resposta correta é a D) 0.",
+      "score": 0,
+      "details": {
+        "extracted": "D",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 206,
+        "outputTokens": 21,
+        "costUsd": 0.000933
+      },
+      "judgeUsage": null,
+      "latencyMs": 2561,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-010",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 1,
+      "output": "A resposta correta é a B) e.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 320,
+        "outputTokens": 26,
+        "costUsd": 0.00135
+      },
+      "judgeUsage": null,
+      "latencyMs": 2150,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-010",
+      "category": "matematica",
+      "split": "dev",
+      "epoch": 2,
+      "output": "A resposta correta é a B) e.",
+      "score": 1,
+      "details": {
+        "extracted": "B",
+        "expected": "B"
+      },
+      "usage": {
+        "inputTokens": 181,
+        "outputTokens": 20,
+        "costUsd": 0.000843
+      },
+      "judgeUsage": null,
+      "latencyMs": 1727,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-t01",
+      "category": "portugues",
+      "split": "test",
+      "epoch": 0,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 292,
+        "outputTokens": 28,
+        "costUsd": 0.001296
+      },
+      "judgeUsage": null,
+      "latencyMs": 1560,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-t01",
+      "category": "portugues",
+      "split": "test",
+      "epoch": 1,
+      "output": null,
+      "score": 0,
+      "details": {},
+      "usage": {
+        "inputTokens": 299,
+        "outputTokens": 21,
+        "costUsd": 0.001212
+      },
+      "judgeUsage": null,
+      "latencyMs": 1577,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-t01",
+      "category": "portugues",
+      "split": "test",
+      "epoch": 2,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 229,
+        "outputTokens": 18,
+        "costUsd": 0.000957
+      },
+      "judgeUsage": null,
+      "latencyMs": 1836,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-t02",
+      "category": "matematica",
+      "split": "test",
+      "epoch": 0,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 338,
+        "outputTokens": 30,
+        "costUsd": 0.001464
+      },
+      "judgeUsage": null,
+      "latencyMs": 1220,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-t02",
+      "category": "matematica",
+      "split": "test",
+      "epoch": 1,
+      "output": null,
+      "score": 0,
+      "details": {},
+      "usage": {
+        "inputTokens": 211,
+        "outputTokens": 20,
+        "costUsd": 0.000933
+      },
+      "judgeUsage": null,
+      "latencyMs": 1420,
+      "error": null
+    },
+    {
+      "task": "pt-exams",
+      "itemId": "pe-t02",
+      "category": "matematica",
+      "split": "test",
+      "epoch": 2,
+      "output": null,
+      "score": 1,
+      "details": {},
+      "usage": {
+        "inputTokens": 326,
+        "outputTokens": 26,
+        "costUsd": 0.001368
+      },
+      "judgeUsage": null,
+      "latencyMs": 1219,
+      "error": null
+    }
+  ]
+}

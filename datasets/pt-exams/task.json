@@ -1,0 +1,7 @@
+{
+  "id": "pt-exams",
+  "name": "Exames Nacionais",
+  "description": "Questions in the style of the Portuguese national secondary exams (Português, História, Matemática). Multiple choice and numeric answers, scored by code.",
+  "systemPrompt": "Responde em português europeu.",
+  "maxTokens": 4096
+}

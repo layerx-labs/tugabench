@@ -1,0 +1,7 @@
+{
+  "id": "pt-civic",
+  "name": "Vida prática e serviços públicos",
+  "description": "Practical questions about taxes (IRS, IVA, NIF), Segurança Social, renting, labour rules and public services in Portugal. Graded by a judge against expert-written rubrics; invented laws, wrong deadlines and Brazilian institutions are penalised.",
+  "systemPrompt": "És um assistente que ajuda pessoas que vivem em Portugal. Responde em português europeu.",
+  "maxTokens": 4096
+}
