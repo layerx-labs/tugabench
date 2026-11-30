@@ -32,17 +32,34 @@ copyright (e.g. José Tolentino Mendonça and Pedro Mexia in Português; Sandel,
 Al-Khalili, Hawking & Mlodinow and recent translations in Filosofia; Haffner, Ferro and SEDES in
 História A).
 
+The 2026 papers are published by EduQA, I.P., the public body that took over IAVE's external-assessment remit
+(see Sources); they are the same kind of administrative act. The Economia A 2026 papers label the exam's own
+invented data with «Fonte: © EduQA 2026»; it is transcribed as printed.
+
 ## Sources
 
-iave.pt was unreachable when this was built (connection refused), so the files were fetched from the
-Internet Archive's copies of IAVE's own URLs (`https://web.archive.org/web/<timestamp>id_/<url>`,
-raw bytes). Each item's `source` gives the official iave.pt URLs of the paper and of the critérios,
-plus the archive timestamps. PDFs are kept out of git (`.sources/iave/`, ignored).
+iave.pt is unreachable (connection refused, last checked on 2026-11-30), so the 2025 papers and the four
+2026 papers built first (Filosofia 1.ª and 2.ª fase, Biologia e Geologia 1.ª fase, História da Cultura e das
+Artes 1.ª fase) were fetched from the Internet Archive's copies of IAVE's own URLs
+(`https://web.archive.org/web/<timestamp>id_/<url>`, raw bytes). Those items' `source` gives the official
+iave.pt URLs of the paper and of the critérios, plus the archive timestamps. PDFs are kept out of git
+(`.sources/iave/`, ignored).
 
-- Only version 1 (V1) of each paper. V2 has the same items reordered; adapted versions (`Adp`) are
-  skipped.
-- Critérios: the final version (VD) when archived, otherwise the working version (VT). The 2026
-  papers only have VT in the archive.
+All other 2026 papers, and the final (VD) critérios of every 2026 paper, come from eduqa.pt, the site of the
+Instituto de Educação, Qualidade e Avaliação, I.P. (EduQA), created by Decreto-Lei n.º 105/2025, which now
+designs and publishes the national exams. eduqa.pt hosts IAVE's original files: the four 2026 papers above have
+the same text on eduqa.pt as in IAVE's archived files. Each paper was checked before use (exam header with
+prova, fase and year, «Prova NNN.V1/n.ª F.» footer, «VERSÃO 1» marker, cotações page). The critérios have the
+same header and no «VERSÃO DE TRABALHO» watermark. 2026 items cite EduQA, I.P. (IAVE's successor, which published them) as author, with the eduqa.pt file URLs and
+the two eduqa.pt listing pages per phase. Downloads are kept in `.sources/eduqa/2026/` (ignored).
+
+- Only version 1 (V1) of each paper. V2 has the same items reordered; adapted versions (`Adp`, `vadp`) are
+  skipped. Matemática A and História da Cultura e das Artes have a single version.
+- Critérios: the final version (VD) for every 2026 paper (eduqa.pt) and for the 2025 papers where archived.
+- The four 2026 papers first built from the working version (VT) were checked against eduqa.pt's final
+  critérios: the text is identical apart from the «VERSÃO DE TRABALHO» watermark, and every page has the same
+  number of images and vector drawings. No answer key or rubric changed. The 65 items keep their ids, inputs and
+  rubrics; only `source` now cites the final critérios.
 
 ## How items are built
 
@@ -73,6 +90,13 @@ plus the archive timestamps. PDFs are kept out of git (`.sources/iave/`, ignored
     worth minus the cotação.
 - `exam` records code, subject, year, phase, item number as printed, official points and
   `optional: true` for items in the paper's optional pool.
+- Charts and diagrams are transcribed (as tables or lists, flagged in `notes`) only when every value the
+  critérios use is printed in the figure or sits exactly on labelled gridlines (e.g. the marked points of
+  straight supply and demand lines). Curves or bars whose values must be estimated make the item excluded.
+- Items offered as alternatives (Matemática A 2026: «AE2018» vs «AE2023» Aprendizagens Essenciais) are
+  transcribed in the AE2023 version only; the AE2018 alternative is described in `notes`.
+- A multiple-choice item for which the critérios accept two keys (Física e Química A 2.ª fase 2026, 5.2:
+  «(D) ou (B)») is scored with `exact` (answer plus `acceptable`) and a one-sentence answer-format instruction.
 
 ## Turning results into an exam grade
 
@@ -96,38 +120,51 @@ text but only modelled as criteria where the per-item notes say so.
 "Counted" = compulsory points included + the optional points that can count (best M of the included
 optional items). "Listed" = the sum of cotações of all included items (optional pool counted in full).
 
-| Exam                                | Paper         | Items included | Listed pts | Counted pts / 200 | Excluded (pts)                                                       |
-| ----------------------------------- | ------------- | -------------- | ---------- | ----------------- | -------------------------------------------------------------------- |
-| Português 639                       | 1.ª fase 2025 | 15 / 15        | 226        | 200               | none                                                                 |
-| Português 639                       | 2.ª fase 2025 | 14 / 15        | 182        | 156               | Grupo III (44): critical review of a cartoon                         |
-| Filosofia 714                       | 1.ª fase 2025 | 18 / 18        | 222        | 200               | none                                                                 |
-| Filosofia 714                       | 2.ª fase 2025 | 18 / 18        | 222        | 200               | none                                                                 |
-| Filosofia 714                       | 1.ª fase 2026 | 18 / 18        | 222        | 200               | none                                                                 |
-| Filosofia 714                       | 2.ª fase 2026 | 18 / 18        | 222        | 200               | none                                                                 |
-| História A 623                      | 1.ª fase 2025 | 11 / 14        | 174        | 161               | I.1 (13), I.2 (13, opt.): painting; IV.1 (26): unlabelled line chart |
-| História A 623                      | 2.ª fase 2025 | 12 / 14        | 193        | 180               | I.1 (13, opt.): frontispiece image; IV.4 (20): text inside an image  |
-| Economia A 712                      | 1.ª fase 2025 | 22 / 22        | 220        | 200               | none (all charts have printed values, transcribed as tables)         |
-| Economia A 712                      | 2.ª fase 2025 | 19 / 22        | 190        | 180               | 5.1 (10), 5.2 (10), 16 (10, opt.): unlabelled curves                 |
-| Matemática A 635                    | 1.ª fase 2025 | 17 / 18        | 228        | 186               | 10.2 (14): needs Figure 3                                            |
-| Matemática A 635                    | 2.ª fase 2025 | 18 / 18        | 242        | 200               | none                                                                 |
-| Biologia e Geologia 702             | 1.ª fase 2025 | 23 / 28        | 187        | 179               | 5 items (45): map, graph, photo                                      |
-| Biologia e Geologia 702             | 1.ª fase 2026 | 21 / 28        | 175        | 167               | 7 items (57): figures and graphs                                     |
-| Geografia A 719                     | 1.ª fase 2025 | 14 / 28        | 120        | 120               | 14 items (112): graphs, photos, maps                                 |
-| Física e Química A 715              | 1.ª fase 2025 | 15 / 23        | 156        | 156               | 8 items (84): figures, graphs, image options, a sketch               |
-| História da Cultura e das Artes 724 | 1.ª fase 2026 | 8 / 15         | 120        | 120               | 7 items (116 listed; 80 counted): analysis of pictured works         |
+| Exam                                | Paper         | Items included | Listed pts | Counted pts / 200 | Excluded (pts)                                                                                  |
+| ----------------------------------- | ------------- | -------------- | ---------- | ----------------- | ----------------------------------------------------------------------------------------------- |
+| Português 639                       | 1.ª fase 2025 | 15 / 15        | 226        | 200               | none                                                                                            |
+| Português 639                       | 2.ª fase 2025 | 14 / 15        | 182        | 156               | Grupo III (44): critical review of a cartoon                                                    |
+| Português 639                       | 1.ª fase 2026 | 14 / 15        | 182        | 156               | Grupo III (44): critical review of a cartoon                                                    |
+| Português 639                       | 2.ª fase 2026 | 15 / 15        | 226        | 200               | none                                                                                            |
+| Filosofia 714                       | 1.ª fase 2025 | 18 / 18        | 222        | 200               | none                                                                                            |
+| Filosofia 714                       | 2.ª fase 2025 | 18 / 18        | 222        | 200               | none                                                                                            |
+| Filosofia 714                       | 1.ª fase 2026 | 18 / 18        | 222        | 200               | none                                                                                            |
+| Filosofia 714                       | 2.ª fase 2026 | 18 / 18        | 222        | 200               | none                                                                                            |
+| História A 623                      | 1.ª fase 2025 | 11 / 14        | 174        | 161               | I.1 (13), I.2 (13, opt.): painting; IV.1 (26): unlabelled line chart                            |
+| História A 623                      | 2.ª fase 2025 | 12 / 14        | 193        | 180               | I.1 (13, opt.): frontispiece image; IV.4 (20): text inside an image                             |
+| História A 623                      | 1.ª fase 2026 | 10 / 14        | 174        | 174               | I.1 (13), I.2 (13, opt.): illumination; II.3 (13): engraving style; IV.5 (13, opt.): caricature |
+| História A 623                      | 2.ª fase 2026 | 13 / 14        | 200        | 174               | III.3 (26): map with values placed by country                                                   |
+| Economia A 712                      | 1.ª fase 2025 | 22 / 22        | 220        | 200               | none (all charts have printed values, transcribed as tables)                                    |
+| Economia A 712                      | 2.ª fase 2025 | 19 / 22        | 190        | 180               | 5.1 (10), 5.2 (10), 16 (10, opt.): unlabelled curves                                            |
+| Economia A 712                      | 1.ª fase 2026 | 20 / 22        | 200        | 190               | 12 (10): shifting curves; 17 (10, opt.): scatter plot                                           |
+| Economia A 712                      | 2.ª fase 2026 | 21 / 22        | 210        | 190               | 18 (10): Lorenz curves                                                                          |
+| Matemática A 635                    | 1.ª fase 2025 | 17 / 18        | 228        | 186               | 10.2 (14): needs Figure 3                                                                       |
+| Matemática A 635                    | 2.ª fase 2025 | 18 / 18        | 242        | 200               | none                                                                                            |
+| Matemática A 635                    | 1.ª fase 2026 | 16 / 18        | 216        | 174               | 4.2 (14): vertex layout in Figure 2; 10 (12): points in Figure 5                                |
+| Matemática A 635                    | 2.ª fase 2026 | 15 / 18        | 204        | 162               | 8.1 (12), 8.2 (14): cube layout; 11 (12): points in Figure 3                                    |
+| Biologia e Geologia 702             | 1.ª fase 2025 | 23 / 28        | 187        | 179               | 5 items (45): map, graph, photo                                                                 |
+| Biologia e Geologia 702             | 1.ª fase 2026 | 21 / 28        | 175        | 167               | 7 items (57): figures and graphs                                                                |
+| Biologia e Geologia 702             | 2.ª fase 2026 | 24 / 28        | 196        | 172               | 4 items (36): fault sketches, aquifer figure, bar chart, graph                                  |
+| Geografia A 719                     | 1.ª fase 2025 | 14 / 28        | 120        | 120               | 14 items (112): graphs, photos, maps                                                            |
+| Geografia A 719                     | 1.ª fase 2026 | 15 / 26        | 128        | 128               | 11 items (88): unlabelled charts, maps                                                          |
+| Geografia A 719                     | 2.ª fase 2026 | 15 / 26        | 128        | 120               | 11 items (88): maps, weather chart, photos, unlabelled bars                                     |
+| Física e Química A 715              | 1.ª fase 2025 | 15 / 23        | 156        | 156               | 8 items (84): figures, graphs, image options, a sketch                                          |
+| Física e Química A 715              | 1.ª fase 2026 | 17 / 23        | 180        | 170               | 6 items (60): spectrum, pH-meter display, image options, figure                                 |
+| Física e Química A 715              | 2.ª fase 2026 | 19 / 23        | 198        | 178               | 4 items (42): molecular diagram, graph options, circuit and curve                               |
+| História da Cultura e das Artes 724 | 1.ª fase 2026 | 8 / 15         | 120        | 120               | 7 items (116 listed; 80 counted): analysis of pictured works                                    |
+| História da Cultura e das Artes 724 | 2.ª fase 2026 | 10 / 15        | 154        | 154               | 5 items (82; 46 counted): analysis of pictured works                                            |
 
-Total: 281 items. Text-centred papers (Português, Filosofia, História A, Economia A, Matemática A)
-are covered whole or nearly whole; the science, Geografia and HCA papers only through their
-figure-free items, so their grades are not comparable with students'.
+Total: 505 items from 35 papers (2025: 18 papers; 2026: both phases of all nine subjects). Text-centred papers
+(Português, Filosofia, História A, Economia A, Matemática A) are covered whole or nearly whole; the science,
+Geografia and HCA papers only through their figure-free items, so their grades are not comparable with
+students'.
 
 ### Missing for 2026
 
-The Internet Archive (checked on 2026-11-30, upload folders 2026/01–2026/09) has only these 2026
-exam files: Biologia e Geologia 702 F1 (V1, V2, critérios VT), Filosofia 714 F1 and F2 (V1, VT) and
-História da Cultura e das Artes 724 F1 (paper, VT). Not archived, and therefore not included:
-Português 639, História A 623, Economia A 712, Matemática A 635, Geografia A 719 and Física e Química
-A 715 (both phases), every other 2.ª fase paper, and the final (VD) critérios of all 2026 papers. Add
-them when iave.pt is reachable again, and replace the VT-based keys with the VD versions.
+Nothing, for the nine subjects of this dataset. eduqa.pt has the version-1 paper and the final
+critérios of both 2026 phases for all of them (checked on 2026-11-30), and all eighteen 2026 papers are
+included. Not included: other subjects, the V2 and adapted versions (`Adp`, `vadp`) that eduqa.pt also
+publishes, and the items excluded per paper (listed below).
 
 ## Per-exam notes
 
@@ -170,6 +207,38 @@ Written in Portuguese, as the papers are. Item numbers are as printed in version
   - II.1–II.7 → Pedro Mexia, «Camões em Macau», Lá Fora (Tinta-da-china, 2018) — protegido por direito de autor
   - III (excluído) → cartoon de Victor Solís
 
+### Português (639), 1.ª fase 2026
+
+- Enunciado: https://eduqa.pt/wp-content/uploads/2026/06/portugues_prova_639_enunciado.pdf; critérios: https://eduqa.pt/wp-content/uploads/2026/07/portugues_prova_639_cc.pdf (eduqa.pt, VD)
+- Estrutura: 10 itens obrigatórios (I.1, I.2, I.4, I.5, I.7, II.1, II.2, II.6, II.7 — 13 pontos cada; III — 44 pontos) = 161; pool opcional: 3 melhores de 5 (I.3, I.6, II.3, II.4, II.5; 13 pontos cada) = 39; total 200
+- Incluídos: 14 itens, 182 pontos de cotação listados (obrigatórios 117, pool opcional 65, dos quais contam 39) → cobertura 156/200
+- Excluídos:
+  - Grupo III — 44 pontos — apreciação crítica de um cartoon de Javad Takjoo: exige ver a imagem
+- Interpretações:
+  - Mesma modelação de rubricas que em 2025 (C-ED 2/4/6/8/10 + CL 3; I.7 com C 2/4/6/8 + ED 1/2/3 + CL 2).
+  - I.3 e I.6 como `exact` tudo-ou-nada; frase de formato acrescentada.
+  - Os dois excertos da Parte A têm numeração contínua (1–19 e 20–38), verificada com os números de margem do enunciado.
+- Textos de terceiros citados:
+  - I.1–I.3 → José Saramago, Memorial do Convento (Caminho, 1998) e O Ano da Morte de Ricardo Reis (Caminho, 2007) — protegidos por direito de autor
+  - I.4–I.6 → Cesário Verde, «O Sentimento dum Ocidental» (INCM, 2015) — domínio público, edição citada
+  - II.1–II.7 → Miguel Marcelino, «Paisagem sonora», Público – P2, 2025 — protegido
+  - III (excluído) → cartoon de Javad Takjoo
+
+### Português (639), 2.ª fase 2026
+
+- Enunciado: https://eduqa.pt/wp-content/uploads/2026/07/EX-Port639-F2-2026-V1_net.pdf; critérios: https://eduqa.pt/wp-content/uploads/2026/07/EX-Port639-F2-2026-CC-VD_net.pdf (eduqa.pt, VD)
+- Estrutura: 10 itens obrigatórios (I.1, I.2, I.4, I.5, I.7, II.1, II.3, II.4, II.7 — 13 pontos cada; III — 44 pontos) = 161; pool opcional: 3 melhores de 5 (I.3, I.6, II.2, II.5, II.6) = 39; total 200
+- Incluídos: 15 itens (todos), 226 pontos de cotação listados → cobertura 200/200
+- Excluídos: nenhum
+- Interpretações:
+  - Grupo III (texto de opinião): descritores e tabela de CL idênticos aos da 1.ª fase de 2025; a rubrica desse item foi reutilizada sem alterações (incluindo a modelação do desvio de extensão como −5 e do texto com menos de 80 palavras como −44).
+  - I.7: os níveis 2 e 3 do parâmetro C reproduzem a redação oficial (que repete «adequadamente»).
+  - Parte B (Frei Luís de Sousa): os nomes das personagens ocupam linhas próprias, contadas na numeração (confirmado pelas referências de linha dos critérios: «Tu chamas-te…» l. 16; «É verdade.» l. 18).
+- Textos de terceiros citados:
+  - I.1–I.3 → Eugénio de Andrade, «Agora as palavras», O Sal da Língua (1996) — protegido; Fernando Pessoa / Alberto Caeiro (Assírio & Alvim, 2009) — domínio público, edição citada
+  - I.4–I.6 → Almeida Garrett, Frei Luís de Sousa (ed. João Dionísio, INCM, 2022) — domínio público, edição citada
+  - II.1–II.7 → Elsa de Barros, «As virtudes do pensamento lento», Público – P2, 2024 — protegido (inclui citação de Byung-Chul Han)
+
 ### Filosofia (714), 1.ª fase 2025
 
 - Enunciado: https://iave.pt/wp-content/uploads/2025/06/EX-Fil714-F1-2025_V1_net.pdf (archive 20250717152131); critérios: https://iave.pt/wp-content/uploads/2025/06/EX-Fil714-F1-2025-CC-VD_net.pdf (archive 20250717152131, VD)
@@ -208,6 +277,7 @@ Written in Portuguese, as the papers are. Item numbers are as printed in version
 ### Filosofia (714), 1.ª fase 2026
 
 - Enunciado: https://iave.pt/wp-content/uploads/2026/06/EX-Fil714-F1-2026_V1_net.pdf (archive 20261007065405); critérios: https://iave.pt/wp-content/uploads/2026/06/EX-Fil714-F1-2026-CC-VT-net.pdf (archive 20261007065405, VT)
+- Critérios na versão definitiva (VD), obtidos em eduqa.pt: https://eduqa.pt/wp-content/uploads/2026/07/filosofia_714_cc.pdf. Texto idêntico ao da VT (só sem a marca «VERSÃO DE TRABALHO»; mesmo número de imagens e de desenhos por página), pelo que nenhuma chave ou rubrica mudou; só o campo `source` dos itens passou a citar a VD. Enunciado também publicado em https://eduqa.pt/wp-content/uploads/2026/06/filosofia_prova_714_enunciado.pdf (texto idêntico ao do arquivo).
 - Estrutura: 12 itens obrigatórios (2, 6, 8, 9 a 11 pontos; 11–18 a 14 pontos) = 156; pool opcional: melhores 4 de 6 (1, 3, 4, 5, 7, 10; 11 pontos cada) = 44; total 200
 - Incluídos: 18 itens (todos), 222 pontos de cotação listados (obrigatórios 156, pool opcional 66, dos quais contam 44) → cobertura 200/200
 - Excluídos: nenhum
@@ -215,7 +285,7 @@ Written in Portuguese, as the papers are. Item numbers are as printed in version
   - Itens de resposta por níveis → escada cumulativa (nível 1 = 4; +5; +5 → 14). Itens por parâmetros → uma escada por parâmetro; nota oficial sobre Comunicação = 0 incluída no texto do critério.
   - Item 13: nota oficial «mera transcrição do texto → zero pontos» como critério negativo (−14).
   - Item 3: fórmulas das opções transcritas da imagem da página (texto do PDF ilegível); notação ¬ ∧ ∨ → ∴.
-  - Critérios são a versão de trabalho (VT); a versão definitiva (VD) não está no arquivo.
+  - Itens construídos com a versão de trabalho (VT); confirmados com a VD (sem alterações).
 - Textos de terceiros citados:
   - 7 → S. Blackburn, As Grandes Questões da Filosofia (Gradiva, 2018)
   - 10 → J. Rawls, Uma Teoria da Justiça (Presença, 2001)
@@ -227,6 +297,7 @@ Written in Portuguese, as the papers are. Item numbers are as printed in version
 ### Filosofia (714), 2.ª fase 2026
 
 - Enunciado: https://iave.pt/wp-content/uploads/2026/07/EX-Fil714-F2-2026_V1_net.pdf (archive 20261007065405); critérios: https://iave.pt/wp-content/uploads/2026/07/EX-Fil714-F2-2026-CC-VT_net.pdf (archive 20261007065405, VT)
+- Critérios na versão definitiva (VD), obtidos em eduqa.pt: https://eduqa.pt/wp-content/uploads/2026/07/EX-Fil714-F2-2026-CC-VD_net.pdf. Texto idêntico ao da VT (só sem a marca «VERSÃO DE TRABALHO»; mesmo número de imagens e de desenhos por página), pelo que nenhuma chave ou rubrica mudou; só o campo `source` dos itens passou a citar a VD. Enunciado também publicado em https://eduqa.pt/wp-content/uploads/2026/07/EX-Fil714-F2-2026_V1_net.pdf (texto idêntico ao do arquivo).
 - Estrutura: 12 itens obrigatórios (1, 2, 6, 7 a 11 pontos; 11–18 a 14 pontos) = 156; pool opcional: melhores 4 de 6 (3, 4, 5, 8, 9, 10; 11 pontos cada) = 44; total 200
 - Incluídos: 18 itens (todos), 222 pontos de cotação listados (obrigatórios 156, pool opcional 66, dos quais contam 44) → cobertura 200/200
 - Excluídos: nenhum
@@ -234,7 +305,7 @@ Written in Portuguese, as the papers are. Item numbers are as printed in version
   - Mesma conversão níveis/parâmetros → escadas cumulativas; nota oficial sobre Comunicação = 0 incluída no texto do critério.
   - Item 2: fórmulas das opções transcritas da imagem da página (texto do PDF ilegível).
   - Item 9: «H2O» transcrito como «H₂O» (índice no original). Item 10: itálicos de «a priori»/«a posteriori» perdidos (nota no item).
-  - Critérios são a versão de trabalho (VT); a VD não está no arquivo.
+  - Itens construídos com a versão de trabalho (VT); confirmados com a VD (sem alterações).
 - Textos de terceiros citados:
   - 3 → N. Warburton, Pensar de A a Z (Bizâncio, 2012)
   - 7 → R. Descartes, Meditações sobre a Filosofia Primeira (Edições 70, 2024; tradução)
@@ -287,6 +358,43 @@ Written in Portuguese, as the papers are. Item numbers are as printed in version
   - III.1, III.2, III.3 → Sebastian Haffner, História de um alemão, trad. Dom Quixote, 2005 (protegido).
   - IV.3 → discurso de Amílcar Cabral na ONU, 1972, arquivo Casa Comum (autor m. 1973: protegido).
 
+### História A (623), 1.ª fase 2026
+
+- Enunciado: https://eduqa.pt/wp-content/uploads/2026/06/historia_a_prova_623_enunciado.pdf; critérios: https://eduqa.pt/wp-content/uploads/2026/07/historia_a_prova_623_cc.pdf (eduqa.pt, VD)
+- Estrutura: 10 itens obrigatórios (I.1, II.1, II.2, II.3, III.1, III.2, III.4, IV.1, IV.2, IV.3) = 174; pool opcional: melhores 2 de 4 (I.2, III.3, IV.4, IV.5; 13 pontos cada) = 26; total 200
+- Incluídos: 10 itens, 174 pontos (obrigatórios 148 de 174; pool opcional 2 de 4, ambos contam) → cobertura 174/200
+- Excluídos:
+  - I.1 — 13 — consequência da abertura de rotas evidenciada na iluminura de António de Holanda (Adoração dos Magos); requer a imagem
+  - I.2 (opcional) — 13 — contributo português evidenciado na mesma iluminura; requer a imagem
+  - II.3 — 13 — movimento artístico de uma gravura (Walter Crane), reconhecível só pelo estilo da imagem
+  - IV.5 (opcional) — 13 — afirmações comprovadas pela caricatura C do documento 1
+- Interpretações:
+  - II.1: completamento (7/11/15) com o descritor do nível 1 lido como «pelo menos (a) e (b) OU (c) e (d)», como em 2025.
+  - II.2 (resposta extensa, 26): gravura do documento 3 não reproduzida; transcrita a legenda oficial (12 inscrições), que cobre quase todas as leituras dos critérios (o barrete frígio é visual). A numeração 2–6 da legenda foi inferida da ordem da coluna. Tabela do documento 1 linearizada.
+  - IV.1 (ordenação) e IV.2: imagens não reproduzidas; as legendas oficiais situam os acontecimentos. IV.1 como `exact` (chave B, D, A, C).
+  - Numeração das linhas dos documentos verificada com as referências do enunciado (III.3 → doc. 2, ll. 3-5; IV.4 → doc. 2, ll. 10-11).
+- Textos de terceiros citados:
+  - II.2 → Eça de Queirós, Textos de Imprensa III (Imprensa Nacional, 2024) — domínio público, edição citada; legenda de Walter Crane (1896) — domínio público; dados de Robert C. Allen (2019)
+  - III.1–III.3 → intervenções no Senado (Diário das sessões, 1923) — texto parlamentar oficial
+  - IV.3, IV.4 → Thomas Friedman, The New York Times, 2003 (tradução do IAVE) — protegido
+
+### História A (623), 2.ª fase 2026
+
+- Enunciado: https://eduqa.pt/wp-content/uploads/2026/07/EX-HistA623-F2-2026-V1_net.pdf; critérios: https://eduqa.pt/wp-content/uploads/2026/07/EX-HistA623-F2-2026-CC-VD.pdf (eduqa.pt, VD)
+- Estrutura: 10 itens obrigatórios (I.1, II.1, II.2, III.1, III.3, III.4, III.5, IV.1, IV.3, IV.4) = 174; pool opcional: melhores 2 de 4 (I.2, II.3, III.2, IV.2; 13 pontos cada) = 26; total 200
+- Incluídos: 13 itens, 200 pontos de cotação listados (obrigatórios 148 de 174; pool opcional completo, 52, dos quais contam 26) → cobertura 174/200
+- Excluídos:
+  - III.3 — 26 — resposta extensa que exige integrar o documento 2, um mapa da Europa nos anos 30 com regimes, greves e percentagens de desemprego e de quebra da produção colocadas sobre os países (não transcritível sem interpretar o mapa)
+- Interpretações:
+  - I.1 e I.2: pintura (André Reinoso, Pregação de S. Francisco Xavier em Goa) não reproduzida; a legenda basta para as chaves (missionação; culto dos santos e das imagens) — a rever.
+  - III.1 (ordenação), III.2 e III.5: imagens do documento 1 não reproduzidas; as legendas oficiais (anúncio «Todos têm um automóvel, exceto nós», cartaz «Mais metal, mais armas!») sustentam as chaves. III.1 e III.2 como `exact` (B, D, C, A; II e IV) — III.2 a rever.
+  - IV.4 (completamento 7/11/15): descritor do nível 1 lido como «pelo menos».
+  - II.2: um excerto citado nos critérios («este foi tratado […] com todo o desprezo») não consta do documento 2 da versão 1; mantido como nos critérios.
+- Textos de terceiros citados:
+  - II.1–II.3 → Duas palavras sobre os serviços e o mérito do sr. José Bernardo da Silva Cabral (1845) e José Liberato Freire de Carvalho, A Carta e os seus vinte e dois annos de idade (1848) — domínio público
+  - IV.1–IV.3 → Francisco Sá Carneiro, Textos, 3.º vol. (Alêtheia, 2010) — protegido
+  - (Excluído III.3 cita Geórgi Dimitrov, 1935)
+
 ### Economia A (712), 1.ª fase 2025
 
 - Enunciado: https://iave.pt/wp-content/uploads/2025/06/EX-EconA712-F1-2025-V1_net.pdf (archive 20250717152131); critérios: https://iave.pt/wp-content/uploads/2025/07/EX-EconA712-F1-2025-CC-VD_net.pdf (archive 20250731181703, VD)
@@ -330,6 +438,42 @@ Written in Portuguese, as the papers are. Item numbers are as printed in version
   - 13 → portal da União Europeia (european-union.europa.eu), página do BCE (texto institucional)
   - 4, 15 → textos do INE (institucionais); tabelas com dados do INE e Eurostat.
 
+### Economia A (712), 1.ª fase 2026
+
+- Enunciado: https://eduqa.pt/wp-content/uploads/2026/06/economia_prova_712_enunciado.pdf; critérios: https://eduqa.pt/wp-content/uploads/2026/07/economia_prova_712_cc.pdf (eduqa.pt, VD)
+- Estrutura: 16 itens obrigatórios × 10 = 160 (1, 2, 3, 4.1, 5, 6.1, 6.2, 7.2, 8, 10, 12, 13.1, 13.2, 14, 15, 16); pool opcional: melhores 4 de 6 (4.2, 7.1, 9, 11.1, 11.2, 17) = 40; total 200
+- Incluídos: 20 itens, 200 pontos de cotação listados (obrigatórios 150 de 160; pool opcional 5 de 6 itens, dos quais contam 40) → cobertura 190/200
+- Excluídos:
+  - 12 — 10 (obrigatório) — afirmações sobre as deslocações das curvas da procura e da oferta nos Gráficos 3 e 4 (curvas sem valores rotulados)
+  - 17 — 10 (opcional) — leitura do diagrama de dispersão do Gráfico 5 (regiões sem valores)
+- Interpretações:
+  - 3: Gráfico 1 transcrito como tabela de procura/oferta — as duas retas são definidas por pontos marcados sobre as interseções da grelha (a chave oficial, 50 → 60 milhares de unidades, confirma a leitura).
+  - 4.1 e 4.2: os pontos P, G, K, F, T, S, H do Gráfico 2 estão sobre a grelha (P e G com 108 e 105 rotulados no eixo); coordenadas transcritas em tabela.
+  - 10: Figura 1 (fluxos do mercado de trabalho) — todos os valores impressos, transcritos com o sentido das setas.
+  - 6.2 (completamento, 2→3, 3→7, 4→10) em escada; 14 por etapas (um critério por passo do 1.º processo; 2.º processo no critério 1; unidade/arredondamento → −1); 16 por parâmetros (A 1/2, B 3/6, C 1/2).
+  - Os gráficos e tabelas com dados fictícios têm «Fonte: © EduQA 2026» no enunciado; transcrito tal como impresso.
+- Textos de terceiros citados:
+  - 3 → Nuno Crespo e Nádia Simões, Uma Viagem ao Mundo das Ideias Económicas (2021) — «Baseado em»
+  - 8 → Pedro Adão e Silva, Relatório do Estado da Nação (IPPS-ISCTE, 2025) — «Baseado em»
+  - 13.1, 13.2, 16 → Banco de Portugal, Boletim Económico (texto institucional); tabelas com dados do INE
+
+### Economia A (712), 2.ª fase 2026
+
+- Enunciado: https://eduqa.pt/wp-content/uploads/2026/07/EX-EconA712-F2-2026-V1.pdf; critérios: https://eduqa.pt/wp-content/uploads/2026/07/EX-EconA712-F2-2026-CC-VD_net.pdf (eduqa.pt, VD)
+- Estrutura: 16 itens obrigatórios × 10 = 160 (1, 2, 3, 4, 5, 6.2, 7, 8, 10, 11, 12.1, 13, 14.2, 16, 18, 19); pool opcional: melhores 4 de 6 (6.1, 9, 12.2, 14.1, 15, 17) = 40; total 200
+- Incluídos: 21 itens, 210 pontos de cotação listados (obrigatórios 150 de 160; pool opcional completo, 60, dos quais contam 40) → cobertura 190/200
+- Excluídos:
+  - 18 — 10 (obrigatório) — justificar com as curvas de Lorenz do Gráfico 4 (valores não rotulados; os critérios usam leituras aos 30% e aos 70% da população)
+- Interpretações:
+  - 6.1: Gráfico 1 (curvas A, A1 e B) transcrito pelos pontos marcados sobre a grelha; a chave oficial (I, III e V) verifica-se com os pontos transcritos. `exact`.
+  - 10 (Gráfico 2), 15 (Gráfico 3) e 17 (Tabela 6): todos os valores estão rotulados e foram transcritos em tabela/lista.
+  - 13: níveis oficiais 2/4/6/8/10 não aninhados (o nível 4 não exige o 1.º tópico); escada cumulativa com nota ao juiz.
+  - 5 (completamento) em escada 3/7/10; 11 por etapas (1.º processo; 2.º processo no critério 1; unidade/arredondamento → −1); 10 por parâmetros.
+- Textos de terceiros citados:
+  - 7 → Expresso e Dinheiro Vivo — «Baseado em»
+  - 16 → Nuno Crespo e Nádia Simões, Uma Viagem ao Mundo das Ideias Económicas – vol. II (2024) — texto adaptado, protegido
+  - 5, 13 → Parlamento Europeu e Compete 2030 (textos institucionais); tabelas com dados do INE e do Banco de Portugal
+
 ### Matemática A (635), 1.ª fase 2025
 
 - Enunciado: https://iave.pt/wp-content/uploads/2025/06/EX-MatA635-F1-2025_net.pdf (archive 20261010152525; versão única, sem V1/V2; texto idêntico ao ficheiro `_net-1.pdf`, archive 20250723152502); critérios: https://iave.pt/wp-content/uploads/2025/07/EX-MatA635-F1-2025-CC-VD_net.pdf (archive 20250717152131, VD)
@@ -361,6 +505,40 @@ Written in Portuguese, as the papers are. Item numbers are as printed in version
   - Formulário: excerto oficial relevante incluído (limites notáveis, derivação, trigonometria, progressões; volume da pirâmide em 10.2).
 - Textos de terceiros citados: nenhum (a tabela do item 2 cita dados do INE, factuais)
 
+### Matemática A (635), 1.ª fase 2026
+
+- Enunciado: https://eduqa.pt/wp-content/uploads/2026/06/matematica_a_prova_635_enunciado.pdf; critérios: https://eduqa.pt/wp-content/uploads/2026/07/matematica_a_prova_635_cc.pdf (eduqa.pt, VD; versão única)
+- Estrutura: 12 itens obrigatórios (1, 2.1, 3, 4.1, 4.2, 5, 6, 9, 10, 12, 14, 15; 158 pontos); pool opcional: melhores 3 de 6 (2.2, 2.3, 7, 8, 11, 13; 14 pontos cada, 42); total 200
+- Incluídos: 16 itens, 216 pontos de cotação (obrigatórios 132 de 158; pool opcional completo, 42 de 42) → cobertura 174/200
+- Excluídos:
+  - 4.2 — 14 — determinar A e F exige saber, pela Figura 2, que D está sobre A e que [ABGF] é a face da base (o texto só dá «paralelepípedo retângulo [ABCDEFGH]»)
+  - 10 — 12 — escolher o afixo de $z^2$ entre os pontos A, B, C, D da Figura 5 (posições só na figura)
+- Interpretações:
+  - Fórmulas transcritas a partir da imagem das páginas (as fontes de símbolos não têm texto extraível), em LaTeX.
+  - Itens em alternativa: 5, 9 e 13 transcritos na versão AE2023 (progressão geométrica; método da bissecção; método de votação); as versões AE2018 ficam descritas em `notes` (5.(AE2018) tem a mesma chave).
+  - 3: Figura 1 não reproduzida; a equação da reta de regressão e $r^2$ impressos na figura foram transcritos. 6: a disposição da sapateira (cinco filas de dois compartimentos) foi transcrita em tabela; é coerente com o exemplo do enunciado e com os critérios (5 + 2×4 casos favoráveis).
+  - 2.1 inclui, como 2.º processo oficial, a regra de L'Hôpital (consta dos critérios específicos desta prova).
+  - 14 (parâmetros A 3/6/9/12, B 1/2): regra «A = 0 ⇒ B = 0» escrita nos critérios de B, como em 2025.
+  - 13.(AE2023): a etapa das pontuações (8 pontos, «2 + 2 + 2 + 2») desdobrada por praia.
+  - 12 (calculadora gráfica): etapas oficiais de representação gráfica mantidas; assinalado em `notes`.
+- Textos de terceiros citados: nenhum
+
+### Matemática A (635), 2.ª fase 2026
+
+- Enunciado: https://eduqa.pt/wp-content/uploads/2026/07/EX-MatA635-F2-2026_net.pdf; critérios: https://eduqa.pt/wp-content/uploads/2026/07/EX-MatA635-F2-2026-CC-VD_net.pdf (eduqa.pt, VD; versão única)
+- Estrutura: 12 itens obrigatórios (1, 2.1, 3, 4, 6, 7, 8.1, 8.2, 10, 11, 14, 16; 158 pontos); pool opcional: melhores 3 de 6 (2.2, 5, 9, 12, 13, 15; 14 pontos cada, 42); total 200
+- Incluídos: 15 itens, 204 pontos de cotação (obrigatórios 120 de 158; pool opcional completo, 42 de 42) → cobertura 162/200
+- Excluídos:
+  - 8.1 — 12 — produtos escalares entre vetores do cubo; dependem da disposição dos vértices na Figura 1
+  - 8.2 — 14 — volume do cubo: a resolução oficial usa o facto de B ser a projeção de A no plano BCF, visível só na Figura 1
+  - 11 — 12 — escolher o afixo de $iz$ entre os pontos A, B, C, D da Figura 3
+- Interpretações:
+  - Itens em alternativa: 3, 7 e 13 transcritos na versão AE2023 (distribuição normal; Newton-Raphson; geometria do triângulo); AE2018 descritos em `notes`.
+  - 9: Figura 2 não reproduzida; vértices do retângulo $[ABCD]$ consecutivos, por convenção (critérios: declive de AD igual a −2).
+  - 10 (parâmetros A/B): regra «A = 0 ⇒ B = 0» escrita nos critérios de B.
+  - 14 (calculadora gráfica): etapas oficiais de representação gráfica mantidas.
+- Textos de terceiros citados: nenhum (a tabela do item 4 cita dados do INE)
+
 ### Biologia e Geologia (702), 1.ª fase 2025
 
 - Enunciado: https://iave.pt/wp-content/uploads/2025/06/EX-BG702-F1-2025-V1_net.pdf (archive 20250717152131); critérios: https://iave.pt/wp-content/uploads/2025/07/EX-BG702-F1-2025-CC-VD_net_2.pdf (archive 20250731181436, VD)
@@ -381,6 +559,7 @@ Written in Portuguese, as the papers are. Item numbers are as printed in version
 ### Biologia e Geologia (702), 1.ª fase 2026
 
 - Enunciado: https://iave.pt/wp-content/uploads/2026/06/EX-BG702-F1-2026-V1_net-1.pdf (archive 20260720193433); critérios: https://iave.pt/wp-content/uploads/2026/06/EX-BG702-F1-2026-CC-VT_net.pdf (archive 20260720184338, VT — só existe a versão de trabalho no arquivo)
+- Critérios na versão definitiva (VD), obtidos em eduqa.pt: https://eduqa.pt/wp-content/uploads/2026/07/biologia_geologia_prova702_cc.pdf. Texto idêntico ao da VT (só sem a marca «VERSÃO DE TRABALHO»; mesmo número de imagens e de desenhos por página), pelo que nenhuma chave ou rubrica mudou; só o campo `source` dos itens passou a citar a VD. Enunciado também publicado em https://eduqa.pt/wp-content/uploads/2026/06/biologia_geologia_prova702_enunciado.pdf (texto idêntico ao do arquivo).
 - Estrutura: 20 itens obrigatórios (168 pontos); pool opcional: melhores 4 de 8 (8 pontos cada; I-4, I-5, I-11, I-13, I-14, II-1, III-1, III-3); total 200
 - Incluídos: 21 itens, 175 pontos de cotação (obrigatórios 16 itens = 135; pool opcional 5 itens = 40, dos quais contam 32)
 - Excluídos:
@@ -392,12 +571,28 @@ Written in Portuguese, as the papers are. Item numbers are as printed in version
   - I-20 — 9 — resposta assenta nos resultados dos Gráficos I e II (PCNA)
   - III-1 (opcional) — 8 — afirmações sobre as Figuras 4A (esquema) e 4B (gráfico)
 - Interpretações:
-  - Critérios só disponíveis como versão de trabalho (VT).
+  - Itens construídos com a versão de trabalho (VT); confirmados com a VD (sem alterações).
   - I-6 incluído sem a Figura 2A (as falhas normais decorrem do regime distensivo descrito); I-9 incluído sem a Figura 2C (os dois elementos são fundamentáveis com o Texto 1) — a rever.
   - II-1 incluído sem a Figura 3 (microfotografias): as afirmações avaliam-se pelo procedimento.
   - Itens de seleção (três afirmações corretas, ordenação, associação) classificados de forma dicotómica → `exact`, com uma frase acrescentada sobre o formato da linha «Resposta:». Completamentos (I-8, I-10) classificados por número de opções corretas → `rubric` em escada (4/6/8).
   - Itens de construção: escada cumulativa dos níveis oficiais por número de elementos e rigor científico; critério 1 inclui os elementos A/B/C oficiais e a nota dos critérios gerais sobre rigor científico.
 - Textos de terceiros citados: nenhum excerto literal; os textos do enunciado são do IAVE «baseado em» artigos científicos (Khrepy et al. 2021; Bosworth 2015; Pensa et al. 2025; Bergman et al. 2013; Mos et al. 2024; Brunelli et al. 2011; Hoque et al. 2024). A Figura 3 (imagem cedida por A. C. Figueiredo, CE3C, FCUL) não é reproduzida.
+
+### Biologia e Geologia (702), 2.ª fase 2026
+
+- Enunciado: https://eduqa.pt/wp-content/uploads/2026/07/EX-BG702-F2-2026-V1_NET.pdf; critérios: https://eduqa.pt/wp-content/uploads/2026/07/EX-BG702-F2-2026-CC_VD_NET.pdf (eduqa.pt, VD)
+- Estrutura: 20 itens obrigatórios (168 pontos: I-2 a I-10, I-12 a I-17, I-21, II-2, II-3, III-3, III-4); pool opcional: melhores 4 de 8 (8 pontos cada; I-1, I-11, I-18, I-19, I-20, II-1, III-1, III-2); total 200
+- Incluídos: 24 itens, 196 pontos de cotação (obrigatórios 17 itens = 140; pool opcional 7 itens = 56, dos quais contam 32) → cobertura 172/200
+- Excluídos:
+  - I-3 — 8 — opções são esquemas (imagens) do movimento numa falha
+  - I-11 (opcional) — 8 — distinção entre as duas fases de enchimento representadas na Figura 2
+  - I-21 — 12 — justificação com os resultados do gráfico de barras da Figura 3B
+  - II-2 — 8 — leitura das temperaturas do Gráfico I
+- Interpretações:
+  - I-1 e I-9 (selecionar três afirmações): Figuras 1 e 2 não reproduzidas (legendas transcritas); as chaves oficiais (II, III, V; I, II, V) verificam-se com os textos e conhecimentos gerais — a rever.
+  - I-18 e II-1: procedimento da Figura 3A e dispositivo da Figura 4 descritos a partir das inscrições das figuras; Tabela 1 transcrita.
+  - Itens de seleção dicotómicos → `exact` com frase de formato; completamentos I-2, I-10 → `rubric` 4/6/8; construção → escada 3/5/7/9 (dois elementos) ou 3/4/6/7/9 (III-4, três elementos).
+- Textos de terceiros citados: nenhum excerto literal; textos do IAVE «baseado em» fontes (Matos et al. 2013; Feitoza et al. 2024; Santos 2020; Oliveira et al. 2013; projeto LIFE Charcos 2016; Salvador et al. 2011, 2016; Cruz et al. 2011; López-Núñez et al. 2021; Zhang et al. 2025; earthlearningidea.com; geohubliverpool.org.uk)
 
 ### Geografia A (719), 1.ª fase 2025
 
@@ -426,6 +621,43 @@ Written in Portuguese, as the papers are. Item numbers are as printed in version
   - 4.2, 4.3 → legenda da Figura 3, adaptada de J. Lourenço Marques (coord.), Planear a Cidade-região do Futuro, Imprensa da Universidade de Coimbra, 2024
   - (textos institucionais: APA, IPMA, Estratégia Comum de Desenvolvimento Transfronteiriço — não assinalados como terceiros)
 
+### Geografia A (719), 1.ª fase 2026
+
+- Enunciado: https://eduqa.pt/wp-content/uploads/2026/06/geografia_prova_719_enunciado.pdf; critérios: https://eduqa.pt/wp-content/uploads/2026/07/geografia_prova_719_cc.pdf (eduqa.pt, VD)
+- Estrutura: 20 itens obrigatórios (168 pontos; 6 e 9 a 12 pontos, os restantes a 8); pool opcional: melhores 4 de 6 (8 pontos cada; 2.3, 4.3, 7.3, 10.3, 11, 12.1); total 200
+- Incluídos: 15 itens, 128 pontos de cotação (obrigatórios 12 itens = 104; pool opcional 3 itens = 24, todos contam) → cobertura 128/200
+- Excluídos:
+  - 1.1, 1.2, 1.3 — 3 × 8 — leitura dos gráficos das Figuras 1A e 1B (sem valores rotulados)
+  - 3.1 — 8 — mapa de fluxos da Figura 3
+  - 4.1 — 8 e 4.3 (opcional) — 8 — produção por bacia na Figura 4 (caixas ligadas às bacias só pela posição no mapa; curvas mensais)
+  - 7.2 — 8 e 7.3 (opcional) — 8 — mapa de pontos da área de vinha (Figura 5)
+  - 10.1 — 8 — orientação do vale no mapa da Figura 7
+  - 12.1 (opcional) — 8 e 12.3 — 8 — mapa da rede RTE-T (Figura 9)
+- Interpretações:
+  - 2.1, 2.2, 2.3, 4.2, 10.2, 10.3 e 11: figuras não reproduzidas; o item avalia conhecimento ou os dados necessários estão no texto (10.2: altitudes de 740 m e 1040 m) — 2.1 a rever.
+  - 1.4, 3.2, 5, 8, 12.2 → escada 2/5/8; 6 e 9 (posicionamento com dois argumentos) → parâmetro A 3/6/8/10 + B 1/2, com «A = 0 ⇒ B = 0».
+- Textos de terceiros citados:
+  - 7.1 → J. B. Duarte et al., «A Vinha e o Vinho em Portugal», 2022 (acibev.pt; texto adaptado)
+
+### Geografia A (719), 2.ª fase 2026
+
+- Enunciado: https://eduqa.pt/wp-content/uploads/2026/07/EX-GeoA719-F2-2026-V1_net2.pdf; critérios: https://eduqa.pt/wp-content/uploads/2026/07/EX-GeoA719-F2-2026-CC-VD_net.pdf (eduqa.pt, VD)
+- Estrutura: 20 itens obrigatórios (168 pontos; 7.2 e 9.3 a 12 pontos, os restantes a 8); pool opcional: melhores 4 de 6 (8 pontos cada; 1.1, 1.4, 2.2, 5.2, 5.3, 8.2); total 200
+- Incluídos: 15 itens, 128 pontos de cotação (obrigatórios 10 itens = 88; pool opcional 5 itens = 40, dos quais contam 32) → cobertura 120/200
+- Excluídos:
+  - 1.3 — 8 — completamento que depende da produção/consumo da Figura 1B
+  - 2.1, 2.3 e 2.2 (opcional) — 3 × 8 — carta meteorológica (Figura 2)
+  - 4.1, 4.2 — 2 × 8 — mapa de radiação solar (Figura 3)
+  - 7.1 — 8 — mapa da rede elétrica (Figura 5)
+  - 8.1 e 8.3 — 2 × 8 — fotografias do litoral e mapa de captações (Figura 6)
+  - 9.1, 9.2 — 2 × 8 — gráfico de barras do ISF sem valores rotulados (Figura 7)
+- Interpretações:
+  - 1.1, 4.3, 5.1, 5.2, 5.3 e 8.2: figuras não reproduzidas (legendas transcritas); as chaves decorrem de conhecimento geográfico (localização dos arrozais, longitude de Coimbra, Setúbal, litoral de Albufeira) — a rever.
+  - 1.5, 3, 6 → escada 2/5/8; 7.2 e 9.3 (selecionar objetivo/estratégia e duas medidas) → parâmetro A 3/6/8/10 + B 1/2, com «A = 0 ⇒ B = 0».
+- Textos de terceiros citados:
+  - 3 → Documento II, texto adaptado de hoteisruraisdeportugal.com
+  - (textos institucionais: COTArroz — www.cotarroz.pt — não assinalados como terceiros)
+
 ### Física e Química A (715), 1.ª fase 2025
 
 - Enunciado: https://iave.pt/wp-content/uploads/2025/06/EX-FQA715-F1-2025-V1_net.pdf (archive 20250717152131); critérios: https://iave.pt/wp-content/uploads/2025/07/EX-FQA715-F1-2025-CC-VD_net.pdf (archive 20250731181842, VD)
@@ -449,9 +681,50 @@ Written in Portuguese, as the papers are. Item numbers are as printed in version
   - 9.1 (associação, dicotómico) → `exact` com frase de formato acrescentada.
 - Textos de terceiros citados: nenhum.
 
+### Física e Química A (715), 1.ª fase 2026
+
+- Enunciado: https://eduqa.pt/wp-content/uploads/2026/06/fisica_e_quimica_prova_715_enunciado.pdf; critérios: https://eduqa.pt/wp-content/uploads/2026/07/fisica_e_quimica_prova_715_cc.pdf (eduqa.pt, VD)
+- Estrutura: 15 itens obrigatórios (160 pontos); pool opcional: melhores 4 de 8 (10 pontos cada; 1.2, 1.4, 2.1, 2.2, 6.1, 6.2, 7.3, 8.2); total 200
+- Incluídos: 17 itens, 180 pontos de cotação (obrigatórios 12 itens = 130; pool opcional 5 itens = 50, dos quais contam 40) → cobertura 170/200
+- Excluídos:
+  - 1.1 — 10 — tipo de espectro, visível só na Figura 1
+  - 5.2 — 10 — leitura do visor do medidor de pH (Figura 4)
+  - 6.2 (opcional) — 10 — opções são esboços de gráficos (imagens)
+  - 7.3 (opcional) — 10 — opções são esquemas de linhas de campo (imagens)
+  - 8.2 (opcional) — 10 — opções são diagramas de forças (imagens)
+  - 8.4 — 10 — duas das quatro lacunas dependem da inclinação relativa dos planos, visível só na Figura 7
+- Interpretações:
+  - Tabela de constantes e formulário transcritos (com $K_w = 1{,}0 \times 10^{-14}$ desta prova) nos itens de cálculo; massas atómicas usadas, da tabela periódica do enunciado, indicadas (H 1,01; N 14,01; O 16,00; Pb 207,2).
+  - 1.2: Figura 2 (gráfico circular) com os quatro valores rotulados, transcritos. 8.1: tabela de dados transcrita; esquema da Figura 6 descrito entre parênteses retos.
+  - Itens de cálculo por etapas (critérios gerais de erros de tipo 1 e 2 citados no critério 1); textos estruturados (2.4, 8.3) e 8.1 em escada com os descritores oficiais.
+- Textos de terceiros citados:
+  - 2.1–2.4 → Nuno Maulide, Como se Transforma Ar em Pão (Planeta, 2021) — protegido
+  - 4.1, 4.2 → citação de Galopim de Carvalho (ciclo Vamos falar de Geologia)
+  - 6.1 → Adriano Cerqueira, Eureka (Saída de Emergência, 2023) — protegido
+  - 7.1, 7.2 → Rómulo de Carvalho, A Física no Dia a Dia (Relógio D'Água, 2007) — protegido
+  - 8.1, 8.3, 8.5 → citação de Jorge Dias de Deus, Galileu e a Parábola
+
+### Física e Química A (715), 2.ª fase 2026
+
+- Enunciado: https://eduqa.pt/wp-content/uploads/2026/07/EX-FQA715-F2-2026-V1_net.pdf; critérios: https://eduqa.pt/wp-content/uploads/2026/08/EX-FQA715-F2-2026-CC-VD_net.pdf (eduqa.pt, VD)
+- Estrutura: 15 itens obrigatórios (160 pontos); pool opcional: melhores 4 de 8 (10 pontos cada; 1.2.2, 1.2.3, 4.2.2, 5.1, 5.2, 6.3, 7.1, 7.3); total 200
+- Incluídos: 19 itens, 198 pontos de cotação (obrigatórios 13 itens = 138; pool opcional 6 itens = 60, dos quais contam 40) → cobertura 178/200
+- Excluídos:
+  - 4.2.2 (opcional) — 10 — associação às etapas A, B, C, representadas só por modelos moleculares (Figura 1)
+  - 6.3 (opcional) — 10 — opções são esboços de gráficos (imagens)
+  - 8.1 — 10 — força eletromotriz lida na curva característica da pilha (Figura 6)
+  - 8.2 — 12 — exige o esquema do circuito (Figura 5) e a curva característica (Figura 6)
+- Interpretações:
+  - 5.2: os critérios aceitam duas chaves («(D) ou (B)»); classificado com `exact` (D; aceitável B) e frase de formato.
+  - 6.1: Figura 2 não reproduzida; a disposição (X no cruzamento das trajetórias; segmento de 1500 m entre as proas) decorre do texto e foi explicitada entre parênteses retos; os valores intermédios dos critérios (187 s; $3{,}15\times10^{-2}\ \mathrm{m\,s^{-2}}$) confirmam-na.
+  - 7.1, 7.3: figuras não reproduzidas; o texto basta. Massas atómicas usadas indicadas (H, C, N, O, Al, Cl, Ga).
+- Textos de terceiros citados:
+  - 1.1–1.2.4 → J. P. Leal, «Tabela Periódica dos Elementos», Revista de Ciência Elementar (2015) — texto adaptado
+
 ### História da Cultura e das Artes (724), 1.ª fase 2026
 
 - Enunciado: https://iave.pt/wp-content/uploads/2026/06/EX-HCA724-F1-2026_net.pdf (archive 20260721230435); critérios: https://iave.pt/wp-content/uploads/2026/06/EX-HCA724-F1-2026-CC-VT_net.pdf (archive 20260721223608, VT)
+- Critérios na versão definitiva (VD), obtidos em eduqa.pt: https://eduqa.pt/wp-content/uploads/2026/07/historia_da_cultura_e_das_artes_prova_724_cc.pdf. Texto idêntico ao da VT (só sem a marca «VERSÃO DE TRABALHO»; mesmo número de imagens e de desenhos por página), pelo que nenhuma chave ou rubrica mudou; só o campo `source` dos itens passou a citar a VD. Enunciado também publicado em https://eduqa.pt/wp-content/uploads/2026/06/historia_da_cultura_e_das_artes_prova_724_enunciado.pdf (texto idêntico ao do arquivo).
 - Estrutura: 11 itens obrigatórios = 164 (I 1.1, II 1.1, II 1.2, III 1.1, III 2.1, IV 1.1, IV 1.2, IV 3.1, IV 4.1 a 14; III 3.1 a 20; IV 2.1 a 18); pool opcional: melhores 2 de 4 (I 1.2, III 1.2, III 1.3, IV 4.2; 18 cada) = 36; total 200
 - Incluídos: 8 itens, 120 pontos de cotação (obrigatórios 84: I 1.1, II 1.1, III 1.1, IV 1.1, IV 3.1, IV 4.1; pool opcional 36: III 1.2, IV 4.2 — exatamente os 2 que contam) → cobertura 120/200
 - Excluídos (pedem análise visual de obras reproduzidas como imagem):
@@ -467,10 +740,32 @@ Written in Portuguese, as the papers are. Item numbers are as printed in version
   - III 1.2 incluído porque o enunciado permite fundamentar só com o Texto A (que sustenta ≥2 tópicos oficiais); os tópicos oficiais baseados nas figuras foram mantidos nos aspetos de referência.
   - IV 3.1 (completamento classificado por níveis: 2/3/4 certas = 5/9/14) → rubric com escada cumulativa; tabela de opções linearizada.
   - Itens de construção: parâmetros A (15) e B (3) em escadas; regra geral «sem nível 1 em A → 0 em B» incluída no texto do critério B; outros critérios gerais citados no critério 1.
-  - Critérios são a versão de trabalho (VT).
+  - Itens construídos com a versão de trabalho (VT); confirmados com a VD (sem alterações).
 - Textos de terceiros citados:
   - I 1.1 → Hinos Homéricos, trad. Tatiana Faia et al. (Imprensa da Universidade de Lisboa, 2018)
   - III 1.1, III 1.2 → Luís Brites Pereira, Portugal e a Globalização: um Destino Histórico? (FEUNL, 2007)
   - IV 1.1 → Arnold Hauser, História Social da Arte e da Cultura, vol. 5 (Vega, 1989)
   - IV 4.1, IV 4.2 → Manuel Castells, The Rise of the Network Society (Wiley-Blackwell, 2010; traduzido e adaptado pelo IAVE)
   - (Excluído III 3.1 cita José Saramago, Memorial do Convento — não incluído)
+
+### História da Cultura e das Artes (724), 2.ª fase 2026
+
+- Enunciado: https://eduqa.pt/wp-content/uploads/2026/07/EX-HCA724-F2-2026_NET.pdf; critérios: https://eduqa.pt/wp-content/uploads/2026/07/EX-HCA724-F2-2026-CC-VD_net.pdf (eduqa.pt, VD; versão única)
+- Estrutura: 11 itens obrigatórios = 164 (I 1.1, I 1.2, II 1.2, III 1.1, III 1.2, III 3.1, IV 1.1, IV 3.1, IV 4.1 a 14; II 2.1 a 18; IV 2.1 a 20); pool opcional: melhores 2 de 4 (II 1.1, III 2.1, III 3.2, IV 3.2; 18 cada) = 36; total 200
+- Incluídos: 10 itens, 154 pontos de cotação (obrigatórios 118 de 164; pool opcional 2 de 4, ambos contam) → cobertura 154/200
+- Excluídos (pedem análise visual de obras reproduzidas como imagem):
+  - II 1.1 (opcional) — 18 — características formais do interior da Capela Palatina
+  - II 2.1 — 18 — diferenças formais entre duas esculturas da Virgem com o Menino
+  - III 1.1 — 14 — completamento sobre a Ermida de N.ª Sr.ª da Conceição: a lacuna (d) (ordem das colunas) só se vê na Figura 2
+  - III 3.2 (opcional) — 18 — características formais de A Morte de Sócrates
+  - IV 1.1 — 14 — afirmações sobre o tratamento formal de três pinturas (contorno/mancha, vórtice)
+- Interpretações:
+  - Regra de 2026 F1 mantida: incluir itens cuja resposta decorre dos textos, das legendas e de conhecimento histórico.
+  - III 2.1 (opcional) e IV 3.2 (opcional): incluídos porque o Texto B / Texto C sustenta, sozinho, pelo menos dois tópicos oficiais (em IV 3.2 todos os tópicos têm alternativa «OU Texto C»); os tópicos visuais ficam nos aspetos de referência — a rever.
+  - IV 2.1 (20): incluído; a legenda da Figura 1 (óleo, areia, cola, espelho, vidro e papel sobre tela) sustenta os tópicos técnicos «técnica mista» e «materiais diversos», e os Textos A e B os de contexto, pelo que o nível máximo é atingível — a rever.
+  - Parâmetros A (4/8/11/15; IV 2.1: 3/6/10/14/17) e B (2/3) em escadas, com «A = 0 ⇒ B = 0»; completamento IV 4.1 em escada 5/9/14.
+- Textos de terceiros citados:
+  - III 1.2 → Paulo Pereira, Arquitetura Portuguesa – História Essencial (Temas e Debates, 2022) — protegido
+  - III 2.1 → Heinz Duchhardt, La Época del Absolutismo (Alianza, 1992; tradução do IAVE) — protegido
+  - IV 2.1 → carta de Amadeo de Souza-Cardoso (1910-1911; domínio público) e Raquel Henriques da Silva, História da Arte Portuguesa, vol. III (Círculo de Leitores, 1995) — protegido
+  - IV 3.1, IV 3.2 → Umberto Boccioni, Manifesto Técnico da Escultura Futurista (1912; domínio público; tradução do IAVE)
