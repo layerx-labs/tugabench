@@ -163,6 +163,13 @@ export const en = {
     ranking: "Ranking",
     byCategoryNote:
       "Score per category (0–100). Stronger purple is higher. Hover a cell for its 95% CI.",
+    examGrades: "Grade per exam paper",
+    examGradesNote:
+      "Projected grade out of 200, computed as IAVE does: every compulsory item plus the best optional ones, with the official points per item. Items that need a figure are left out, so the grade is scaled to the points we can ask (the “Points asked” column).",
+    examPaper: "Paper",
+    examCoverage: "Points asked",
+    examMean: "Average",
+    examPhase: { F1: "1st phase", F2: "2nd phase", EE: "special season" } as Record<string, string>,
     explorer: "Question explorer",
     explorerNote: (testCount: number) =>
       `Public dev-split items with every model's answer and grading.${testCount > 0 ? ` ${testCount} held-out test items are scored but not shown.` : ""}`,

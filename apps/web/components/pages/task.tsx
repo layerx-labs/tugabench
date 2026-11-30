@@ -28,6 +28,22 @@ function heat(score: number): string {
   return `color-mix(in oklab, var(--accent) ${Math.round(score * 40)}%, var(--surface))`;
 }
 
+/** Exam code → dataset category id, for the paper's subject label. */
+const EXAM_CATEGORY: Record<string, string> = {
+  "639": "portugues",
+  "714": "filosofia",
+  "623": "historia-a",
+  "712": "economia-a",
+  "635": "matematica-a",
+  "702": "biologia-geologia",
+  "715": "fisica-quimica-a",
+  "719": "geografia-a",
+  "724": "historia-cultura-artes",
+};
+
+/** Per-paper exam grades live in `extra` too, but on a 0–200 scale; they get their own table. */
+const isExamExtra = (k: string) => k.startsWith("exam");
+
 function extraLabel(locale: Locale, key: string): string {
   const e = (getMessages(locale).extras as Record<string, { short: string } | undefined>)[key];
   return e?.short ?? key.charAt(0).toUpperCase() + key.slice(1);
@@ -49,7 +65,16 @@ export function TaskPage({ locale, task }: { locale: Locale; task: string }) {
   const questions = getQuestions(task);
   const devItems = items.filter((i) => i.split === "dev");
   const testCount = items.length - devItems.length;
-  const extraKeys = [...new Set(rows.flatMap((r) => Object.keys(r.tasks[task]?.extra ?? {})))];
+  const allExtra = [...new Set(rows.flatMap((r) => Object.keys(r.tasks[task]?.extra ?? {})))];
+  const extraKeys = allExtra.filter((k) => !isExamExtra(k));
+  const examKeys = allExtra
+    .filter((k) => k.startsWith("exam:"))
+    .map((k) => k.slice("exam:".length))
+    .sort((a, b) => {
+      const [ca = "", ya = "", pa = ""] = a.split("-");
+      const [cb = "", yb = "", pb = ""] = b.split("-");
+      return Number(yb) - Number(ya) || ca.localeCompare(cb) || pa.localeCompare(pb);
+    });
 
   return (
     <>
@@ -209,6 +234,81 @@ export function TaskPage({ locale, task }: { locale: Locale; task: string }) {
                     })}
                   </tr>
                 ))}
+              </tbody>
+            </table>
+          </div>
+        </Section>
+      ) : null}
+
+      {examKeys.length > 0 ? (
+        <Section title={t.task.examGrades} description={t.task.examGradesNote}>
+          <div className="overflow-x-auto rounded-lg border border-line bg-surface">
+            <table className="w-full text-sm">
+              <thead className="border-b border-line bg-surface-2 text-left text-xs text-muted">
+                <tr>
+                  <th scope="col" className="px-3 py-2 font-medium">
+                    {t.task.examPaper}
+                  </th>
+                  <th scope="col" className="px-3 py-2 text-right font-medium">
+                    {t.task.examCoverage}
+                  </th>
+                  {rows.map((r) => (
+                    <th key={r.id} scope="col" className="px-3 py-2 text-right font-medium">
+                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                        <ModelDot color={seriesColor(r.colorSlot)} />
+                        {r.displayName}
+                      </span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {examKeys.map((key) => {
+                  const [code = "", year = "", phase = ""] = key.split("-");
+                  const coverage = rows
+                    .map((r) => r.tasks[task]?.extra[`examCoverage:${key}`])
+                    .find((x) => x !== undefined);
+                  return (
+                    <tr key={key} className="border-b border-line last:border-0">
+                      <th
+                        scope="row"
+                        className="px-3 py-1.5 text-left font-normal whitespace-nowrap"
+                      >
+                        {categoryLabel(EXAM_CATEGORY[code] ?? code, locale)} ({code}),{" "}
+                        {t.task.examPhase[phase] ?? phase} {year}
+                      </th>
+                      <td className="px-3 py-1.5 text-right tabular-nums text-muted">
+                        {coverage === undefined ? "–" : `${Math.round(coverage)}/200`}
+                      </td>
+                      {rows.map((r) => {
+                        const g = r.tasks[task]?.extra[`exam:${key}`];
+                        return (
+                          <td
+                            key={r.id}
+                            className="px-3 py-1.5 text-right tabular-nums"
+                            style={g === undefined ? undefined : { background: heat(g / 200) }}
+                          >
+                            {g === undefined ? "–" : Math.round(g)}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+                <tr className="border-t border-line-strong font-medium">
+                  <th scope="row" className="px-3 py-1.5 text-left">
+                    {t.task.examMean}
+                  </th>
+                  <td />
+                  {rows.map((r) => {
+                    const g = r.tasks[task]?.extra.examGradeMean;
+                    return (
+                      <td key={r.id} className="px-3 py-1.5 text-right tabular-nums">
+                        {g === undefined ? "–" : Math.round(g)}
+                      </td>
+                    );
+                  })}
+                </tr>
               </tbody>
             </table>
           </div>

@@ -162,6 +162,13 @@ export const pt: Messages = {
     ranking: "Classificação",
     byCategoryNote:
       "Pontuação por categoria (0–100). Quanto mais intenso o roxo, mais alta. O IC 95% de cada célula aparece ao passar o cursor.",
+    examGrades: "Nota por prova",
+    examGradesNote:
+      "Nota projetada em 200 pontos, calculada como o IAVE faz: todos os itens obrigatórios mais os melhores opcionais, com a cotação oficial de cada item. Os itens que dependem de uma figura ficam de fora, por isso a nota é ajustada aos pontos que conseguimos pedir (coluna “Pontos pedidos”).",
+    examPaper: "Prova",
+    examCoverage: "Pontos pedidos",
+    examMean: "Média",
+    examPhase: { F1: "1.ª fase", F2: "2.ª fase", EE: "época especial" },
     explorer: "Explorador de perguntas",
     explorerNote: (testCount) =>
       `Itens públicos do subconjunto dev, com a resposta e a avaliação de cada modelo.${testCount > 0 ? ` Há ${testCount} itens de teste reservados que são pontuados mas não são mostrados.` : ""}`,
