@@ -56,6 +56,24 @@ function layerxLinks(locale: Locale) {
   ];
 }
 
+/**
+ * LayerX products, as the layerx.xyz footer lists them (same order and targets). Products are
+ * separate apps, so they open in a new tab.
+ */
+function productLinks(locale: Locale) {
+  return [
+    { key: "ai-gateway", href: `${LAYERX_URL}/ai-gateway`, label: "AI Gateway" },
+    { key: "ardaven", href: `${LAYERX_URL}/ardaven`, label: "Ardaven" },
+    { key: "taikai", href: "https://taikai.network", label: "TAIKAI" },
+    { key: "garden", href: "https://garden.taikai.network", label: "The Garden" },
+    {
+      key: "ai-readiness",
+      href: `${LAYERX_URL}${locale === "pt" ? "/pt" : ""}/ai-mirror`,
+      label: getMessages(locale).footer.aiReadiness,
+    },
+  ];
+}
+
 const SOCIAL: { platform: SocialPlatform; href: string }[] = [
   { platform: "x", href: "https://x.com/LayerXlab" },
   { platform: "linkedin", href: "https://www.linkedin.com/company/layerxlab" },
@@ -106,6 +124,23 @@ export function SiteFooter({ locale, version }: { locale: Locale; version: strin
                   {t.footer.source}
                 </TrackedLink>
               </li>
+            </ul>
+          </nav>
+          <nav className="lx-footer-col" aria-label={t.footer.products}>
+            <span>{t.footer.products}</span>
+            <ul>
+              {productLinks(locale).map((l) => (
+                <li key={l.key}>
+                  <TrackedLink
+                    href={l.href}
+                    newTab
+                    event="FooterLinkClicked"
+                    props={{ item: `product:${l.key}` }}
+                  >
+                    {l.label}
+                  </TrackedLink>
+                </li>
+              ))}
             </ul>
           </nav>
           <nav className="lx-footer-col" aria-label={t.footer.layerx}>

@@ -39,6 +39,8 @@ export const pt: Messages = {
     version: "Versão do benchmark",
     benchmark: "Benchmark",
     layerx: "LayerX",
+    products: "Produtos",
+    aiReadiness: "AI readiness",
     website: "Site",
     about: "Sobre nós",
     blog: "Blog",

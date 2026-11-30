@@ -40,6 +40,8 @@ export const en = {
     version: "Benchmark version",
     benchmark: "Benchmark",
     layerx: "LayerX",
+    products: "Products",
+    aiReadiness: "AI readiness",
     website: "Website",
     about: "About us",
     blog: "Blog",
