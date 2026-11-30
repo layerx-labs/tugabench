@@ -8,6 +8,7 @@
       "!**/out",
       "!results",
       "!.cache",
+      "!.sources",
       "!datasets/**/*.jsonl",
       "!**/next-env.d.ts"
     ]

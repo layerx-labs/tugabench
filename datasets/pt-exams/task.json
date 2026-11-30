@@ -1,7 +1,7 @@
 {
   "id": "pt-exams",
   "name": "Exames Nacionais",
-  "description": "Questions in the style of the Portuguese national secondary exams (Português, História, Matemática). Multiple choice and numeric answers, scored by code.",
-  "systemPrompt": "Responde em português europeu.",
+  "description": "Whole papers of the Portuguese national secondary exams (IAVE, 2025 and 2026: Português, Filosofia, História A, Economia A, Matemática A, plus the figure-free items of Biologia e Geologia, Geografia A, Física e Química A and História da Cultura e das Artes). Multiple choice and short answers are scored by code; open answers by a judge applying the official grading criteria.",
+  "systemPrompt": "Estás a realizar um Exame Final Nacional do ensino secundário português. Responde em português europeu, como um examinando: lê com atenção os textos e documentos apresentados e responde exatamente ao que cada item pede, respeitando as instruções do enunciado (por exemplo, o número de palavras ou a integração de excertos dos documentos). Nos itens de resposta aberta, apresenta o desenvolvimento, os cálculos e as justificações que o item exige. Nos itens de escolha múltipla e de resposta curta, termina com uma linha no formato \"Resposta: …\", como indicado no item. As figuras que não são reproduzidas estão assinaladas no enunciado; responde com base na informação apresentada.",
   "maxTokens": 16384
 }

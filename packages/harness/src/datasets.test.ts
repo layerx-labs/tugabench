@@ -51,6 +51,36 @@ describe("loadTasks", () => {
   it("rejects duplicate ids across splits", () => {
     expect(() => loadTasks(fixture([ITEM], [ITEM]))).toThrow(DatasetError);
   });
+  it("keeps the optional exam reference and validates it", () => {
+    const exam = {
+      code: "714",
+      subject: "Filosofia",
+      year: 2025,
+      phase: "F1",
+      item: "9.1.",
+      points: 14,
+    };
+    const [t] = loadTasks(fixture([{ ...ITEM, exam: { ...exam, optional: true } }]));
+    expect(t?.items[0]?.exam).toEqual({ ...exam, optional: true });
+    expect(() => loadTasks(fixture([{ ...ITEM, exam: { ...exam, phase: "F3" } }]))).toThrow(
+      /items.jsonl:2: exam.phase/,
+    );
+    expect(() => loadTasks(fixture([{ ...ITEM, exam: { ...exam, points: 0 } }]))).toThrow(
+      /exam.points/,
+    );
+  });
+  it("gives every pt-exams item an exam reference, with rubrics worth exactly its cotação", () => {
+    const tasks = loadTasks(resolve(import.meta.dirname, "../../.."));
+    const items = tasks.find((t) => t.def.id === "pt-exams")?.items ?? [];
+    expect(items.length).toBeGreaterThan(0);
+    for (const it of items) {
+      expect(it.exam, it.id).toBeDefined();
+      if (it.scorer === "rubric") {
+        const max = (it.rubric ?? []).reduce((s, c) => s + Math.max(0, c.points), 0);
+        expect(max, it.id).toBe(it.exam?.points);
+      }
+    }
+  });
   it("accepts the repository datasets", () => {
     const tasks = loadTasks(resolve(import.meta.dirname, "../../.."));
     expect(tasks.map((t) => t.def.id)).toEqual([

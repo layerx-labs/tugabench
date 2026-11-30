@@ -13,3 +13,6 @@ results/.raw/
 .DS_Store
 .vercel
 apps/web/AGENTS.md
+
+# raw downloads for scripts/sources generators and IAVE exams
+.sources/

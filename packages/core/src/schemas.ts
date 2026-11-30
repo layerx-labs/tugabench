@@ -20,6 +20,27 @@ export const RubricCriterion = z.object({
 });
 export type RubricCriterion = z.infer<typeof RubricCriterion>;
 
+/** Where an item sits in an official national exam paper (IAVE), so model results can be read as an exam grade. */
+export const ExamRef = z.object({
+  /** Exam code, e.g. "639" (Português) or "714" (Filosofia). */
+  code: z.string().regex(/^\d{3}$/),
+  /** Subject name as printed on the paper, e.g. "Português". */
+  subject: z.string().min(1),
+  year: z.number().int().min(2000),
+  /** 1.ª fase, 2.ª fase or época especial. */
+  phase: z.enum(["F1", "F2", "EE"]),
+  /** Item number as printed on the paper (version 1), e.g. "5.2.". */
+  item: z.string().min(1),
+  /** Official cotação of the item, in points out of 200 for the whole paper. */
+  points: z.number().int().positive(),
+  /**
+   * True when the item is in the paper's optional pool: of those items only the best N
+   * answers count towards the exam grade (N is printed in the paper's cotações).
+   */
+  optional: z.boolean().optional(),
+});
+export type ExamRef = z.infer<typeof ExamRef>;
+
 export const DatasetItem = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/),
@@ -42,6 +63,8 @@ export const DatasetItem = z
     /** Only `reviewed` items count towards official scores. */
     status: z.enum(["draft", "reviewed"]),
     notes: z.string().optional(),
+    /** Set on items transcribed from an official exam paper (task `pt-exams`). */
+    exam: ExamRef.optional(),
   })
   .superRefine((item, ctx) => {
     const need = (cond: boolean, message: string) => {
