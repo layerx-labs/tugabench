@@ -72,7 +72,8 @@ function latestPerModelVersion(runs: RunResult[]): RunResult[] {
 let cache: Loaded | undefined;
 
 export function loadRuns(): Loaded {
-  if (cache) return cache;
+  // In `next dev`, re-read results/ on every request so new runs show up without a restart.
+  if (cache && process.env.NODE_ENV === "production") return cache;
   const warnings: string[] = [];
   let runs = parseDir(RESULTS_DIR, warnings);
   let usingFixtures = false;

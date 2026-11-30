@@ -13,7 +13,7 @@ organisation now and is built to be open-sourced later without rewriting history
 | Stack        | TypeScript, Node 24, npm workspaces, Biome, Vitest                                               |
 | Harness      | Own small harness (`packages/harness`), CLI `tugabench`                                          |
 | Model access | Any OpenAI-compatible endpoint. Internally the LayerX AI Gateway; OpenRouter works for outsiders |
-| Site         | Next.js static export served by Caddy on Railway, reads only committed results JSON            |
+| Site         | Next.js static export served by Caddy on Railway, reads only committed results JSON              |
 | v1 tasks     | `pt-knowledge`, `pt-language`, `pt-civic`, `pt-exams`                                            |
 | v2           | `pt-support` (tau-bench style agent conversations), speech (optional)                            |
 
