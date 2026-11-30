@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
+import { useAnalytics } from "@/lib/analytics";
 import { HTML_LANG, LOCALES, type Locale, localePath, stripLocale } from "@/lib/i18n";
 
 /**
@@ -19,8 +20,12 @@ export function LanguageSwitcher({
   names: Record<Locale, string>;
 }) {
   const path = stripLocale(usePathname() ?? "/");
+  const track = useAnalytics();
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
     const a = e.currentTarget;
+    track("LanguageSwitched", {
+      props: { from: locale, to: LOCALES.find((l) => l !== locale) ?? "" },
+    });
     a.href = `${a.pathname}${window.location.search}${window.location.hash}`;
   };
   return (

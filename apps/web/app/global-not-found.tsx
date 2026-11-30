@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteDocument } from "@/components/site-document";
+import { Track404 } from "@/components/tracking";
 import { getMessages, localePath } from "@/lib/i18n";
 import { rootMetadata } from "@/lib/metadata";
 import "./globals.css";
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <SiteDocument locale="pt" showLanguageSwitcher={false}>
+      <Track404 />
       <div className="py-16 text-center">
         <h1 className="text-2xl font-semibold">{pt.notFound.title}</h1>
         <p className="mt-2 text-muted">

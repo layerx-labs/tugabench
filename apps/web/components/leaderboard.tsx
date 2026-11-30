@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { type ReactNode, useMemo, useState } from "react";
+import { ModelLink } from "@/components/tracking";
 import { useAnalytics } from "@/lib/analytics";
 import { fmt, seriesColor } from "@/lib/format";
 import { getMessages, type Locale, localePath } from "@/lib/i18n";
@@ -224,12 +224,14 @@ export function Leaderboard({ locale, versions }: { locale: Locale; versions: Ve
                   <td className="px-3 py-2">
                     <div className="flex items-center gap-2">
                       <ModelDot color={seriesColor(r.colorSlot)} />
-                      <Link
+                      <ModelLink
+                        model={r.id}
+                        from="leaderboard"
                         href={localePath(locale, `/models/${r.slug}/`)}
                         className="font-medium hover:underline"
                       >
                         {r.displayName}
-                      </Link>
+                      </ModelLink>
                       {r.openWeights ? <OpenWeightsBadge locale={locale} /> : null}
                     </div>
                     <div className="pl-[18px] text-xs text-muted">{r.provider}</div>

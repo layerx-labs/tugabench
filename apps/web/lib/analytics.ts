@@ -4,8 +4,8 @@ import { usePlausible } from "next-plausible";
 
 /**
  * Typed custom events for Plausible (self-hosted, same setup as the other LayerX sites).
- * Prop values must be strings. Page views, outbound links and file downloads are tracked
- * automatically by the script.
+ * Prop values must be strings. Page views (with `locale` and `version` properties), outbound
+ * links and file downloads are tracked automatically by the script.
  *
  *   const track = useAnalytics();
  *   track("CompareModels", { props: { models: "a,b" } });
@@ -23,6 +23,12 @@ export type PlausibleEvents = {
   /** Question explorer filtered by category, or searched (the query text is not sent). */
   QuestionsFiltered: { task: string; category: string };
   QuestionsSearched: { task: string };
+  /** PT | EN switcher used. */
+  LanguageSwitched: { from: string; to: string };
+  /** A model page opened from a list; `from` is where the link was. */
+  ModelOpened: { model: string; from: string };
+  /** Page not found; Plausible's recommended name for 404 tracking. */
+  "404": { path: string };
 };
 
 export function useAnalytics() {

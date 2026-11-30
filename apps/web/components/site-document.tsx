@@ -13,8 +13,8 @@ const PLAUSIBLE_TRACK_LOCALHOST = process.env.NEXT_PUBLIC_PLAUSIBLE_TRACK_LOCALH
 const plausibleSrc = PLAUSIBLE_CUSTOM_DOMAIN
   ? `${PLAUSIBLE_CUSTOM_DOMAIN.replace(/\/$/, "")}/js/${
       PLAUSIBLE_TRACK_LOCALHOST
-        ? "script.local.outbound-links.file-downloads.js"
-        : "script.outbound-links.file-downloads.js"
+        ? "script.local.outbound-links.file-downloads.pageview-props.js"
+        : "script.outbound-links.file-downloads.pageview-props.js"
     }`
   : null;
 
@@ -41,7 +41,12 @@ export function SiteDocument({
           <PlausibleProvider
             src={plausibleSrc}
             scriptProps={
-              { "data-domain": PLAUSIBLE_DOMAIN } as React.ScriptHTMLAttributes<HTMLScriptElement>
+              {
+                "data-domain": PLAUSIBLE_DOMAIN,
+                // Custom properties on every pageview (needs the pageview-props script).
+                "event-locale": locale,
+                "event-version": latest?.version ?? "none",
+              } as React.ScriptHTMLAttributes<HTMLScriptElement>
             }
             enabled={PLAUSIBLE_ENABLED}
           />

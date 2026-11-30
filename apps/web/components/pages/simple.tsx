@@ -8,6 +8,7 @@ import { ChartsView } from "@/components/charts-view";
 import { PageHeader } from "@/components/chrome";
 import { Compare } from "@/components/compare";
 import { Leaderboard } from "@/components/leaderboard";
+import { Track404 } from "@/components/tracking";
 import { getVersions } from "@/lib/data";
 import { getMessages, type Locale, localePath } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
@@ -70,6 +71,7 @@ export function NotFoundBody({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
   return (
     <div className="py-16 text-center">
+      <Track404 />
       <h1 className="text-2xl font-semibold">{t.notFound.title}</h1>
       <p className="mt-2 text-muted">
         <Link href={localePath(locale, "/")} className="text-accent hover:underline">

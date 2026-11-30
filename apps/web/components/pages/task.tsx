@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CiBar } from "@/components/charts";
 import { Card, ModelDot, OpenWeightsBadge, PageHeader, Section } from "@/components/chrome";
 import { QuestionExplorer } from "@/components/question-explorer";
+import { ModelLink } from "@/components/tracking";
 import { getLatestVersion, getQuestions, getTaskItems } from "@/lib/data";
 import { fmt, seriesColor } from "@/lib/format";
 import { getMessages, type Locale, localePath } from "@/lib/i18n";
@@ -122,12 +123,14 @@ export function TaskPage({ locale, task }: { locale: Locale; task: string }) {
                     <td className="px-3 py-2">
                       <span className="flex items-center gap-2">
                         <ModelDot color={seriesColor(r.colorSlot)} />
-                        <Link
+                        <ModelLink
+                          model={r.id}
+                          from="task"
                           href={localePath(locale, `/models/${r.slug}/`)}
                           className="font-medium hover:underline"
                         >
                           {r.displayName}
-                        </Link>
+                        </ModelLink>
                         {r.openWeights ? <OpenWeightsBadge locale={locale} /> : null}
                       </span>
                     </td>

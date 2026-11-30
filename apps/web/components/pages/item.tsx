@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Card, ModelDot, PageHeader, Section } from "@/components/chrome";
 import { ScorerDetails } from "@/components/scorer-details";
+import { ModelLink } from "@/components/tracking";
 import { getLatestVersion, getQuestions, getRuns, getTaskItems } from "@/lib/data";
 import { fmt, seriesColor } from "@/lib/format";
 import { getMessages, HTML_LANG, type Locale, localePath } from "@/lib/i18n";
@@ -166,12 +167,14 @@ export function ItemPage({ locale, task, item }: { locale: Locale; task: string;
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <span className="flex items-center gap-2">
                     <ModelDot color={color} />
-                    <Link
+                    <ModelLink
+                      model={run.model.id}
+                      from="question"
                       href={localePath(locale, `/models/${row?.slug ?? ""}/`)}
                       className="font-medium hover:underline"
                     >
                       {run.model.displayName}
-                    </Link>
+                    </ModelLink>
                   </span>
                   <span className="flex items-center gap-3 text-xs text-muted">
                     <span>
