@@ -90,24 +90,30 @@ export async function runBenchmark(opts: RunOptions): Promise<RunResult> {
   if (needsJudge && !opts.judge) throw new Error("Selected tasks need a judge model (--judge).");
 
   let judgeFn: JudgeFn | null = null;
+  let judgeRetryFn: JudgeFn | null = null;
   if (opts.judge) {
     const { model, client } = opts.judge;
-    judgeFn = async (messages) => {
-      const r = await client.complete({
-        model: model.id,
-        messages,
-        temperature: 0,
-        maxTokens: 2048,
-      });
-      return { text: r.text, usage: costOf(model, r) };
-    };
+    // First attempt keeps the original request (and so its cache entry). The retry, used only
+    // when the scorer could not parse the reply, gets more room: long rubrics (exam essays)
+    // can run past 2048 tokens and come back truncated or empty.
+    const make =
+      (maxTokens: number, slot?: number): JudgeFn =>
+      async (messages) => {
+        const r = await client.complete(
+          { model: model.id, messages, temperature: 0, maxTokens },
+          slot ?? 0,
+        );
+        return { text: r.text, usage: costOf(model, r) };
+      };
+    judgeFn = make(2048);
+    judgeRetryFn = make(8192, 1);
   }
 
   const jobs: (() => Promise<ItemResult>)[] = [];
   for (const task of selected) {
     for (const item of task.items) {
       for (let epoch = 0; epoch < opts.epochs; epoch++) {
-        jobs.push(() => runOne(opts, task, item, epoch, judgeFn));
+        jobs.push(() => runOne(opts, task, item, epoch, judgeFn, judgeRetryFn));
       }
     }
   }
@@ -193,6 +199,7 @@ async function runOne(
   item: LoadedItem,
   epoch: number,
   judge: JudgeFn | null,
+  judgeRetry: JudgeFn | null = null,
 ): Promise<ItemResult> {
   const base = {
     task: item.task,
@@ -233,7 +240,10 @@ async function runOne(
     };
   }
   try {
-    const s = await SCORERS[item.scorer]({ item, output, judge });
+    const s = await SCORERS[item.scorer]({ item, output, judge }).catch((e) => {
+      if (!judgeRetry) throw e;
+      return SCORERS[item.scorer]({ item, output, judge: judgeRetry });
+    });
     return {
       ...base,
       output,
