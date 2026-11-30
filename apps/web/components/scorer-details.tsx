@@ -47,6 +47,8 @@ const KNOWN = new Set([
   "markers",
   "lexiconScore",
   "rubricScore",
+  "truncated",
+  "reasoningTokens",
 ]);
 
 export function ScorerDetails({ details }: { details: Record<string, unknown> }) {
@@ -73,6 +75,23 @@ export function ScorerDetails({ details }: { details: Record<string, unknown> })
           <span className="text-xs text-muted">
             Lexicon{" "}
             <span className="tabular-nums text-fg">{(details.lexiconScore * 100).toFixed(0)}</span>
+          </span>
+        ) : null}
+        {details.truncated === true ? (
+          <span
+            className="rounded border border-bad/40 px-1.5 py-px text-xs font-medium text-bad"
+            title="The model hit the output token limit before finishing its answer"
+          >
+            truncated
+          </span>
+        ) : null}
+        {typeof details.reasoningTokens === "number" ? (
+          <span className="text-xs text-muted">
+            Reasoning{" "}
+            <span className="tabular-nums text-fg">
+              {details.reasoningTokens.toLocaleString("en")}
+            </span>{" "}
+            tokens
           </span>
         ) : null}
         {typeof details.rubricScore === "number" ? (

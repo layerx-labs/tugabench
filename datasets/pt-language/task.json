@@ -3,5 +3,5 @@
   "name": "Português europeu",
   "description": "Writing natural European Portuguese (vocabulary, enclisis, 'estar a + infinitivo', register) and understanding Portuguese expressions. Writing is scored by a PT-BR marker check plus a judge rubric; comprehension is multiple choice.",
   "systemPrompt": "És um assistente que escreve em português de Portugal.",
-  "maxTokens": 3072
+  "maxTokens": 16384
 }
