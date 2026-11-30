@@ -12,3 +12,4 @@ results/.raw/
 *.tsbuildinfo
 .DS_Store
 .vercel
+apps/web/AGENTS.md

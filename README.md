@@ -66,6 +66,14 @@ npm run dev:web
 npm run build:web
 ```
 
+### Deploying (Railway)
+
+The repo root has a `Dockerfile` (and `railway.json`): it builds the static export and serves it
+with Caddy on Railway's `PORT`. Create a Railway service from this GitHub repo; nothing else is
+needed. Until launch, set `SITE_PASSWORD` (and optionally `SITE_USER`, default `tugabench`) to put
+the whole site behind HTTP basic auth; the site is also marked `noindex` while a password is set.
+Every push to `master` redeploys, so committing new results updates the site.
+
 ## Repository layout
 
 ```

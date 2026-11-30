@@ -13,7 +13,7 @@ organisation now and is built to be open-sourced later without rewriting history
 | Stack        | TypeScript, Node 24, npm workspaces, Biome, Vitest                                               |
 | Harness      | Own small harness (`packages/harness`), CLI `tugabench`                                          |
 | Model access | Any OpenAI-compatible endpoint. Internally the LayerX AI Gateway; OpenRouter works for outsiders |
-| Site         | Next.js static export on Vercel, reads only committed results JSON                               |
+| Site         | Next.js static export served by Caddy on Railway, reads only committed results JSON            |
 | v1 tasks     | `pt-knowledge`, `pt-language`, `pt-civic`, `pt-exams`                                            |
 | v2           | `pt-support` (tau-bench style agent conversations), speech (optional)                            |
 
@@ -71,7 +71,7 @@ the private split are redacted by `tugabench publish` (scores kept, inputs/outpu
 - **Model page**: breakdown, strengths/weaknesses, sample answers.
 - **Task page + question explorer**: public items, each model's answer and grading.
 - **Methodology**: how each task is built and scored, judge prompts, changelog.
-- Behind Vercel password protection until launch.
+- Behind HTTP basic auth (`SITE_PASSWORD` on Railway) until launch.
 
 ## Work breakdown (v1 tickets)
 
@@ -84,7 +84,7 @@ the private split are redacted by `tugabench publish` (scores kept, inputs/outpu
 7. Dataset: `pt-civic` to ~100 items with expert-reviewed rubrics.
 8. Dataset: `pt-exams` (blocked on IAVE licensing answer).
 9. Judge validation: human-grade a sample, report agreement.
-10. First full run over the model shortlist; Vercel deploy behind protection.
+10. First full run over the model shortlist; Railway deploy behind basic auth.
 11. Open-source readiness: licences, CONTRIBUTING, private split moved out, secret scan.
 12. v2: `pt-support` agent conversations.
 
