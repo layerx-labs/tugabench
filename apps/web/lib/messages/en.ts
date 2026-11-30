@@ -16,6 +16,19 @@ export const en = {
     charts: "Charts",
     tasks: "Tasks",
     methodology: "Methodology",
+    home: "TugaBench home",
+    menu: "Menu",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+  },
+  logoMenu: {
+    label: "LayerX brand",
+    website: "LayerX website",
+    copyLogo: "Copy LayerX logo as SVG",
+    copyDarkLogo: "Copy dark logo as SVG",
+    brandKit: "Brand kit",
+    copied: "Copied",
+    failed: "Copy failed",
   },
   language: {
     label: "Language",
@@ -25,7 +38,20 @@ export const en = {
   footer: {
     by: "TugaBench by LayerX",
     version: "Benchmark version",
-    github: "GitHub (coming soon)",
+    benchmark: "Benchmark",
+    layerx: "LayerX",
+    website: "Website",
+    about: "About us",
+    blog: "Blog",
+    source: "Source code",
+    copyright: (year: number) => `© ${year} LayerX. All rights reserved.`,
+    social: {
+      label: "LayerX on social media",
+      x: "LayerX on X",
+      linkedin: "LayerX on LinkedIn",
+      github: "TugaBench on GitHub",
+      discord: "LayerX on Discord",
+    },
   },
   fixtures: {
     title: "Fake data.",
@@ -133,7 +159,8 @@ export const en = {
     howScored: "How it is scored",
     noScoringNotes: "No scoring notes for this task.",
     ranking: "Ranking",
-    byCategoryNote: "Score per category (0–100). Darker is higher. Hover a cell for its 95% CI.",
+    byCategoryNote:
+      "Score per category (0–100). Stronger purple is higher. Hover a cell for its 95% CI.",
     explorer: "Question explorer",
     explorerNote: (testCount: number) =>
       `Public dev-split items with every model's answer and grading.${testCount > 0 ? ` ${testCount} held-out test items are scored but not shown.` : ""}`,

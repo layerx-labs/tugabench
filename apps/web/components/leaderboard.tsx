@@ -157,7 +157,7 @@ export function Leaderboard({ locale, versions }: { locale: Locale; versions: Ve
       </div>
 
       <section className="mb-8 rounded-lg border border-line bg-surface p-4">
-        <h2 className="mb-2 text-sm font-semibold">
+        <h2 className="mb-2 text-sm font-medium">
           {rankLabel} <span className="font-normal text-muted">· {t.common.ci}</span>
         </h2>
         <HBarChart
@@ -240,7 +240,7 @@ export function Leaderboard({ locale, versions }: { locale: Locale; versions: Ve
                     {m ? (
                       <div className="flex items-center gap-3">
                         <span className="w-24 whitespace-nowrap tabular-nums">
-                          <span className="font-semibold">{f.pct(m.score)}</span>{" "}
+                          <span className="font-medium">{f.pct(m.score)}</span>{" "}
                           <span className="text-xs text-muted">{f.ciHalf(m.ciLow, m.ciHigh)}</span>
                         </span>
                         <CiBar
@@ -259,7 +259,7 @@ export function Leaderboard({ locale, versions }: { locale: Locale; versions: Ve
                     return (
                       <td
                         key={task}
-                        className={`px-3 py-2 text-right tabular-nums ${task === effectiveRankBy ? "font-semibold" : ""}`}
+                        className={`px-3 py-2 text-right tabular-nums ${task === effectiveRankBy ? "font-medium" : ""}`}
                         title={
                           cell
                             ? t.common.cellTitle(

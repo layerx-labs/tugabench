@@ -15,6 +15,19 @@ export const pt: Messages = {
     charts: "Gráficos",
     tasks: "Tarefas",
     methodology: "Metodologia",
+    home: "Página inicial do TugaBench",
+    menu: "Menu",
+    openMenu: "Abrir o menu",
+    closeMenu: "Fechar o menu",
+  },
+  logoMenu: {
+    label: "Marca LayerX",
+    website: "Site da LayerX",
+    copyLogo: "Copiar o logótipo da LayerX em SVG",
+    copyDarkLogo: "Copiar o logótipo escuro em SVG",
+    brandKit: "Kit de marca",
+    copied: "Copiado",
+    failed: "Não foi possível copiar",
   },
   language: {
     label: "Idioma",
@@ -24,7 +37,20 @@ export const pt: Messages = {
   footer: {
     by: "TugaBench, da LayerX",
     version: "Versão do benchmark",
-    github: "GitHub (em breve)",
+    benchmark: "Benchmark",
+    layerx: "LayerX",
+    website: "Site",
+    about: "Sobre nós",
+    blog: "Blog",
+    source: "Código-fonte",
+    copyright: (year) => `© ${year} LayerX. Todos os direitos reservados.`,
+    social: {
+      label: "A LayerX nas redes sociais",
+      x: "A LayerX no X",
+      linkedin: "A LayerX no LinkedIn",
+      github: "O TugaBench no GitHub",
+      discord: "A LayerX no Discord",
+    },
   },
   fixtures: {
     title: "Dados fictícios.",
@@ -133,7 +159,7 @@ export const pt: Messages = {
     noScoringNotes: "Sem notas de pontuação para esta tarefa.",
     ranking: "Classificação",
     byCategoryNote:
-      "Pontuação por categoria (0–100). Quanto mais escuro, mais alta. O IC 95% de cada célula aparece ao passar o cursor.",
+      "Pontuação por categoria (0–100). Quanto mais intenso o roxo, mais alta. O IC 95% de cada célula aparece ao passar o cursor.",
     explorer: "Explorador de perguntas",
     explorerNote: (testCount) =>
       `Itens públicos do subconjunto dev, com a resposta e a avaliação de cada modelo.${testCount > 0 ? ` Há ${testCount} itens de teste reservados que são pontuados mas não são mostrados.` : ""}`,

@@ -117,7 +117,7 @@ export function Compare({ locale, versions }: { locale: Locale; versions: Versio
 
       <section className="mb-8 rounded-lg border border-line bg-surface p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold">
+          <h2 className="text-sm font-medium">
             {t.compare.perTask} · {t.common.ci}
           </h2>
           <Legend items={legend} />
@@ -165,7 +165,7 @@ export function Compare({ locale, versions }: { locale: Locale; versions: Versio
         return (
           <section key={task} className="mb-8 rounded-lg border border-line bg-surface p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold">
+              <h2 className="text-sm font-medium">
                 <Link href={localePath(locale, `/tasks/${task}/`)} className="hover:underline">
                   {taskInfo(task, locale).name}
                 </Link>{" "}
@@ -198,7 +198,7 @@ export function Compare({ locale, versions }: { locale: Locale; versions: Versio
 
       {base ? (
         <section className="mb-8">
-          <h2 className="mb-1 text-sm font-semibold">{t.compare.deltasTitle(base.displayName)}</h2>
+          <h2 className="mb-1 text-sm font-medium">{t.compare.deltasTitle(base.displayName)}</h2>
           <p className="mb-3 text-xs text-muted">{t.compare.deltasNote}</p>
           <div className="overflow-x-auto rounded-lg border border-line bg-surface">
             <table className="w-full min-w-[560px] text-sm">

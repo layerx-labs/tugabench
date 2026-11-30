@@ -34,7 +34,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
   return (
     <Card>
       <div className="text-xs text-muted">{label}</div>
-      <div className="mt-1 text-2xl font-semibold tabular-nums">{value}</div>
+      <div className="mt-1 text-2xl font-medium tabular-nums">{value}</div>
       {sub ? <div className="mt-0.5 text-xs text-muted">{sub}</div> : null}
     </Card>
   );
@@ -196,7 +196,7 @@ export function ModelPage({ locale, id }: { locale: Locale; id: string }) {
                     <td className="px-3 py-2">
                       <div className="flex items-center gap-3">
                         <span className="w-24 tabular-nums">
-                          <span className="font-semibold">{f.pct(cell.metric.score)}</span>{" "}
+                          <span className="font-medium">{f.pct(cell.metric.score)}</span>{" "}
                           <span className="text-xs text-muted">
                             {f.ciHalf(cell.metric.ciLow, cell.metric.ciHigh)}
                           </span>
@@ -239,7 +239,7 @@ export function ModelPage({ locale, id }: { locale: Locale; id: string }) {
               { title: t.model.weakest, list: weaknesses },
             ].map((g) => (
               <Card key={g.title}>
-                <h3 className="mb-2 text-sm font-semibold">{g.title}</h3>
+                <h3 className="mb-2 text-sm font-medium">{g.title}</h3>
                 <ul className="space-y-1.5 text-sm">
                   {g.list.map((c) => (
                     <li
@@ -278,7 +278,7 @@ export function ModelPage({ locale, id }: { locale: Locale; id: string }) {
             const taskName = taskInfo(task, locale).name;
             return (
               <Card key={task}>
-                <h3 className="mb-2 text-sm font-semibold">{taskName}</h3>
+                <h3 className="mb-2 text-sm font-medium">{taskName}</h3>
                 <HBarChart
                   locale={locale}
                   title={t.model.categoryChart(row.displayName, taskName)}

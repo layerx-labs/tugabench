@@ -1,8 +1,22 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { getMessages, type Locale, localePath } from "@/lib/i18n";
-import { LanguageSwitcher } from "./language-switcher";
-import { NavLinks } from "./nav-links";
+import { LAYERX_URL, REPO_URL } from "@/lib/links";
+import { LayerXLogo, SocialIcon, type SocialPlatform } from "./brand";
+import { Navbar, type NavItem } from "./navbar";
+import { TrackedLink } from "./tracked-link";
+
+/** The benchmark pages, in navbar and footer order. */
+function navItems(locale: Locale): NavItem[] {
+  const t = getMessages(locale).nav;
+  const href = (p: string) => localePath(locale, p);
+  return [
+    { key: "leaderboard", href: href("/"), label: t.leaderboard },
+    { key: "compare", href: href("/compare/"), label: t.compare },
+    { key: "charts", href: href("/charts/"), label: t.charts },
+    { key: "tasks", href: href("/tasks/"), label: t.tasks },
+    { key: "methodology", href: href("/methodology/"), label: t.methodology },
+  ];
+}
 
 export function SiteHeader({
   locale,
@@ -12,56 +26,118 @@ export function SiteHeader({
   showLanguageSwitcher?: boolean;
 }) {
   const t = getMessages(locale);
-  const href = (p: string) => localePath(locale, p);
   return (
-    <header className="border-b border-line bg-surface">
-      <div aria-hidden="true" className="flex h-1">
-        <span className="w-2/5 bg-accent" />
-        <span className="flex-1 bg-accent-red" />
-      </div>
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-        <Link href={href("/")} className="flex items-baseline gap-2 font-semibold tracking-tight">
-          <span className="text-lg">
-            Tuga<span className="text-accent">Bench</span>
-          </span>
-          <span className="hidden text-xs font-normal text-muted sm:inline">PT-PT</span>
-        </Link>
-        <NavLinks
-          label={t.nav.label}
-          homeHref={href("/")}
-          items={[
-            { href: href("/"), label: t.nav.leaderboard },
-            { href: href("/compare/"), label: t.nav.compare },
-            { href: href("/charts/"), label: t.nav.charts },
-            { href: href("/tasks/"), label: t.nav.tasks },
-            { href: href("/methodology/"), label: t.nav.methodology },
-          ]}
-        />
-        {showLanguageSwitcher ? (
-          <LanguageSwitcher
-            locale={locale}
-            label={t.language.label}
-            names={{ pt: t.language.pt, en: t.language.en }}
-          />
-        ) : null}
-      </div>
-    </header>
+    <Navbar
+      locale={locale}
+      items={navItems(locale)}
+      homeHref={localePath(locale, "/")}
+      showLanguageSwitcher={showLanguageSwitcher}
+      strings={{
+        label: t.nav.label,
+        home: t.nav.home,
+        menu: t.nav.menu,
+        openMenu: t.nav.openMenu,
+        closeMenu: t.nav.closeMenu,
+        layerx: t.footer.layerx,
+        logoMenu: t.logoMenu,
+        language: { label: t.language.label, names: { pt: t.language.pt, en: t.language.en } },
+      }}
+    />
   );
 }
 
+/** layerx.xyz's own links; its blog has a Portuguese edition under /pt. */
+function layerxLinks(locale: Locale) {
+  const t = getMessages(locale).footer;
+  return [
+    { key: "website", href: LAYERX_URL, label: t.website },
+    { key: "about", href: `${LAYERX_URL}/about`, label: t.about },
+    { key: "blog", href: `${LAYERX_URL}${locale === "pt" ? "/pt" : ""}/blog`, label: t.blog },
+  ];
+}
+
+const SOCIAL: { platform: SocialPlatform; href: string }[] = [
+  { platform: "x", href: "https://x.com/LayerXlab" },
+  { platform: "linkedin", href: "https://www.linkedin.com/company/layerxlab" },
+  { platform: "github", href: REPO_URL },
+  { platform: "discord", href: "https://discord.gg/layerx" },
+];
+
+/** The layerx.xyz footer: logo, copyright and version, link columns, social icons. */
 export function SiteFooter({ locale, version }: { locale: Locale; version: string | undefined }) {
   const t = getMessages(locale);
   return (
-    <footer className="mt-16 border-t border-line">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-xs text-muted">
-        <span>{t.footer.by}</span>
-        <span>
-          {t.footer.version}: <span className="font-mono text-fg">{version ?? "–"}</span>
-        </span>
-        {/* TODO: replace with the public repository URL at open-source launch. */}
-        <a href="#github" className="hover:text-fg" aria-disabled="true">
-          {t.footer.github}
-        </a>
+    <footer className="lx-footer">
+      <div className="lx-footer-content">
+        <div className="lx-footer-logo">
+          <TrackedLink
+            href={LAYERX_URL}
+            event="FooterLinkClicked"
+            props={{ item: "logo" }}
+            label={t.logoMenu.website}
+          >
+            <LayerXLogo aria-hidden="true" focusable="false" />
+          </TrackedLink>
+          <div className="lx-footer-meta">
+            <span>{t.footer.copyright(new Date().getFullYear())}</span>
+            <span>
+              {t.footer.version}: <span className="font-mono text-fg">{version ?? "–"}</span>
+            </span>
+          </div>
+        </div>
+        <div className="lx-footer-menu">
+          <nav className="lx-footer-col" aria-label={t.footer.benchmark}>
+            <span>{t.footer.benchmark}</span>
+            <ul>
+              {navItems(locale).map((i) => (
+                <li key={i.key}>
+                  <TrackedLink href={i.href} event="FooterLinkClicked" props={{ item: i.key }}>
+                    {i.label}
+                  </TrackedLink>
+                </li>
+              ))}
+              <li>
+                <TrackedLink
+                  href={REPO_URL}
+                  event="FooterLinkClicked"
+                  props={{ item: "source" }}
+                  newTab
+                >
+                  {t.footer.source}
+                </TrackedLink>
+              </li>
+            </ul>
+          </nav>
+          <nav className="lx-footer-col" aria-label={t.footer.layerx}>
+            <span>{t.footer.layerx}</span>
+            <ul>
+              {layerxLinks(locale).map((l) => (
+                <li key={l.key}>
+                  <TrackedLink href={l.href} event="FooterLinkClicked" props={{ item: l.key }}>
+                    {l.label}
+                  </TrackedLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div className="lx-social">
+        <ul aria-label={t.footer.social.label}>
+          {SOCIAL.map((s) => (
+            <li key={s.platform}>
+              <TrackedLink
+                href={s.href}
+                event="SocialClicked"
+                props={{ platform: s.platform }}
+                label={t.footer.social[s.platform]}
+                newTab
+              >
+                <SocialIcon platform={s.platform} />
+              </TrackedLink>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );
@@ -71,8 +147,8 @@ export function FixtureBanner({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
   return (
     <div className="border-b border-warn-line bg-warn-bg text-warn-fg">
-      <p className="mx-auto max-w-6xl px-4 py-2 text-sm">
-        <strong className="font-semibold">{t.fixtures.title}</strong> {t.fixtures.body}
+      <p className="mx-auto max-w-[75rem] px-6 py-2 text-sm">
+        <strong className="font-medium">{t.fixtures.title}</strong> {t.fixtures.body}
       </p>
     </div>
   );
@@ -90,7 +166,7 @@ export function PageHeader({
   return (
     <div className="mb-6">
       {kicker ? <div className="mb-1 text-xs text-muted">{kicker}</div> : null}
-      <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+      <h1 className="text-3xl font-medium tracking-[-0.02em]">{title}</h1>
       {children ? <div className="mt-2 max-w-3xl text-sm text-muted">{children}</div> : null}
     </div>
   );
@@ -109,7 +185,7 @@ export function Section({
 }) {
   return (
     <section id={id} className="mb-10">
-      <h2 className="text-base font-semibold">{title}</h2>
+      <h2 className="text-base font-medium">{title}</h2>
       {description ? <p className="mt-1 max-w-3xl text-sm text-muted">{description}</p> : null}
       <div className="mt-3">{children}</div>
     </section>

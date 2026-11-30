@@ -191,7 +191,7 @@ export function ItemPage({ locale, task, item }: { locale: Locale; task: string;
                     </span>
                     <span>
                       {t.item.mean}{" "}
-                      <span className={`font-semibold tabular-nums ${scoreClass(mean)}`}>
+                      <span className={`font-medium tabular-nums ${scoreClass(mean)}`}>
                         {f.pct(mean, 0)}
                       </span>
                     </span>

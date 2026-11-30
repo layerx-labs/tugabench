@@ -1,64 +1,62 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light;
-  --bg: #fafaf8;
-  --surface: #ffffff;
-  --surface-2: #f3f3f0;
-  --fg: #17181a;
-  --muted: #5d6066;
-  --faint: #8a8d93;
-  --line: #e3e3df;
-  --line-strong: #c9c9c4;
-  /* Portugal nod: flag green as the accent, red used sparingly. */
-  --accent: #046a38;
-  --accent-soft: #e3f1e9;
-  --accent-red: #c8102e;
-  --good: #0a7a32;
-  --bad: #b3261e;
-  --warn-bg: #fff4d6;
-  --warn-fg: #6b4a00;
-  --warn-line: #f0d27a;
+  color-scheme: dark;
 
-  --series-1: #257de0;
-  --series-2: #f47230;
-  --series-3: #00b894;
-  --series-4: #f2a600;
-  --series-5: #ee7fac;
-  --series-6: #008a17;
-  --series-7: #6a4ce2;
-  --series-8: #ec4647;
-}
+  /* LayerX palette (layerx.xyz app/globals.css). The site is dark only, like the landing page. */
+  --white: #ffffff;
+  --grey50: #f1f1f3;
+  --grey100: #e3e3e8;
+  --grey300: #abacba;
+  --grey400: #8f91a3;
+  --grey500: #73758c;
+  --grey700: #454654;
+  --grey800: #2e2f38;
+  --grey850: #23232a;
+  --grey900: #17171c;
+  --grey950: #0c0c0e;
+  /* The landing page's AA secondary text: 5.11:1 on grey950, 4.67:1 on grey900. */
+  --textMuted: #7f8199;
+  --blue400: #6873e9;
+  --purple200: #b4a9db;
+  --purple300: #8e7fca;
+  --purple800: #1b1042;
+  --yellow500: #ffd646;
+  --red500: #eb5757;
+  --divider: linear-gradient(90deg, rgb(46 47 56 / 0) 0%, #2e2f38 50%, rgb(46 47 56 / 0) 100%);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #111213;
-    --surface: #18191b;
-    --surface-2: #212225;
-    --fg: #ececea;
-    --muted: #a3a6ab;
-    --faint: #7c7f85;
-    --line: #2c2d31;
-    --line-strong: #3d3f44;
-    --accent: #4cc08a;
-    --accent-soft: #15301f;
-    --accent-red: #ff6b6b;
-    --good: #4cc08a;
-    --bad: #ff7b72;
-    --warn-bg: #2e2510;
-    --warn-fg: #f4d58d;
-    --warn-line: #5c4a1a;
+  /* Semantic tokens used by the components, mapped onto the palette. Contrast is for text on
+     --surface (cards) / --surface-2 (row hovers, chips); every text role clears WCAG AA 4.5:1. */
+  --bg: var(--grey950);
+  --surface: var(--grey900);
+  --surface-2: var(--grey850);
+  --fg: var(--white);
+  --muted: var(--grey400); /* 5.74 / 5.02 */
+  --faint: var(--textMuted); /* 4.68 on cards, 5.12 on the page */
+  --line: var(--grey800);
+  --line-strong: var(--grey700);
+  --accent: var(--purple200); /* links and active states: 8.20 / 7.16 */
+  --accent-soft: var(--purple800);
+  --accent-red: var(--red500);
+  --good: #4cc08a; /* 7.84 / 6.85 */
+  --bad: #f07070; /* red500 lifted to clear AA on --surface-2: 6.17 / 5.39 */
+  --warn-bg: #2a2410;
+  --warn-fg: var(--yellow500); /* 11.0 on --warn-bg */
+  --warn-line: #5c4a1a;
 
-    --series-1: #338ced;
-    --series-2: #e76624;
-    --series-3: #00a888;
-    --series-4: #d28e05;
-    --series-5: #e24d8b;
-    --series-6: #0aac23;
-    --series-7: #9887ef;
-    --series-8: #eb6263;
-  }
+  /* Categorical chart series on --surface (#17171c), checked with the dataviz palette validator:
+     OKLCH L 0.48–0.70, chroma >= 0.1, >= 3:1 against the card, adjacent pairs CVD ΔE >= 10.
+     Slot 1 is the LayerX purple. */
+  --series-1: var(--purple300);
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #338ced;
+  --series-8: #eb6263;
+
+  --hover-duration: 0.3s;
 }
 
 @theme inline {
@@ -78,8 +76,8 @@
   --color-warn-bg: var(--warn-bg);
   --color-warn-fg: var(--warn-fg);
   --color-warn-line: var(--warn-line);
-  --font-sans:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* next/font's variable already carries the fallback stack (lib/fonts.ts). */
+  --font-sans: var(--font-inter), sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -90,7 +88,10 @@ html {
 body {
   background: var(--bg);
   color: var(--fg);
-  font-feature-settings: "tnum" 1;
+  /* Inter's cv05 (as on layerx.xyz) plus tabular figures for the score tables. */
+  font-feature-settings:
+    "cv05" 1,
+    "tnum" 1;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -124,12 +125,12 @@ a {
 
 .prose-tb h2 {
   font-size: 1.125rem;
-  font-weight: 600;
+  font-weight: 500;
   margin-top: 2rem;
   margin-bottom: 0.5rem;
 }
 .prose-tb h3 {
-  font-weight: 600;
+  font-weight: 500;
   margin-top: 1.25rem;
   margin-bottom: 0.25rem;
 }
@@ -153,4 +154,532 @@ a {
   padding: 0.1em 0.35em;
   border-radius: 4px;
   color: var(--fg);
+}
+
+/* ---------- Site chrome: the LayerX navbar, logo menu, phone menu and footer ---------- */
+
+/* Navbar: a full-width translucent bar with a hairline, as on layerx.xyz. Sticky rather than
+   fixed, so the fixture banner and the page flow under it without an offset. */
+.lx-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 4rem;
+  border-bottom: 1px solid var(--grey800);
+  background-color: rgb(12 12 14 / 0.8);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.lx-nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 auto;
+  max-width: 75rem;
+  height: 100%;
+  padding: 0 1.5rem;
+}
+
+.lx-nav-links {
+  display: none;
+}
+
+.lx-nav-links ul {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lx-nav-links a {
+  position: relative;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--hover-duration);
+}
+
+.lx-nav-links a:hover,
+.lx-nav-links a[aria-current="page"] {
+  color: var(--fg);
+}
+
+/* The current page: white, with a short rule under it. */
+.lx-nav-links a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.375rem;
+  height: 1px;
+  background-color: var(--accent);
+}
+
+@media (min-width: 960px) {
+  .lx-nav {
+    height: 5rem;
+  }
+
+  .lx-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+}
+
+/* Logo: the LayerX wordmark, a hairline, then the product name. */
+.lx-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lx-logo > :where(a) {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 1.5rem;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.lx-logo svg {
+  width: auto;
+  height: 1.5rem;
+}
+
+.lx-logo-sep {
+  width: 1px;
+  height: 1.125rem;
+  background-color: var(--grey700);
+}
+
+.lx-logo-product {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.lx-menu {
+  position: absolute;
+  top: calc(100% + 0.625rem);
+  left: -0.5rem;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  min-width: 13rem;
+  border: 1px solid var(--grey800);
+  border-radius: 0.75rem;
+  padding: 0.3125rem;
+  background-color: var(--grey900);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+  transform-origin: top left;
+  animation: lx-menu-in 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes lx-menu-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+.lx-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 0.4375rem;
+  padding: 0 0.625rem;
+  background: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  text-align: left;
+  color: var(--fg);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lx-menu-item:focus,
+.lx-menu-item:focus-visible {
+  outline: none;
+  background-color: var(--grey850);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lx-menu-item:hover {
+    background-color: var(--grey850);
+  }
+}
+
+.lx-menu-item > span {
+  margin-left: auto;
+  padding-left: 1rem;
+  color: var(--muted);
+}
+
+.lx-menu-check {
+  flex: none;
+  margin-left: auto;
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--muted);
+  opacity: 0;
+  scale: 0.25;
+  filter: blur(4px);
+  transition-property: opacity, scale, filter;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.lx-menu-check[data-shown] {
+  opacity: 1;
+  scale: 1;
+  filter: none;
+}
+
+.lx-menu-sep {
+  border: 0;
+  height: 1px;
+  margin: 0.3125rem 0.25rem;
+  background-color: var(--grey800);
+}
+
+.lx-menu-status {
+  padding: 0 0.625rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.lx-menu-status:empty {
+  display: none;
+}
+
+/* Phone navbar: language switcher and the menu button; hidden where the bar lists the links. */
+.lx-mobile {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+@media (min-width: 960px) {
+  .lx-mobile {
+    display: none;
+  }
+}
+
+.lx-toggle {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lx-toggle:hover {
+    background-color: rgb(255 255 255 / 0.08);
+  }
+}
+
+.lx-toggle:active {
+  background-color: rgb(255 255 255 / 0.08);
+}
+
+.lx-toggle:focus-visible {
+  outline: 2px solid var(--grey300);
+  outline-offset: 2px;
+}
+
+/* ☰ / ✕: two lines that turn. */
+.lx-icon {
+  position: relative;
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.lx-icon i {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  margin-top: -0.75px;
+  border-radius: 999px;
+  width: 1rem;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.lx-icon i:first-child {
+  transform: translateY(-3.25px);
+}
+
+.lx-icon i:last-child {
+  transform: translateY(3.25px);
+}
+
+.lx-icon[data-open] i:first-child {
+  transform: rotate(45deg);
+}
+
+.lx-icon[data-open] i:last-child {
+  transform: rotate(-45deg);
+}
+
+.lx-icon[data-from-menu] i:first-child {
+  animation: lx-to-x-top 250ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.lx-icon[data-from-menu] i:last-child {
+  animation: lx-to-x-bottom 250ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes lx-to-x-top {
+  from {
+    transform: translateY(-3.25px);
+  }
+}
+
+@keyframes lx-to-x-bottom {
+  from {
+    transform: translateY(3.25px);
+  }
+}
+
+/* The full-screen sheet; its top bar is a copy of the navbar, so only the button changes. */
+.lx-sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: rgb(12 12 14 / 0.96);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  color: var(--fg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.lx-sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.lx-sheet::backdrop {
+  background: transparent;
+}
+
+.lx-sheet:focus {
+  outline: none;
+}
+
+.lx-sheet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 1rem;
+  border-bottom: 1px solid var(--grey800);
+  height: 4rem;
+  padding: 0 1.5rem;
+}
+
+.lx-sheet-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem 1rem calc(2.5rem + env(safe-area-inset-bottom));
+}
+
+.lx-sheet-groups ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lx-sheet-title {
+  margin: 0 0 0.75rem;
+  padding: 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.lx-sheet-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  height: 2.75rem;
+  padding: 0 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  color: var(--fg);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lx-sheet-link[aria-current="page"] {
+  background-color: rgb(255 255 255 / 0.06);
+}
+
+.lx-sheet-link > span {
+  color: var(--muted);
+}
+
+.lx-sheet-link:active {
+  background-color: rgb(255 255 255 / 0.06);
+}
+
+.lx-sheet-link:focus-visible {
+  outline: 2px solid var(--grey300);
+  outline-offset: -2px;
+}
+
+/* Footer, after layerx.xyz: a gradient rule, logo and copyright, link columns, social icons. */
+.lx-footer {
+  position: relative;
+  margin: 4rem auto 0;
+  max-width: 75rem;
+  padding: 5rem 1.5rem;
+  font-size: 0.8125rem;
+}
+
+.lx-footer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 1px;
+  background: var(--divider);
+}
+
+.lx-footer-content > div {
+  flex: 1;
+}
+
+.lx-footer-logo :where(a) {
+  display: inline-flex;
+}
+
+.lx-footer-logo svg {
+  width: auto;
+  height: 1.5rem;
+}
+
+.lx-footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.lx-footer-menu {
+  display: flex;
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+}
+
+.lx-footer-col {
+  flex: 1;
+  color: var(--fg);
+}
+
+.lx-footer-col ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lx-footer-col li:not(:last-child) {
+  margin-bottom: 1rem;
+}
+
+.lx-footer-col :where(a) {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--hover-duration);
+}
+
+.lx-footer-col :where(a):hover {
+  color: var(--fg);
+}
+
+.lx-social ul {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lx-social :where(a) {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.lx-social svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: var(--grey400);
+  transition: fill var(--hover-duration);
+}
+
+.lx-social :where(a):hover svg {
+  fill: var(--white);
+}
+
+@media (min-width: 700px) {
+  .lx-footer-content {
+    display: flex;
+  }
+
+  .lx-footer-menu {
+    margin: 0;
+  }
+
+  .lx-social {
+    transform: translateY(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-menu {
+    animation: none;
+  }
+
+  .lx-menu-check {
+    scale: 1;
+    filter: none;
+  }
+
+  .lx-icon i {
+    transition: none;
+    animation: none;
+  }
 }

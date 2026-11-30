@@ -144,7 +144,7 @@ export function ScorerDetails({
             return (
               <li key={c.criterion} className="flex items-start gap-2 text-xs">
                 <span
-                  className={`mt-px w-4 shrink-0 text-center font-semibold ${good ? "text-good" : "text-bad"}`}
+                  className={`mt-px w-4 shrink-0 text-center font-medium ${good ? "text-good" : "text-bad"}`}
                 >
                   <span aria-hidden="true">{c.met ? "✓" : "✗"}</span>
                   <span className="sr-only">{c.met ? t.met : t.notMet}</span>

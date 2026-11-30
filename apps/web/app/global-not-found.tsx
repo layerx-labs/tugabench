@@ -24,7 +24,7 @@ export default function GlobalNotFound() {
     <SiteDocument locale="pt" showLanguageSwitcher={false}>
       <Track404 />
       <div className="py-16 text-center">
-        <h1 className="text-2xl font-semibold">{pt.notFound.title}</h1>
+        <h1 className="text-2xl font-medium">{pt.notFound.title}</h1>
         <p className="mt-2 text-muted">
           <Link href={localePath("pt", "/")} className="text-accent hover:underline">
             {pt.notFound.back}

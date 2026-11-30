@@ -27,6 +27,14 @@ export type PlausibleEvents = {
   LanguageSwitched: { from: string; to: string };
   /** A model page opened from a list; `from` is where the link was. */
   ModelOpened: { model: string; from: string };
+  /** Navbar link used; `item` is the page key (or "layerx"), `location` is "navbar" or "mobile_menu". */
+  NavClicked: { item: string; location: string };
+  /** Navbar logo's right-click menu: "opened", "copied_white", "copied_dark", "brand_kit", "layerx". */
+  LogoMenu: { action: string };
+  /** Footer column link used; `item` is the page key or the LayerX link ("website", "about", ...). */
+  FooterLinkClicked: { item: string };
+  /** Footer social icon used: "x", "linkedin", "github" or "discord". */
+  SocialClicked: { platform: string };
   /** Page not found; Plausible's recommended name for 404 tracking. */
   "404": { path: string };
 };

@@ -29,7 +29,7 @@ export function LanguageSwitcher({
     a.href = `${a.pathname}${window.location.search}${window.location.hash}`;
   };
   return (
-    <nav aria-label={label} className="ml-auto flex items-center text-xs">
+    <nav aria-label={label} className="flex items-center text-xs">
       {LOCALES.map((l, i) => (
         <span key={l} className="flex items-center">
           {i > 0 ? (
@@ -42,7 +42,7 @@ export function LanguageSwitcher({
               aria-current="true"
               lang={HTML_LANG[l]}
               title={names[l]}
-              className="rounded px-1.5 py-0.5 font-semibold text-fg"
+              className="rounded px-1.5 py-0.5 font-medium text-fg"
             >
               {l.toUpperCase()}
             </span>

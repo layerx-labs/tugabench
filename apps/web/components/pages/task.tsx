@@ -23,7 +23,7 @@ export function taskMetadata(locale: Locale, task: string): Metadata {
   });
 }
 
-/** Background tint for a 0..1 score: one hue (accent green), light to dark. */
+/** Background tint for a 0..1 score: one hue (the accent purple), faint to strong. */
 function heat(score: number): string {
   return `color-mix(in oklab, var(--accent) ${Math.round(score * 40)}%, var(--surface))`;
 }
@@ -137,7 +137,7 @@ export function TaskPage({ locale, task }: { locale: Locale; task: string }) {
                     <td className="px-3 py-2">
                       <div className="flex items-center gap-3">
                         <span className="w-24 tabular-nums">
-                          <span className="font-semibold">{f.pct(cell.metric.score)}</span>{" "}
+                          <span className="font-medium">{f.pct(cell.metric.score)}</span>{" "}
                           <span className="text-xs text-muted">
                             {f.ciHalf(cell.metric.ciLow, cell.metric.ciHigh)}
                           </span>

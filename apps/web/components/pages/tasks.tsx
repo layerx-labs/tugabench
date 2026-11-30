@@ -33,7 +33,7 @@ export function TasksPage({ locale }: { locale: Locale }) {
             <Link key={id} href={localePath(locale, `/tasks/${id}/`)} className="group">
               <Card className="h-full transition-colors group-hover:border-line-strong">
                 <div className="flex items-baseline justify-between gap-2">
-                  <h2 className="font-semibold group-hover:underline">{info.name}</h2>
+                  <h2 className="font-medium group-hover:underline">{info.name}</h2>
                   <span className="font-mono text-xs text-muted">{id}</span>
                 </div>
                 <p className="mt-1 text-sm text-muted">{info.description}</p>

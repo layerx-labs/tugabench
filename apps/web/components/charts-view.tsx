@@ -25,7 +25,7 @@ export function ChartsView({ locale, versions }: { locale: Locale; versions: Ver
       </div>
 
       <section className="mb-8 rounded-lg border border-line bg-surface p-4">
-        <h2 className="text-sm font-semibold">{t.charts.scoreVsCost}</h2>
+        <h2 className="text-sm font-medium">{t.charts.scoreVsCost}</h2>
         <p className="mb-3 text-xs text-muted">{t.charts.scoreVsCostNote}</p>
         <ScatterChart
           locale={locale}
@@ -49,7 +49,7 @@ export function ChartsView({ locale, versions }: { locale: Locale; versions: Ver
       </section>
 
       <section className="mb-8 rounded-lg border border-line bg-surface p-4">
-        <h2 className="text-sm font-semibold">{t.charts.scoreVsLatency}</h2>
+        <h2 className="text-sm font-medium">{t.charts.scoreVsLatency}</h2>
         <p className="mb-3 text-xs text-muted">{t.charts.scoreVsLatencyNote}</p>
         <ScatterChart
           locale={locale}
@@ -72,8 +72,8 @@ export function ChartsView({ locale, versions }: { locale: Locale; versions: Ver
 
       <div className="grid gap-6 lg:grid-cols-2">
         {data.tasks.map((task) => (
-          <section key={task} className="rounded-lg border border-line bg-surface p-4">
-            <h2 className="mb-2 text-sm font-semibold">
+          <section key={task} className="min-w-0 rounded-lg border border-line bg-surface p-4">
+            <h2 className="mb-2 text-sm font-medium">
               {taskInfo(task, locale).name}{" "}
               <span className="font-normal text-muted">· {t.common.ci}</span>
             </h2>

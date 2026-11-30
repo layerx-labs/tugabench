@@ -72,7 +72,7 @@ export function NotFoundBody({ locale }: { locale: Locale }) {
   return (
     <div className="py-16 text-center">
       <Track404 />
-      <h1 className="text-2xl font-semibold">{t.notFound.title}</h1>
+      <h1 className="text-2xl font-medium">{t.notFound.title}</h1>
       <p className="mt-2 text-muted">
         <Link href={localePath(locale, "/")} className="text-accent hover:underline">
           {t.notFound.back}

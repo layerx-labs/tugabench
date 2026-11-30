@@ -2,6 +2,7 @@ import PlausibleProvider from "next-plausible";
 import type { ReactNode } from "react";
 import { FixtureBanner, SiteFooter, SiteHeader } from "@/components/chrome";
 import { getLatestVersion, loadRuns } from "@/lib/data";
+import { inter } from "@/lib/fonts";
 import { getMessages, HTML_LANG, type Locale } from "@/lib/i18n";
 
 // Self-hosted Plausible, configured like the other LayerX sites. NEXT_PUBLIC_* values are read at
@@ -35,7 +36,7 @@ export function SiteDocument({
   const latest = getLatestVersion();
   const t = getMessages(locale);
   return (
-    <html lang={HTML_LANG[locale]}>
+    <html lang={HTML_LANG[locale]} className={inter.variable}>
       <head>
         {plausibleSrc ? (
           <PlausibleProvider
@@ -55,13 +56,13 @@ export function SiteDocument({
       <body className="min-h-screen font-sans antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-surface focus:px-3 focus:py-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2"
         >
           {t.skipToContent}
         </a>
         <SiteHeader locale={locale} showLanguageSwitcher={showLanguageSwitcher} />
         {usingFixtures ? <FixtureBanner locale={locale} /> : null}
-        <main id="main" className="mx-auto max-w-6xl px-4 py-8">
+        <main id="main" className="mx-auto max-w-[75rem] px-6 py-8">
           {children}
         </main>
         <SiteFooter locale={locale} version={latest?.version} />
