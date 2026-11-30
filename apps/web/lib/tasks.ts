@@ -17,7 +17,8 @@ export const TASKS: { id: string; scorers: ScorerId[] }[] = [
   { id: "pt-knowledge", scorers: ["simpleqa"] },
   { id: "pt-language", scorers: ["ptpt-writing", "mcq"] },
   { id: "pt-civic", scorers: ["rubric"] },
-  { id: "pt-exams", scorers: ["mcq", "exact"] },
+  { id: "pt-exams", scorers: ["mcq", "exact", "rubric"] },
+  { id: "pt-current", scorers: ["simpleqa"] },
 ];
 
 /** Localised task info. Unknown tasks in results still render with defaults. */

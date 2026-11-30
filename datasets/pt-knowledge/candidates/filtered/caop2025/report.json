@@ -1,0 +1,3222 @@
+[
+  {
+    "itemId": "caop-freg-010608",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Castelo de Paiva**, no distrito de Aveiro.",
+      "openai/gpt-6.2-sol": "A freguesia de São Martinho de Sardoura fica no concelho de Castelo de Paiva.",
+      "google/gemini-4-neon": "Fica no concelho de Castelo de Paiva."
+    }
+  },
+  {
+    "itemId": "caop-freg-010613",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Paraíso fica no **concelho de Castelo de Paiva**, no distrito de Aveiro.",
+      "openai/gpt-6.2-sol": "Paraíso fica no concelho de Castelo de Paiva.",
+      "google/gemini-4-neon": "No concelho de Castelo de Paiva."
+    }
+  },
+  {
+    "itemId": "caop-freg-010705",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Silvalde fica no **concelho de Espinho**, no distrito de Aveiro.",
+      "openai/gpt-6.2-sol": "A freguesia de Silvalde fica no concelho de Espinho.",
+      "google/gemini-4-neon": "No concelho de Espinho."
+    }
+  },
+  {
+    "itemId": "caop-freg-010708",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Guetim fica no concelho de **Espinho**, distrito de Aveiro. Desde 2013 integra a União das Freguesias de Anta e Guetim.",
+      "openai/gpt-6.2-sol": "Guetim fica no concelho de Espinho, no distrito de Aveiro.",
+      "google/gemini-4-neon": "Guetim fica no concelho de Espinho."
+    }
+  },
+  {
+    "itemId": "caop-freg-011104",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia do Luso fica no **concelho da Mealhada**, no distrito de Aveiro. É conhecida pelas termas e pela água do Luso, e fica perto da Mata do Buçaco.",
+      "openai/gpt-6.2-sol": "A freguesia de Luso fica no concelho da Mealhada, no distrito de Aveiro.",
+      "google/gemini-4-neon": "A freguesia de Luso fica no concelho da Mealhada."
+    }
+  },
+  {
+    "itemId": "caop-freg-011204",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia da Torreira fica no concelho da **Murtosa**, no distrito de Aveiro.",
+      "openai/gpt-6.2-sol": "A freguesia da Torreira fica no concelho da Murtosa, no distrito de Aveiro.",
+      "google/gemini-4-neon": "A freguesia de Torreira fica no concelho da Murtosa."
+    }
+  },
+  {
+    "itemId": "caop-freg-011805",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Ouca fica no **concelho de Vagos**, distrito de Aveiro.",
+      "openai/gpt-6.2-sol": "A freguesia de Ouca fica no concelho de Vagos, no distrito de Aveiro.",
+      "google/gemini-4-neon": "A freguesia de Ouca fica no concelho de Vagos."
+    }
+  },
+  {
+    "itemId": "caop-freg-020203",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Há mais do que uma freguesia com esse nome em Portugal:\n\n- **Rosário**, no concelho de **Almodôvar** (distrito de Beja).\n- **Rosário**, no concelho da **Moita** (distrito de Setúbal). Desde 2013 integra a União das Freguesias de Gaio-Rosário e Sarilhos Pequenos.\n- **Nossa Senhora do Rosário**, no concelho de **Lagoa** (ilha de São Miguel, Açores).\n\nSe indicar a região, posso confirmar qual procura.",
+      "openai/gpt-6.2-sol": "A freguesia de Rosário fica no concelho de Almodôvar, no distrito de Beja.",
+      "google/gemini-4-neon": "A freguesia de Rosário fica no concelho de Almodôvar."
+    }
+  },
+  {
+    "itemId": "caop-freg-020212",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A antiga freguesia de **Gomes Aires** fica no concelho de **Almodôvar**, distrito de Beja. Desde a reorganização administrativa de 2013, faz parte da União das Freguesias de Santa Clara-a-Nova e Gomes Aires.",
+      "openai/gpt-6.2-sol": "Gomes Aires fica no concelho de Almodôvar, no distrito de Beja.",
+      "google/gemini-4-neon": "A freguesia de Gomes Aires fica no concelho de Almodôvar."
+    }
+  },
+  {
+    "itemId": "caop-freg-020302",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Vila Nova da Baronia fica no **concelho de Alvito**, distrito de Beja.",
+      "openai/gpt-6.2-sol": "A freguesia de Vila Nova da Baronia fica no concelho de Alvito, no distrito de Beja.",
+      "google/gemini-4-neon": "A freguesia de Vila Nova da Baronia fica no concelho de Alvito."
+    }
+  },
+  {
+    "itemId": "caop-freg-020503",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Beringel fica no concelho de **Beja**, no distrito de Beja (Alentejo).",
+      "openai/gpt-6.2-sol": "A freguesia de Beringel fica no concelho de Beja.",
+      "google/gemini-4-neon": "A freguesia de Beringel fica no concelho de Beja."
+    }
+  },
+  {
+    "itemId": "caop-freg-020506",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de **Nossa Senhora das Neves** fica no concelho de **Beja**, no distrito de Beja (Alentejo).",
+      "openai/gpt-6.2-sol": "A freguesia de Nossa Senhora das Neves fica no concelho de Beja.",
+      "google/gemini-4-neon": "Fica no concelho de Beja."
+    }
+  },
+  {
+    "itemId": "caop-freg-020702",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Faro do Alentejo fica no concelho de **Cuba**, no distrito de Beja.",
+      "openai/gpt-6.2-sol": "Faro do Alentejo fica no concelho de Cuba, no distrito de Beja.",
+      "google/gemini-4-neon": "No concelho de Cuba."
+    }
+  },
+  {
+    "itemId": "caop-freg-020703",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Vila Alva fica no **concelho de Cuba**, no distrito de Beja (Alentejo). Desde a reorganização administrativa de 2013, integra a União das Freguesias de Vila Alva e Vila Ruiva.",
+      "openai/gpt-6.2-sol": "Vila Alva fica no concelho de Cuba, no distrito de Beja.",
+      "google/gemini-4-neon": "A freguesia de Vila Alva fica no concelho de Cuba."
+    }
+  },
+  {
+    "itemId": "caop-freg-020809",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Alfundão fica no concelho de **Ferreira do Alentejo**, distrito de Beja. Desde 2013 integra a União das Freguesias de Alfundão e Peroguarda.",
+      "openai/gpt-6.2-sol": "Alfundão fica no concelho de Ferreira do Alentejo, no distrito de Beja.",
+      "google/gemini-4-neon": "Fica no concelho de Ferreira do Alentejo."
+    }
+  },
+  {
+    "itemId": "caop-freg-021011",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Safara fica no **concelho de Moura**, distrito de Beja, no Alentejo. Desde a reorganização administrativa de 2013, integra a União das Freguesias de Safara e Santo Aleixo da Restauração.",
+      "openai/gpt-6.2-sol": "Safara fica no concelho de Moura, no distrito de Beja.",
+      "google/gemini-4-neon": "A freguesia de Safara fica no concelho de Moura."
+    }
+  },
+  {
+    "itemId": "caop-freg-021103",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Sabóia fica no concelho de **Odemira**, no distrito de Beja (Alentejo).",
+      "openai/gpt-6.2-sol": "A freguesia de Sabóia fica no concelho de Odemira, no distrito de Beja.",
+      "google/gemini-4-neon": "A freguesia de Sabóia fica no concelho de Odemira."
+    }
+  },
+  {
+    "itemId": "caop-freg-021117",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Longueira/Almograve fica no concelho de **Odemira**, no distrito de Beja.",
+      "openai/gpt-6.2-sol": "A freguesia de Longueira/Almograve fica no concelho de Odemira, no distrito de Beja.",
+      "google/gemini-4-neon": "A freguesia de Longueira/Almograve fica no concelho de Odemira."
+    }
+  },
+  {
+    "itemId": "caop-freg-021209",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Ourique**, distrito de Beja. Desde 2013 integra a União das Freguesias de Garvão e Santa Luzia.",
+      "openai/gpt-6.2-sol": "A freguesia de Garvão fica no concelho de Ourique, no distrito de Beja.",
+      "google/gemini-4-neon": "Fica no concelho de Ourique."
+    }
+  },
+  {
+    "itemId": "caop-freg-021310",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Vale de Vargo fica no concelho de **Serpa**, no distrito de Beja (Alentejo).",
+      "openai/gpt-6.2-sol": "Vale de Vargo fica no concelho de Serpa, no distrito de Beja.",
+      "google/gemini-4-neon": "A freguesia de Vale de Vargo fica no concelho de Serpa."
+    }
+  },
+  {
+    "itemId": "caop-freg-030726",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Arões (Santa Cristina) fica no concelho de **Fafe**, distrito de Braga.",
+      "openai/gpt-6.2-sol": "A freguesia de Arões (Santa Cristina) fica no concelho de Fafe.",
+      "google/gemini-4-neon": "No concelho de Fafe."
+    }
+  },
+  {
+    "itemId": "caop-freg-030815",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Fermentões fica no concelho de **Guimarães**, no distrito de Braga.",
+      "openai/gpt-6.2-sol": "A freguesia de Fermentões fica no concelho de Guimarães.",
+      "google/gemini-4-neon": "A freguesia de Fermentões fica no concelho de Guimarães."
+    }
+  },
+  {
+    "itemId": "caop-freg-030850",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Guimarães**, distrito de Braga.",
+      "openai/gpt-6.2-sol": "A freguesia de Selho (São Cristóvão) fica no concelho de Guimarães.",
+      "google/gemini-4-neon": "Fica no concelho de Guimarães."
+    }
+  },
+  {
+    "itemId": "caop-freg-030858",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Guimarães**, distrito de Braga.",
+      "openai/gpt-6.2-sol": "A freguesia de Sande (São Martinho) fica no concelho de Guimarães.",
+      "google/gemini-4-neon": "Fica no concelho de Guimarães."
+    }
+  },
+  {
+    "itemId": "caop-freg-030923",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de São João de Rei fica no concelho da **Póvoa de Lanhoso**, distrito de Braga.",
+      "openai/gpt-6.2-sol": "A freguesia de São João de Rei fica no concelho da Póvoa de Lanhoso, no distrito de Braga.",
+      "google/gemini-4-neon": "Fica no concelho da Póvoa de Lanhoso."
+    }
+  },
+  {
+    "itemId": "caop-freg-031015",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Valdosende pertence ao concelho de **Terras de Bouro**, no distrito de Braga.",
+      "openai/gpt-6.2-sol": "A freguesia de Valdosende fica no concelho de Terras de Bouro, no distrito de Braga.",
+      "google/gemini-4-neon": "A freguesia de Valdosende fica no concelho de Terras de Bouro."
+    }
+  },
+  {
+    "itemId": "caop-freg-031227",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Nine fica no concelho de **Vila Nova de Famalicão**, no distrito de Braga.",
+      "openai/gpt-6.2-sol": "A freguesia de Nine fica no concelho de Vila Nova de Famalicão.",
+      "google/gemini-4-neon": "A freguesia de Nine fica no concelho de Vila Nova de Famalicão."
+    }
+  },
+  {
+    "itemId": "caop-freg-031242",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Vila Nova de Famalicão**, no distrito de Braga.",
+      "openai/gpt-6.2-sol": "A freguesia de Oliveira (São Mateus) fica no concelho de Vila Nova de Famalicão.",
+      "google/gemini-4-neon": "A freguesia de Oliveira (São Mateus) fica no concelho de Vila Nova de Famalicão."
+    }
+  },
+  {
+    "itemId": "caop-freg-031264",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Vila Nova de Famalicão**, no distrito de Braga. Desde 2013 integra a União das Freguesias de Esmeriz e Cabeçudos.",
+      "openai/gpt-6.2-sol": "Esmeriz fica no concelho de Vila Nova de Famalicão.",
+      "google/gemini-4-neon": "Fica no concelho de Vila Nova de Famalicão."
+    }
+  },
+  {
+    "itemId": "caop-freg-040111",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Sambade fica no concelho de **Alfândega da Fé**, distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Sambade fica no concelho de Alfândega da Fé, no distrito de Bragança.",
+      "google/gemini-4-neon": "A freguesia de Sambade fica no concelho de Alfândega da Fé."
+    }
+  },
+  {
+    "itemId": "caop-freg-040203",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Babe fica no concelho de **Bragança**, no distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Babe fica no concelho de Bragança.",
+      "google/gemini-4-neon": "A freguesia de Babe fica no concelho de Bragança."
+    }
+  },
+  {
+    "itemId": "caop-freg-040204",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Baçal fica no **concelho de Bragança**, no distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Baçal fica no concelho de Bragança.",
+      "google/gemini-4-neon": "A freguesia de Baçal fica no concelho de Bragança."
+    }
+  },
+  {
+    "itemId": "caop-freg-040218",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Gostei fica no **concelho de Bragança**, no distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Gostei fica no concelho de Bragança.",
+      "google/gemini-4-neon": "Fica no concelho de Bragança."
+    }
+  },
+  {
+    "itemId": "caop-freg-040229",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Parâmio fica no concelho de **Bragança**, distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Parâmio fica no concelho de Bragança.",
+      "google/gemini-4-neon": "Fica no concelho de Bragança."
+    }
+  },
+  {
+    "itemId": "caop-freg-040233",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Quintela de Lampaças fica no **concelho de Bragança**, no distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Quintela de Lampaças fica no concelho de Bragança.",
+      "google/gemini-4-neon": "Fica no concelho de Bragança."
+    }
+  },
+  {
+    "itemId": "caop-freg-040236",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Rebordãos fica no concelho de **Bragança**, no distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Rebordãos fica no concelho de Bragança.",
+      "google/gemini-4-neon": "Fica no concelho de Bragança."
+    }
+  },
+  {
+    "itemId": "caop-freg-040313",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Pinhal do Norte fica no concelho de **Carrazeda de Ansiães**, no distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Pinhal do Norte fica no concelho de Carrazeda de Ansiães.",
+      "google/gemini-4-neon": "No concelho de Carrazeda de Ansiães."
+    }
+  },
+  {
+    "itemId": "caop-freg-040517",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Lamalonga fica no concelho de **Macedo de Cavaleiros**, no distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Lamalonga fica no concelho de Macedo de Cavaleiros, no distrito de Bragança.",
+      "google/gemini-4-neon": "A freguesia de Lamalonga fica no concelho de Macedo de Cavaleiros."
+    }
+  },
+  {
+    "itemId": "caop-freg-040534",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Vale de Prados fica no **concelho de Macedo de Cavaleiros**, no distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Vale de Prados fica no concelho de Macedo de Cavaleiros.",
+      "google/gemini-4-neon": "A freguesia de Vale de Prados fica no concelho de Macedo de Cavaleiros."
+    }
+  },
+  {
+    "itemId": "caop-freg-040605",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Genísio fica no concelho de **Miranda do Douro**, no distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Genísio fica no concelho de Miranda do Douro.",
+      "google/gemini-4-neon": "A freguesia de Genísio fica no concelho de Miranda do Douro."
+    }
+  },
+  {
+    "itemId": "caop-freg-040702",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Abreiro fica no concelho de **Mirandela**, no distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Abreiro fica no concelho de Mirandela, no distrito de Bragança.",
+      "google/gemini-4-neon": "A freguesia de Abreiro fica no concelho de Mirandela."
+    }
+  },
+  {
+    "itemId": "caop-freg-040730",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Mirandela**, distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Torre de Dona Chama fica no concelho de Mirandela, no distrito de Bragança.",
+      "google/gemini-4-neon": "Fica no concelho de Mirandela."
+    }
+  },
+  {
+    "itemId": "caop-freg-040732",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Vale de Gouvinhas fica no concelho de **Mirandela**, no distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Vale de Gouvinhas fica no concelho de Mirandela, no distrito de Bragança.",
+      "google/gemini-4-neon": "Fica no concelho de Mirandela."
+    }
+  },
+  {
+    "itemId": "caop-freg-040808",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Castro Vicente fica no concelho de **Mogadouro**, distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Castro Vicente fica no concelho de Mogadouro, no distrito de Bragança.",
+      "google/gemini-4-neon": "A freguesia de Castro Vicente fica no concelho de Mogadouro."
+    }
+  },
+  {
+    "itemId": "caop-freg-040815",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Saldanha fica no concelho de **Mogadouro**, distrito de Bragança.",
+      "openai/gpt-6.2-sol": "Saldanha fica no concelho de Mogadouro, no distrito de Bragança.",
+      "google/gemini-4-neon": "A freguesia de Saldanha fica no concelho de Mogadouro."
+    }
+  },
+  {
+    "itemId": "caop-freg-040826",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Vila de Ala fica no concelho de **Mogadouro**, no distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Vila de Ala fica no concelho de Mogadouro.",
+      "google/gemini-4-neon": "A freguesia de Vila de Ala fica no concelho de Mogadouro."
+    }
+  },
+  {
+    "itemId": "caop-freg-040909",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Horta da Vilariça fica no concelho de **Torre de Moncorvo**, no distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Horta da Vilariça fica no concelho de Torre de Moncorvo.",
+      "google/gemini-4-neon": "Fica no concelho de Torre de Moncorvo."
+    }
+  },
+  {
+    "itemId": "caop-freg-041011",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de **Sampaio** fica no concelho de **Vila Flor**, no distrito de Bragança.\n\nHá, no entanto, outras localidades com nomes semelhantes, como várias de \"São Paio\". Se se referia a outra, indique a região.",
+      "openai/gpt-6.2-sol": "A freguesia de Sampaio fica no concelho de Vila Flor, no distrito de Bragança.",
+      "google/gemini-4-neon": "A freguesia de Sampaio fica no concelho de Vila Flor."
+    }
+  },
+  {
+    "itemId": "caop-freg-041226",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Tuizelo fica no concelho de **Vinhais**, distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Tuizelo fica no concelho de Vinhais, no distrito de Bragança.",
+      "google/gemini-4-neon": "A freguesia de Tuizelo fica no concelho de Vinhais."
+    }
+  },
+  {
+    "itemId": "caop-freg-041232",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Vilar de Ossos fica no concelho de **Vinhais**, no distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Vilar de Ossos fica no concelho de Vinhais, no distrito de Bragança.",
+      "google/gemini-4-neon": "A freguesia de Vilar de Ossos fica no concelho de Vinhais."
+    }
+  },
+  {
+    "itemId": "caop-freg-041234",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Vilar Seco de Lomba fica no concelho de **Vinhais**, distrito de Bragança.",
+      "openai/gpt-6.2-sol": "A freguesia de Vilar Seco de Lomba fica no concelho de Vinhais, no distrito de Bragança.",
+      "google/gemini-4-neon": "A freguesia de Vilar Seco de Lomba fica no concelho de Vinhais."
+    }
+  },
+  {
+    "itemId": "caop-freg-050108",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Belmonte**, no distrito de Castelo Branco. Desde a reorganização administrativa de 2013, já não é uma freguesia autónoma: integra a **União das Freguesias de Belmonte e Colmeal da Torre**.",
+      "openai/gpt-6.2-sol": "Colmeal da Torre fica no concelho de Belmonte, no distrito de Castelo Branco.",
+      "google/gemini-4-neon": "Fica no concelho de Belmonte."
+    }
+  },
+  {
+    "itemId": "caop-freg-050222",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Castelo Branco**, no distrito de Castelo Branco. Foi sede de concelho próprio até 1895.",
+      "openai/gpt-6.2-sol": "A freguesia de São Vicente da Beira fica no concelho de Castelo Branco.",
+      "google/gemini-4-neon": "A freguesia de São Vicente da Beira fica no concelho de Castelo Branco."
+    }
+  },
+  {
+    "itemId": "caop-freg-050232",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Castelo Branco**. Desde a reorganização administrativa de 2013, faz parte da União das Freguesias de Escalos de Baixo e Mata.",
+      "openai/gpt-6.2-sol": "Escalos de Baixo fica no concelho de Castelo Branco.",
+      "google/gemini-4-neon": "No concelho de Castelo Branco."
+    }
+  },
+  {
+    "itemId": "caop-freg-050343",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Ourondo fica no concelho da **Covilhã**, no distrito de Castelo Branco.",
+      "openai/gpt-6.2-sol": "Ourondo fica no concelho da Covilhã.",
+      "google/gemini-4-neon": "A freguesia de Ourondo fica no concelho da Covilhã."
+    }
+  },
+  {
+    "itemId": "caop-freg-050408",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Barroca fica no concelho do **Fundão**, distrito de Castelo Branco.",
+      "openai/gpt-6.2-sol": "A freguesia de Barroca fica no concelho do Fundão, no distrito de Castelo Branco.",
+      "google/gemini-4-neon": "A freguesia de Barroca fica no concelho do Fundão."
+    }
+  },
+  {
+    "itemId": "caop-freg-050603",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Cambas fica no concelho de **Oleiros**, distrito de Castelo Branco.",
+      "openai/gpt-6.2-sol": "A freguesia de Cambas fica no concelho de Oleiros, no distrito de Castelo Branco.",
+      "google/gemini-4-neon": "A freguesia de Cambas fica no concelho de Oleiros."
+    }
+  },
+  {
+    "itemId": "caop-freg-050704",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Aranhas fica no concelho de **Penamacor**, no distrito de Castelo Branco.",
+      "openai/gpt-6.2-sol": "A freguesia de Aranhas fica no concelho de Penamacor, no distrito de Castelo Branco.",
+      "google/gemini-4-neon": "A freguesia de Aranhas fica no concelho de Penamacor."
+    }
+  },
+  {
+    "itemId": "caop-freg-050706",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de **Benquerença** fica no concelho de **Penamacor**, distrito de Castelo Branco.\n\nNão confundir com **Benquerenças**, que pertence ao concelho de Castelo Branco.",
+      "openai/gpt-6.2-sol": "A freguesia de Benquerença fica no concelho de Penamacor, no distrito de Castelo Branco.",
+      "google/gemini-4-neon": "A freguesia de Benquerença fica no concelho de Penamacor."
+    }
+  },
+  {
+    "itemId": "caop-freg-050805",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de São Pedro do Esteval fica no concelho de **Proença-a-Nova**, no distrito de Castelo Branco.",
+      "openai/gpt-6.2-sol": "A freguesia de São Pedro do Esteval fica no concelho de Proença-a-Nova, no distrito de Castelo Branco.",
+      "google/gemini-4-neon": "A freguesia de São Pedro do Esteval fica no concelho de Proença-a-Nova."
+    }
+  },
+  {
+    "itemId": "caop-freg-050901",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Cabeçudo fica no concelho da **Sertã**, distrito de Castelo Branco.",
+      "openai/gpt-6.2-sol": "A freguesia de Cabeçudo fica no concelho da Sertã.",
+      "google/gemini-4-neon": "Fica no concelho da Sertã."
+    }
+  },
+  {
+    "itemId": "caop-freg-051101",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fratel fica no concelho de **Vila Velha de Ródão**, no distrito de Castelo Branco.",
+      "openai/gpt-6.2-sol": "A freguesia de Fratel fica no concelho de Vila Velha de Ródão, no distrito de Castelo Branco.",
+      "google/gemini-4-neon": "A freguesia de Fratel fica no concelho de Vila Velha de Ródão."
+    }
+  },
+  {
+    "itemId": "caop-freg-051102",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Perais fica no concelho de **Vila Velha de Ródão**, no distrito de Castelo Branco.",
+      "openai/gpt-6.2-sol": "A freguesia de Perais fica no concelho de Vila Velha de Ródão, no distrito de Castelo Branco.",
+      "google/gemini-4-neon": "A freguesia de Perais fica no concelho de Vila Velha de Ródão."
+    }
+  },
+  {
+    "itemId": "caop-freg-051103",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Sarnadas de Ródão fica no concelho de **Vila Velha de Ródão**, no distrito de Castelo Branco.",
+      "openai/gpt-6.2-sol": "A freguesia de Sarnadas de Ródão fica no concelho de Vila Velha de Ródão.",
+      "google/gemini-4-neon": "Fica no concelho de Vila Velha de Ródão."
+    }
+  },
+  {
+    "itemId": "caop-freg-060401",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Anobra fica no concelho de **Condeixa-a-Nova**, no distrito de Coimbra.",
+      "openai/gpt-6.2-sol": "A freguesia de Anobra fica no concelho de Condeixa-a-Nova, no distrito de Coimbra.",
+      "google/gemini-4-neon": "A freguesia de Anobra fica no concelho de Condeixa-a-Nova."
+    }
+  },
+  {
+    "itemId": "caop-freg-060410",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de **Zambujal** fica no concelho de **Condeixa-a-Nova**, no distrito de Coimbra.\n\nExistem também localidades com o nome Zambujal noutros concelhos, como na Amadora, mas não são freguesias.",
+      "openai/gpt-6.2-sol": "A freguesia de Zambujal fica no concelho de Condeixa-a-Nova, no distrito de Coimbra.",
+      "google/gemini-4-neon": "A freguesia de Zambujal fica no concelho de Condeixa-a-Nova."
+    }
+  },
+  {
+    "itemId": "caop-freg-060528",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Ferreira-a-Nova fica no concelho da **Figueira da Foz**, distrito de Coimbra.",
+      "openai/gpt-6.2-sol": "A freguesia de Ferreira-a-Nova fica no concelho da Figueira da Foz.",
+      "google/gemini-4-neon": "A freguesia de Ferreira-a-Nova fica no concelho da Figueira da Foz."
+    }
+  },
+  {
+    "itemId": "caop-freg-060706",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de **Gândaras** fica no concelho da **Lousã**, no distrito de Coimbra.",
+      "openai/gpt-6.2-sol": "A freguesia de Gândaras fica no concelho da Lousã, no distrito de Coimbra.",
+      "google/gemini-4-neon": "A freguesia de Gândaras fica no concelho da Lousã."
+    }
+  },
+  {
+    "itemId": "caop-freg-061103",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Avô fica no concelho de **Oliveira do Hospital**, no distrito de Coimbra. Desde a reorganização administrativa de 2013, integra a União das Freguesias de Avô e Vila Pouca da Beira.",
+      "openai/gpt-6.2-sol": "A freguesia de Avô fica no concelho de Oliveira do Hospital, no distrito de Coimbra.",
+      "google/gemini-4-neon": "A freguesia de Avô fica no concelho de Oliveira do Hospital."
+    }
+  },
+  {
+    "itemId": "caop-freg-061209",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Unhais-o-Velho é uma freguesia do concelho de **Pampilhosa da Serra**, no distrito de Coimbra.",
+      "openai/gpt-6.2-sol": "A freguesia de Unhais-o-Velho fica no concelho de Pampilhosa da Serra.",
+      "google/gemini-4-neon": "A freguesia de Unhais-o-Velho fica no concelho de Pampilhosa da Serra."
+    }
+  },
+  {
+    "itemId": "caop-freg-061212",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A União das Freguesias de Portela do Fojo-Machio fica no **concelho de Pampilhosa da Serra**, no distrito de Coimbra.",
+      "openai/gpt-6.2-sol": "A freguesia de Portela do Fojo-Machio fica no concelho de Pampilhosa da Serra.",
+      "google/gemini-4-neon": "Fica no concelho de Pampilhosa da Serra."
+    }
+  },
+  {
+    "itemId": "caop-freg-061506",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Granja do Ulmeiro fica no concelho de **Soure**, distrito de Coimbra.",
+      "openai/gpt-6.2-sol": "A freguesia de Granja do Ulmeiro fica no concelho de Soure, no distrito de Coimbra.",
+      "google/gemini-4-neon": "No concelho de Soure."
+    }
+  },
+  {
+    "itemId": "caop-freg-061609",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Mouronho fica no concelho de **Tábua**, no distrito de Coimbra.",
+      "openai/gpt-6.2-sol": "A freguesia de Mouronho fica no concelho de Tábua, no distrito de Coimbra.",
+      "google/gemini-4-neon": "A freguesia de Mouronho fica no concelho de Tábua."
+    }
+  },
+  {
+    "itemId": "caop-freg-061612",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Tábua**, distrito de Coimbra.",
+      "openai/gpt-6.2-sol": "A freguesia de São João da Boa Vista fica no concelho de Tábua, no distrito de Coimbra.",
+      "google/gemini-4-neon": "Fica no concelho de Tábua."
+    }
+  },
+  {
+    "itemId": "caop-freg-070613",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Montemor-o-Novo**, distrito de Évora. Desde 2013 integra a União das Freguesias de Cortiçadas de Lavre e Lavre.",
+      "openai/gpt-6.2-sol": "Cortiçadas de Lavre fica no concelho de Montemor-o-Novo, no distrito de Évora.",
+      "google/gemini-4-neon": "Fica no concelho de Montemor-o-Novo."
+    }
+  },
+  {
+    "itemId": "caop-freg-070914",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "São Bartolomeu do Outeiro fica no **concelho de Portel**, distrito de Évora. Desde 2013 integra a União das Freguesias de São Bartolomeu do Outeiro e Oriola.",
+      "openai/gpt-6.2-sol": "São Bartolomeu do Outeiro fica no concelho de Portel, no distrito de Évora.",
+      "google/gemini-4-neon": "Fica no concelho de Portel."
+    }
+  },
+  {
+    "itemId": "caop-freg-080807",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Salir fica no **concelho de Loulé**, no distrito de Faro (Algarve).\n\nNão confundir com **Salir de Matos** e **Salir do Porto**, que pertencem ao concelho de Caldas da Rainha.",
+      "openai/gpt-6.2-sol": "A freguesia de Salir fica no concelho de Loulé, no distrito de Faro.",
+      "google/gemini-4-neon": "A freguesia de Salir fica no concelho de Loulé."
+    }
+  },
+  {
+    "itemId": "caop-freg-081305",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "São Bartolomeu de Messines fica no concelho de **Silves**, distrito de Faro, no Algarve.",
+      "openai/gpt-6.2-sol": "A freguesia de São Bartolomeu de Messines fica no concelho de Silves, no distrito de Faro.",
+      "google/gemini-4-neon": "Fica no concelho de Silves."
+    }
+  },
+  {
+    "itemId": "caop-freg-090219",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Nave de Haver fica no **concelho de Almeida**, no distrito da Guarda.",
+      "openai/gpt-6.2-sol": "A freguesia de Nave de Haver fica no concelho de Almeida, no distrito da Guarda.",
+      "google/gemini-4-neon": "A freguesia de Nave de Haver fica no concelho de Almeida."
+    }
+  },
+  {
+    "itemId": "caop-freg-090307",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Celorico da Beira**, no distrito da Guarda.",
+      "openai/gpt-6.2-sol": "A freguesia de Lajeosa do Mondego fica no concelho de Celorico da Beira, no distrito da Guarda.",
+      "google/gemini-4-neon": "Fica no concelho de Celorico da Beira."
+    }
+  },
+  {
+    "itemId": "caop-freg-090603",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Cativelos fica no **concelho de Gouveia**, no distrito da Guarda.",
+      "openai/gpt-6.2-sol": "A freguesia de Cativelos fica no concelho de Gouveia, no distrito da Guarda.",
+      "google/gemini-4-neon": "A freguesia de Cativelos fica no concelho de Gouveia."
+    }
+  },
+  {
+    "itemId": "caop-freg-090901",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Aveloso fica no concelho de **Mêda**, distrito da Guarda.",
+      "openai/gpt-6.2-sol": "A freguesia de Aveloso fica no concelho de Mêda, no distrito da Guarda.",
+      "google/gemini-4-neon": "Fica no concelho de Mêda."
+    }
+  },
+  {
+    "itemId": "caop-freg-090908",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Marialva fica no concelho de **Mêda**, no distrito da Guarda.",
+      "openai/gpt-6.2-sol": "A freguesia de Marialva fica no concelho de Mêda, no distrito da Guarda.",
+      "google/gemini-4-neon": "Fica no concelho de Mêda."
+    }
+  },
+  {
+    "itemId": "caop-freg-091012",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Lamegal é uma freguesia do concelho de **Pinhel**, no distrito da Guarda.",
+      "openai/gpt-6.2-sol": "A freguesia de Lamegal fica no concelho de Pinhel, no distrito da Guarda.",
+      "google/gemini-4-neon": "A freguesia de Lamegal fica no concelho de Pinhel."
+    }
+  },
+  {
+    "itemId": "caop-freg-091013",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Lameiras fica no concelho de **Pinhel**, no distrito da Guarda.",
+      "openai/gpt-6.2-sol": "A freguesia de Lameiras fica no concelho de Pinhel, no distrito da Guarda.",
+      "google/gemini-4-neon": "A freguesia de Lameiras fica no concelho de Pinhel."
+    }
+  },
+  {
+    "itemId": "caop-freg-091030",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não tenho a certeza. Sei que o rio Massueime passa no concelho de **Pinhel** (distrito da Guarda), onde há freguesias com nomes semelhantes, como «Vale do Massueime». Não consigo confirmar que exista uma freguesia chamada exatamente «Terras de Massueime». Convém verificar numa fonte oficial, como a CAOP da Direção-Geral do Território.",
+      "openai/gpt-6.2-sol": "A freguesia de Terras de Massueime fica no concelho de Pinhel, no distrito da Guarda.",
+      "google/gemini-4-neon": "A freguesia de Terras de Massueime fica no concelho de Pinhel."
+    }
+  },
+  {
+    "itemId": "caop-freg-091123",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Quadrazais fica no **concelho do Sabugal**, distrito da Guarda.",
+      "openai/gpt-6.2-sol": "A freguesia de Quadrazais fica no concelho do Sabugal, no distrito da Guarda.",
+      "google/gemini-4-neon": "A freguesia de Quadrazais fica no concelho do Sabugal."
+    }
+  },
+  {
+    "itemId": "caop-freg-091237",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Lapa dos Dinheiros fica no concelho de **Seia**, distrito da Guarda.",
+      "openai/gpt-6.2-sol": "Lapa dos Dinheiros fica no concelho de Seia, no distrito da Guarda.",
+      "google/gemini-4-neon": "Fica no concelho de Seia."
+    }
+  },
+  {
+    "itemId": "caop-freg-091403",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Cedovim fica no concelho de **Vila Nova de Foz Côa**, no distrito da Guarda.",
+      "openai/gpt-6.2-sol": "A freguesia de Cedovim fica no concelho de Vila Nova de Foz Côa.",
+      "google/gemini-4-neon": "A freguesia de Cedovim fica no concelho de Vila Nova de Foz Côa."
+    }
+  },
+  {
+    "itemId": "caop-freg-100109",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Maiorga fica no **concelho de Alcobaça**, no distrito de Leiria.",
+      "openai/gpt-6.2-sol": "A freguesia de Maiorga fica no concelho de Alcobaça, no distrito de Leiria.",
+      "google/gemini-4-neon": "A freguesia de Maiorga fica no concelho de Alcobaça."
+    }
+  },
+  {
+    "itemId": "caop-freg-100303",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Avelar fica no concelho de **Ansião**, no distrito de Leiria.",
+      "openai/gpt-6.2-sol": "A freguesia de Avelar fica no concelho de Ansião, no distrito de Leiria.",
+      "google/gemini-4-neon": "A freguesia de Avelar fica no concelho de Ansião."
+    }
+  },
+  {
+    "itemId": "caop-freg-100802",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Arega fica no concelho de **Figueiró dos Vinhos**, distrito de Leiria.",
+      "openai/gpt-6.2-sol": "A freguesia de Arega fica no concelho de Figueiró dos Vinhos.",
+      "google/gemini-4-neon": "A freguesia de Arega fica no concelho de Figueiró dos Vinhos."
+    }
+  },
+  {
+    "itemId": "caop-freg-101501",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Abiul fica no concelho de **Pombal**, distrito de Leiria.",
+      "openai/gpt-6.2-sol": "A freguesia de Abiul fica no concelho de Pombal, no distrito de Leiria.",
+      "google/gemini-4-neon": "No concelho de Pombal."
+    }
+  },
+  {
+    "itemId": "caop-freg-110401",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Alguber fica no concelho do **Cadaval**, no distrito de Lisboa.",
+      "openai/gpt-6.2-sol": "A freguesia de Alguber fica no concelho do Cadaval, no distrito de Lisboa.",
+      "google/gemini-4-neon": "A freguesia de Alguber fica no concelho do Cadaval."
+    }
+  },
+  {
+    "itemId": "caop-freg-111105",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Colares fica no concelho de **Sintra**, no distrito de Lisboa.",
+      "openai/gpt-6.2-sol": "A freguesia de Colares fica no concelho de Sintra.",
+      "google/gemini-4-neon": "A freguesia de Colares fica no concelho de Sintra."
+    }
+  },
+  {
+    "itemId": "caop-freg-120104",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Cunheira fica no concelho de **Alter do Chão**, no distrito de Portalegre.",
+      "openai/gpt-6.2-sol": "A freguesia de Cunheira fica no concelho de Alter do Chão, no distrito de Portalegre.",
+      "google/gemini-4-neon": "Fica no concelho de Alter do Chão."
+    }
+  },
+  {
+    "itemId": "caop-freg-120605",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Monte da Pedra fica no **concelho do Crato**, no distrito de Portalegre.",
+      "openai/gpt-6.2-sol": "A freguesia de Monte da Pedra fica no concelho do Crato, no distrito de Portalegre.",
+      "google/gemini-4-neon": "A freguesia de Monte da Pedra fica no concelho do Crato."
+    }
+  },
+  {
+    "itemId": "caop-freg-121004",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Marvão**, no distrito de Portalegre.",
+      "openai/gpt-6.2-sol": "A freguesia de São Salvador da Aramenha fica no concelho de Marvão, no distrito de Portalegre.",
+      "google/gemini-4-neon": "Fica no concelho de Marvão."
+    }
+  },
+  {
+    "itemId": "caop-freg-121501",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de **Cano** fica no concelho de **Sousel**, no distrito de Portalegre.",
+      "openai/gpt-6.2-sol": "A freguesia de Cano fica no concelho de Sousel, no distrito de Portalegre.",
+      "google/gemini-4-neon": "A freguesia de Cano fica no concelho de Sousel."
+    }
+  },
+  {
+    "itemId": "caop-freg-130139",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Vila Chã do Marão fica no concelho de **Amarante**, distrito do Porto.",
+      "openai/gpt-6.2-sol": "A freguesia de Vila Chã do Marão fica no concelho de Amarante.",
+      "google/gemini-4-neon": "Fica no concelho de Amarante."
+    }
+  },
+  {
+    "itemId": "caop-freg-130307",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Jugueiros fica no concelho de **Felgueiras**, distrito do Porto.",
+      "openai/gpt-6.2-sol": "A freguesia de Jugueiros fica no concelho de Felgueiras.",
+      "google/gemini-4-neon": "A freguesia de Jugueiros fica no concelho de Felgueiras."
+    }
+  },
+  {
+    "itemId": "caop-freg-130608",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de **Milheirós** fica no concelho da **Maia**, no distrito do Porto.\n\nNão confundir com **Milheirós de Poiares**, que pertence ao concelho de **Santa Maria da Feira**.",
+      "openai/gpt-6.2-sol": "A freguesia de Milheirós fica no concelho da Maia.",
+      "google/gemini-4-neon": "A freguesia de Milheirós fica no concelho da Maia."
+    }
+  },
+  {
+    "itemId": "caop-freg-130705",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Constance fica no concelho de **Marco de Canaveses**, no distrito do Porto.",
+      "openai/gpt-6.2-sol": "A freguesia de Constance fica no concelho de Marco de Canaveses, no distrito do Porto.",
+      "google/gemini-4-neon": "A freguesia de Constance fica no concelho de Marco de Canaveses."
+    }
+  },
+  {
+    "itemId": "caop-freg-130734",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Bem Viver fica no concelho de **Marco de Canaveses**, no distrito do Porto.",
+      "openai/gpt-6.2-sol": "A freguesia de Bem Viver fica no concelho de Marco de Canaveses.",
+      "google/gemini-4-neon": "A freguesia de Bem Viver fica no concelho de Marco de Canaveses."
+    }
+  },
+  {
+    "itemId": "caop-freg-131211",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Ramalde fica no concelho do **Porto**.",
+      "openai/gpt-6.2-sol": "A freguesia de Ramalde fica no concelho do Porto.",
+      "google/gemini-4-neon": "No concelho do Porto."
+    }
+  },
+  {
+    "itemId": "caop-freg-131321",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho da **Póvoa de Varzim**, distrito do Porto. Desde a reorganização administrativa de 2013, integra a União das Freguesias de Aguçadoura e Navais.",
+      "openai/gpt-6.2-sol": "Navais fica no concelho da Póvoa de Varzim.",
+      "google/gemini-4-neon": "Fica no concelho da Póvoa de Varzim."
+    }
+  },
+  {
+    "itemId": "caop-freg-131808",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Muro fica no **concelho da Trofa**, distrito do Porto. Até 1998 pertencia ao concelho de Santo Tirso.",
+      "openai/gpt-6.2-sol": "A freguesia de Muro fica no concelho da Trofa, no distrito do Porto.",
+      "google/gemini-4-neon": "A freguesia de Muro fica no concelho da Trofa."
+    }
+  },
+  {
+    "itemId": "caop-freg-140207",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Moitas Venda fica no **concelho de Alcanena**, no distrito de Santarém.",
+      "openai/gpt-6.2-sol": "A freguesia de Moitas Venda fica no concelho de Alcanena.",
+      "google/gemini-4-neon": "A freguesia de Moitas Venda fica no concelho de Alcanena."
+    }
+  },
+  {
+    "itemId": "caop-freg-141201",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Azinhaga fica no **concelho da Golegã**, no distrito de Santarém. É conhecida por ser a terra natal de José Saramago.",
+      "openai/gpt-6.2-sol": "A freguesia de Azinhaga fica no concelho da Golegã.",
+      "google/gemini-4-neon": "A freguesia de Azinhaga fica no concelho da Golegã."
+    }
+  },
+  {
+    "itemId": "caop-freg-141305",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Envendos fica no concelho de **Mação**, distrito de Santarém.",
+      "openai/gpt-6.2-sol": "A freguesia de Envendos fica no concelho de Mação, no distrito de Santarém.",
+      "google/gemini-4-neon": "A freguesia de Envendos fica no concelho de Mação."
+    }
+  },
+  {
+    "itemId": "caop-freg-141702",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho do **Sardoal**, no distrito de Santarém.",
+      "openai/gpt-6.2-sol": "A freguesia de Santiago de Montalegre fica no concelho do Sardoal, no distrito de Santarém.",
+      "google/gemini-4-neon": "A freguesia de Santiago de Montalegre fica no concelho de Sardoal."
+    }
+  },
+  {
+    "itemId": "caop-freg-141704",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Valhascos fica no concelho de **Sardoal**, distrito de Santarém.",
+      "openai/gpt-6.2-sol": "Valhascos fica no concelho de Sardoal, no distrito de Santarém.",
+      "google/gemini-4-neon": "A freguesia de Valhascos fica no concelho de Sardoal."
+    }
+  },
+  {
+    "itemId": "caop-freg-141917",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Meia Via fica no concelho de **Torres Novas**, no distrito de Santarém.",
+      "openai/gpt-6.2-sol": "A freguesia de Meia Via fica no concelho de Torres Novas.",
+      "google/gemini-4-neon": "A freguesia de Meia Via fica no concelho de Torres Novas."
+    }
+  },
+  {
+    "itemId": "caop-freg-142126",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Matas fica no **concelho de Ourém**, distrito de Santarém. Desde a reorganização administrativa de 2013, integra a **União das Freguesias de Matas e Cercal**.",
+      "openai/gpt-6.2-sol": "Matas fica no concelho de Ourém, no distrito de Santarém.",
+      "google/gemini-4-neon": "A freguesia de Matas fica no concelho de Ourém."
+    }
+  },
+  {
+    "itemId": "caop-freg-142128",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Rio de Couros fica no **concelho de Ourém**, no distrito de Santarém. Desde a reorganização administrativa de 2013, integra a União das Freguesias de Rio de Couros e Casal dos Bernardos.",
+      "openai/gpt-6.2-sol": "Rio de Couros fica no concelho de Ourém, no distrito de Santarém.",
+      "google/gemini-4-neon": "Fica no concelho de Ourém."
+    }
+  },
+  {
+    "itemId": "caop-freg-160209",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Dem fica no concelho de **Caminha**, no distrito de Viana do Castelo.",
+      "openai/gpt-6.2-sol": "A freguesia de Dem fica no concelho de Caminha, no distrito de Viana do Castelo.",
+      "google/gemini-4-neon": "Fica no concelho de Caminha."
+    }
+  },
+  {
+    "itemId": "caop-freg-160220",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Vile fica no concelho de **Caminha**, no distrito de Viana do Castelo.",
+      "openai/gpt-6.2-sol": "A freguesia de Vile fica no concelho de Caminha.",
+      "google/gemini-4-neon": "A freguesia de Vile fica no concelho de Caminha."
+    }
+  },
+  {
+    "itemId": "caop-freg-160305",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Cristoval fica no concelho de **Melgaço**, no distrito de Viana do Castelo.",
+      "openai/gpt-6.2-sol": "A freguesia de Cristoval fica no concelho de Melgaço, no distrito de Viana do Castelo.",
+      "google/gemini-4-neon": "A freguesia de Cristoval fica no concelho de Melgaço."
+    }
+  },
+  {
+    "itemId": "caop-freg-160401",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Abedim fica no concelho de **Monção**, no distrito de Viana do Castelo.",
+      "openai/gpt-6.2-sol": "A freguesia de Abedim fica no concelho de Monção, no distrito de Viana do Castelo.",
+      "google/gemini-4-neon": "Fica no concelho de Monção."
+    }
+  },
+  {
+    "itemId": "caop-freg-160422",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Podame fica no concelho de **Monção**, no distrito de Viana do Castelo.",
+      "openai/gpt-6.2-sol": "Podame fica no concelho de Monção, no distrito de Viana do Castelo.",
+      "google/gemini-4-neon": "A freguesia de Podame fica no concelho de Monção."
+    }
+  },
+  {
+    "itemId": "caop-freg-160514",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de **Padornelo** fica no concelho de **Paredes de Coura**, no distrito de Viana do Castelo.\n\nNão confundir com **Padornelos**, que fica no concelho de Montalegre (distrito de Vila Real).",
+      "openai/gpt-6.2-sol": "A freguesia de Padornelo fica no concelho de Paredes de Coura, no distrito de Viana do Castelo.",
+      "google/gemini-4-neon": "A freguesia de Padornelo fica no concelho de Paredes de Coura."
+    }
+  },
+  {
+    "itemId": "caop-freg-160521",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Vascões fica no concelho de **Paredes de Coura**, no distrito de Viana do Castelo.",
+      "openai/gpt-6.2-sol": "A freguesia de Vascões fica no concelho de Paredes de Coura.",
+      "google/gemini-4-neon": "A freguesia de Vascões fica no concelho de Paredes de Coura."
+    }
+  },
+  {
+    "itemId": "caop-freg-160721",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de **Fontão** fica no concelho de **Ponte de Lima**, distrito de Viana do Castelo.\n\nSe te referes a outro Fontão (há lugares com esse nome noutras zonas do país), diz-me e tento ajudar.",
+      "openai/gpt-6.2-sol": "A freguesia de Fontão fica no concelho de Ponte de Lima, no distrito de Viana do Castelo.",
+      "google/gemini-4-neon": "A freguesia de Fontão fica no concelho de Ponte de Lima."
+    }
+  },
+  {
+    "itemId": "caop-freg-160729",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Labruja fica no concelho de **Ponte de Lima**, no distrito de Viana do Castelo.",
+      "openai/gpt-6.2-sol": "A freguesia de Labruja fica no concelho de Ponte de Lima.",
+      "google/gemini-4-neon": "A freguesia de Labruja fica no concelho de Ponte de Lima."
+    }
+  },
+  {
+    "itemId": "caop-freg-160746",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Serdedelo fica no concelho de **Ponte de Lima**, no distrito de Viana do Castelo.",
+      "openai/gpt-6.2-sol": "A freguesia de Serdedelo fica no concelho de Ponte de Lima.",
+      "google/gemini-4-neon": "A freguesia de Serdedelo fica no concelho de Ponte de Lima."
+    }
+  },
+  {
+    "itemId": "caop-freg-160762",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Sandiães fica no concelho de **Ponte de Lima**, no distrito de Viana do Castelo.",
+      "openai/gpt-6.2-sol": "A freguesia de Sandiães fica no concelho de Ponte de Lima, no distrito de Viana do Castelo.",
+      "google/gemini-4-neon": "No concelho de Ponte de Lima."
+    }
+  },
+  {
+    "itemId": "caop-freg-160908",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Carreço fica no concelho de **Viana do Castelo**.",
+      "openai/gpt-6.2-sol": "A freguesia de Carreço fica no concelho de Viana do Castelo.",
+      "google/gemini-4-neon": "A freguesia de Carreço fica no concelho de Viana do Castelo."
+    }
+  },
+  {
+    "itemId": "caop-freg-160950",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Cardielos fica no **concelho de Viana do Castelo**. Desde a reorganização administrativa de 2013, integra a União das Freguesias de Cardielos e Serreleis.",
+      "openai/gpt-6.2-sol": "Cardielos fica no concelho de Viana do Castelo.",
+      "google/gemini-4-neon": "Fica no concelho de Viana do Castelo."
+    }
+  },
+  {
+    "itemId": "caop-freg-160953",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Serreleis fica no concelho de **Viana do Castelo**. Desde a reorganização administrativa de 2013, faz parte da União das Freguesias de Cardielos e Serreleis.",
+      "openai/gpt-6.2-sol": "Serreleis fica no concelho de Viana do Castelo.",
+      "google/gemini-4-neon": "Fica no concelho de Viana do Castelo."
+    }
+  },
+  {
+    "itemId": "caop-freg-161006",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Gondarém fica no concelho de **Vila Nova de Cerveira**, distrito de Viana do Castelo.",
+      "openai/gpt-6.2-sol": "A freguesia de Gondarém fica no concelho de Vila Nova de Cerveira.",
+      "google/gemini-4-neon": "A freguesia de Gondarém fica no concelho de Vila Nova de Cerveira."
+    }
+  },
+  {
+    "itemId": "caop-freg-161013",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Sopo fica no concelho de **Vila Nova de Cerveira**, no distrito de Viana do Castelo.",
+      "openai/gpt-6.2-sol": "A freguesia de Sopo fica no concelho de Vila Nova de Cerveira.",
+      "google/gemini-4-neon": "A freguesia de Sopo fica no concelho de Vila Nova de Cerveira."
+    }
+  },
+  {
+    "itemId": "caop-freg-170114",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Alijó**, no distrito de Vila Real.",
+      "openai/gpt-6.2-sol": "A freguesia de São Mamede de Ribatua fica no concelho de Alijó, no distrito de Vila Real.",
+      "google/gemini-4-neon": "Fica no concelho de Alijó."
+    }
+  },
+  {
+    "itemId": "caop-freg-170215",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Sapiãos é uma freguesia do concelho de **Boticas**, no distrito de Vila Real.",
+      "openai/gpt-6.2-sol": "A freguesia de Sapiãos fica no concelho de Boticas.",
+      "google/gemini-4-neon": "A freguesia de Sapiãos fica no concelho de Boticas."
+    }
+  },
+  {
+    "itemId": "caop-freg-170345",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Vilarelho da Raia fica no concelho de **Chaves**, no distrito de Vila Real.",
+      "openai/gpt-6.2-sol": "A freguesia de Vilarelho da Raia fica no concelho de Chaves.",
+      "google/gemini-4-neon": "A freguesia de Vilarelho da Raia fica no concelho de Chaves."
+    }
+  },
+  {
+    "itemId": "caop-freg-170402",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Há duas freguesias com esse nome em Portugal:\n\n- **Cidadelhe**, no concelho de **Pinhel** (distrito da Guarda)\n- **Cidadelhe**, no concelho de **Mesão Frio** (distrito de Vila Real)",
+      "openai/gpt-6.2-sol": "Há duas freguesias chamadas Cidadelhe: uma no concelho de Pinhel, no distrito da Guarda, e outra no concelho de Mesão Frio, no distrito de Vila Real.",
+      "google/gemini-4-neon": "A freguesia de Cidadelhe fica no concelho de Mesão Frio. \n\nExiste também uma localidade com o mesmo nome no concelho de Pinhel, que foi freguesia até ser agregada na freguesia de Vale do Côa, em 2013."
+    }
+  },
+  {
+    "itemId": "caop-freg-170501",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Atei fica no concelho de **Mondim de Basto**, no distrito de Vila Real.",
+      "openai/gpt-6.2-sol": "A freguesia de Atei fica no concelho de Mondim de Basto.",
+      "google/gemini-4-neon": "A freguesia de Atei fica no concelho de Mondim de Basto."
+    }
+  },
+  {
+    "itemId": "caop-freg-170607",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Covelo do Gerês fica no concelho de **Montalegre**, no distrito de Vila Real.",
+      "openai/gpt-6.2-sol": "Covelo do Gerês fica no concelho de Montalegre.",
+      "google/gemini-4-neon": "Fica no concelho de Montalegre."
+    }
+  },
+  {
+    "itemId": "caop-freg-170609",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Ferral fica no concelho de **Montalegre**, no distrito de Vila Real.",
+      "openai/gpt-6.2-sol": "A freguesia de Ferral fica no concelho de Montalegre, no distrito de Vila Real.",
+      "google/gemini-4-neon": "A freguesia de Ferral fica no concelho de Montalegre."
+    }
+  },
+  {
+    "itemId": "caop-freg-170612",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Gralhas fica no concelho de **Montalegre**, no distrito de Vila Real.",
+      "openai/gpt-6.2-sol": "A freguesia de Gralhas fica no concelho de Montalegre.",
+      "google/gemini-4-neon": "A freguesia de Gralhas fica no concelho de Montalegre."
+    }
+  },
+  {
+    "itemId": "caop-freg-170623",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Pitões das Júnias fica no concelho de **Montalegre**, no distrito de Vila Real.",
+      "openai/gpt-6.2-sol": "A freguesia de Pitões das Júnias fica no concelho de Montalegre.",
+      "google/gemini-4-neon": "No concelho de Montalegre."
+    }
+  },
+  {
+    "itemId": "caop-freg-170629",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Sarraquinhos fica no concelho de **Montalegre**, no distrito de Vila Real.",
+      "openai/gpt-6.2-sol": "A freguesia de Sarraquinhos fica no concelho de Montalegre.",
+      "google/gemini-4-neon": "A freguesia de Sarraquinhos fica no concelho de Montalegre."
+    }
+  },
+  {
+    "itemId": "caop-freg-170703",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Fiolhoso fica no **concelho de Murça**, no distrito de Vila Real.",
+      "openai/gpt-6.2-sol": "A freguesia de Fiolhoso fica no concelho de Murça, no distrito de Vila Real.",
+      "google/gemini-4-neon": "A freguesia de Fiolhoso fica no concelho de Murça."
+    }
+  },
+  {
+    "itemId": "caop-freg-171113",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Santa Marta de Penaguião**, distrito de Vila Real. Desde a reorganização administrativa de 2013, faz parte da União das Freguesias de Lobrigos (São Miguel e São João Baptista) e Sanhoane.",
+      "openai/gpt-6.2-sol": "A freguesia de Lobrigos (São João Baptista) fica no concelho de Santa Marta de Penaguião.",
+      "google/gemini-4-neon": "Fica no concelho de Santa Marta de Penaguião."
+    }
+  },
+  {
+    "itemId": "caop-freg-180504",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Britiande fica no **concelho de Lamego**, no distrito de Viseu.",
+      "openai/gpt-6.2-sol": "A freguesia de Britiande fica no concelho de Lamego.",
+      "google/gemini-4-neon": "A freguesia de Britiande fica no concelho de Lamego."
+    }
+  },
+  {
+    "itemId": "caop-freg-180516",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Penajóia fica no concelho de **Lamego**, no distrito de Viseu.",
+      "openai/gpt-6.2-sol": "A freguesia de Penajóia fica no concelho de Lamego.",
+      "google/gemini-4-neon": "A freguesia de Penajóia fica no concelho de Lamego."
+    }
+  },
+  {
+    "itemId": "caop-freg-180524",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Lamego**, distrito de Viseu.",
+      "openai/gpt-6.2-sol": "A freguesia de Vila Nova de Souto d’El-Rei fica no concelho de Lamego, no distrito de Viseu.",
+      "google/gemini-4-neon": "Fica no concelho de Lamego."
+    }
+  },
+  {
+    "itemId": "caop-freg-180608",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Freixiosa fica no concelho de **Mangualde**, no distrito de Viseu.",
+      "openai/gpt-6.2-sol": "A freguesia de Freixiosa fica no concelho de Mangualde, no distrito de Viseu.",
+      "google/gemini-4-neon": "A freguesia de Freixiosa fica no concelho de Mangualde."
+    }
+  },
+  {
+    "itemId": "caop-freg-180802",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Cercosa fica no concelho de **Mortágua**, distrito de Viseu.",
+      "openai/gpt-6.2-sol": "A freguesia de Cercosa fica no concelho de Mortágua, no distrito de Viseu.",
+      "google/gemini-4-neon": "A freguesia de Cercosa fica no concelho de Mortágua."
+    }
+  },
+  {
+    "itemId": "caop-freg-181008",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de São João da Serra fica no concelho de **Oliveira de Frades**, no distrito de Viseu.",
+      "openai/gpt-6.2-sol": "A freguesia de São João da Serra fica no concelho de Oliveira de Frades, no distrito de Viseu.",
+      "google/gemini-4-neon": "A freguesia de São João da Serra fica no concelho de Oliveira de Frades."
+    }
+  },
+  {
+    "itemId": "caop-freg-181207",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Penela da Beira fica no concelho de **Penedono**, distrito de Viseu.",
+      "openai/gpt-6.2-sol": "A freguesia de Penela da Beira fica no concelho de Penedono, no distrito de Viseu.",
+      "google/gemini-4-neon": "A freguesia de Penela da Beira fica no concelho de Penedono."
+    }
+  },
+  {
+    "itemId": "caop-freg-181711",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Silvã de Cima fica no concelho de **Sátão**, no distrito de Viseu.",
+      "openai/gpt-6.2-sol": "A freguesia de Silvã de Cima fica no concelho de Sátão, no distrito de Viseu.",
+      "google/gemini-4-neon": "Fica no concelho de Sátão."
+    }
+  },
+  {
+    "itemId": "caop-freg-181811",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Lamosa fica no concelho de **Sernancelhe**, no distrito de Viseu.",
+      "openai/gpt-6.2-sol": "A freguesia de Lamosa fica no concelho de Sernancelhe, no distrito de Viseu.",
+      "google/gemini-4-neon": "A freguesia de Lamosa fica no concelho de Sernancelhe."
+    }
+  },
+  {
+    "itemId": "caop-freg-182108",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Guardão fica no concelho de **Tondela**, no distrito de Viseu.",
+      "openai/gpt-6.2-sol": "A freguesia de Guardão fica no concelho de Tondela, no distrito de Viseu.",
+      "google/gemini-4-neon": "A freguesia de Guardão fica no concelho de Tondela."
+    }
+  },
+  {
+    "itemId": "caop-freg-182318",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Mundão fica no concelho de **Viseu**.",
+      "openai/gpt-6.2-sol": "A freguesia de Mundão fica no concelho de Viseu.",
+      "google/gemini-4-neon": "A freguesia de Mundão fica no concelho de Viseu."
+    }
+  },
+  {
+    "itemId": "caop-freg-182322",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Ribafeita fica no concelho de **Viseu**, no distrito de Viseu.",
+      "openai/gpt-6.2-sol": "A freguesia de Ribafeita fica no concelho de Viseu.",
+      "google/gemini-4-neon": "A freguesia de Ribafeita fica no concelho de Viseu."
+    }
+  },
+  {
+    "itemId": "caop-freg-310402",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia do Caniçal fica no concelho de **Machico**, na ilha da Madeira.",
+      "openai/gpt-6.2-sol": "A freguesia do Caniçal fica no concelho de Machico, na ilha da Madeira.",
+      "google/gemini-4-neon": "A freguesia de Caniçal fica no concelho de Machico."
+    }
+  },
+  {
+    "itemId": "caop-freg-420210",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho do **Nordeste**, na ilha de São Miguel, Açores.",
+      "openai/gpt-6.2-sol": "São Pedro de Nordestinho fica no concelho de Nordeste, na ilha de São Miguel, nos Açores.",
+      "google/gemini-4-neon": "No concelho de Nordeste."
+    }
+  },
+  {
+    "itemId": "caop-freg-420321",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Ponta Delgada**, na ilha de São Miguel, nos Açores.",
+      "openai/gpt-6.2-sol": "A freguesia de São Vicente Ferreira fica no concelho de Ponta Delgada, na ilha de São Miguel, nos Açores.",
+      "google/gemini-4-neon": "Fica no concelho de Ponta Delgada."
+    }
+  },
+  {
+    "itemId": "caop-freg-420322",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Sete Cidades fica no concelho de **Ponta Delgada**, na ilha de São Miguel, Açores.",
+      "openai/gpt-6.2-sol": "A freguesia de Sete Cidades fica no concelho de Ponta Delgada, na ilha de São Miguel, nos Açores.",
+      "google/gemini-4-neon": "No concelho de Ponta Delgada."
+    }
+  },
+  {
+    "itemId": "caop-freg-420501",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Calhetas fica no concelho da **Ribeira Grande**, na ilha de São Miguel, Açores.",
+      "openai/gpt-6.2-sol": "A freguesia de Calhetas fica no concelho da Ribeira Grande, na ilha de São Miguel, nos Açores.",
+      "google/gemini-4-neon": "A freguesia de Calhetas fica no concelho da Ribeira Grande, nos Açores."
+    }
+  },
+  {
+    "itemId": "caop-freg-420507",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Porto Formoso fica no concelho da **Ribeira Grande**, na ilha de São Miguel, nos Açores.",
+      "openai/gpt-6.2-sol": "A freguesia de Porto Formoso fica no concelho da Ribeira Grande, na ilha de São Miguel, nos Açores.",
+      "google/gemini-4-neon": "Fica no concelho da Ribeira Grande."
+    }
+  },
+  {
+    "itemId": "caop-freg-430104",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de São Pedro fica no concelho de **Angra do Heroísmo**, na ilha Terceira, nos Açores.",
+      "openai/gpt-6.2-sol": "A freguesia de Angra (São Pedro) fica no concelho de Angra do Heroísmo, na ilha Terceira, nos Açores.",
+      "google/gemini-4-neon": "No concelho de Angra do Heroísmo."
+    }
+  },
+  {
+    "itemId": "caop-freg-430105",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no concelho de **Angra do Heroísmo**, na ilha Terceira, Açores.",
+      "openai/gpt-6.2-sol": "A freguesia de Angra (Sé) fica no concelho de Angra do Heroísmo, na ilha Terceira, nos Açores.",
+      "google/gemini-4-neon": "A freguesia de Angra (Sé) fica no concelho de Angra do Heroísmo."
+    }
+  },
+  {
+    "itemId": "caop-freg-440101",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Depende da Guadalupe a que te referes:\n\n- **Guadalupe (Açores)** fica no concelho de **Santa Cruz da Graciosa**, na ilha Graciosa. É a única freguesia atual com este nome.\n- **Nossa Senhora de Guadalupe** foi uma freguesia do concelho de **Évora**. Desde 2013 faz parte da União das Freguesias de Nossa Senhora da Tourega e Nossa Senhora de Guadalupe.",
+      "openai/gpt-6.2-sol": "A freguesia de Guadalupe fica no concelho de Santa Cruz da Graciosa, nos Açores.",
+      "google/gemini-4-neon": "A freguesia de Guadalupe fica no concelho de Santa Cruz da Graciosa, nos Açores."
+    }
+  },
+  {
+    "itemId": "caop-freg-460201",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Bandeiras fica no concelho da **Madalena**, na ilha do Pico, nos Açores.",
+      "openai/gpt-6.2-sol": "A freguesia de Bandeiras fica no concelho da Madalena, na ilha do Pico, nos Açores.",
+      "google/gemini-4-neon": "No concelho da Madalena (ilha do Pico, Açores)."
+    }
+  },
+  {
+    "itemId": "caop-freg-460203",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Criação Velha fica no concelho da **Madalena**, na ilha do Pico, nos Açores.",
+      "openai/gpt-6.2-sol": "A freguesia da Criação Velha fica no concelho da Madalena, na ilha do Pico, nos Açores.",
+      "google/gemini-4-neon": "A freguesia de Criação Velha fica no concelho da Madalena (ilha do Pico, Açores)."
+    }
+  },
+  {
+    "itemId": "caop-freg-470101",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia do Capelo fica no concelho da **Horta**, na ilha do Faial (Açores).",
+      "openai/gpt-6.2-sol": "A freguesia de Capelo fica no concelho da Horta, na ilha do Faial, nos Açores.",
+      "google/gemini-4-neon": "A freguesia de Capelo fica no concelho da Horta."
+    }
+  },
+  {
+    "itemId": "caop-freg-470109",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Pedro Miguel fica no concelho da **Horta**, na ilha do Faial (Açores).",
+      "openai/gpt-6.2-sol": "A freguesia de Pedro Miguel fica no concelho da Horta, na ilha do Faial, nos Açores.",
+      "google/gemini-4-neon": "A freguesia de Pedro Miguel fica no concelho da Horta."
+    }
+  },
+  {
+    "itemId": "caop-freg-470113",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Salão fica no concelho da **Horta**, na ilha do Faial, nos Açores.",
+      "openai/gpt-6.2-sol": "A freguesia de Salão fica no concelho da Horta, na ilha do Faial, nos Açores.",
+      "google/gemini-4-neon": "A freguesia de Salão fica no concelho da Horta, nos Açores."
+    }
+  },
+  {
+    "itemId": "caop-freg-480101",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A freguesia de Fajã Grande fica no concelho das **Lajes das Flores**, na ilha das Flores (Açores).",
+      "openai/gpt-6.2-sol": "A freguesia de Fajã Grande fica no concelho das Lajes das Flores, na ilha das Flores, nos Açores.",
+      "google/gemini-4-neon": "No concelho de Lajes das Flores (ilha das Flores, Açores)."
+    }
+  },
+  {
+    "itemId": "caop-mun-0104",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Arouca fica no **distrito de Aveiro**.",
+      "openai/gpt-6.2-sol": "O concelho de Arouca fica no distrito de Aveiro.",
+      "google/gemini-4-neon": "O concelho de Arouca fica no distrito de Aveiro."
+    }
+  },
+  {
+    "itemId": "caop-mun-0113",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no **distrito de Aveiro**.",
+      "openai/gpt-6.2-sol": "O concelho de Oliveira de Azeméis fica no distrito de Aveiro.",
+      "google/gemini-4-neon": "Fica no distrito de Aveiro."
+    }
+  },
+  {
+    "itemId": "caop-mun-0114",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no **distrito de Aveiro**.",
+      "openai/gpt-6.2-sol": "O concelho de Oliveira do Bairro fica no distrito de Aveiro.",
+      "google/gemini-4-neon": "Fica no distrito de Aveiro."
+    }
+  },
+  {
+    "itemId": "caop-mun-0118",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Vagos fica no **distrito de Aveiro**.",
+      "openai/gpt-6.2-sol": "O concelho de Vagos fica no distrito de Aveiro.",
+      "google/gemini-4-neon": "O concelho de Vagos fica no distrito de Aveiro."
+    }
+  },
+  {
+    "itemId": "caop-mun-0202",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Almodôvar fica no **distrito de Beja**, no Baixo Alentejo.",
+      "openai/gpt-6.2-sol": "O concelho de Almodôvar fica no distrito de Beja.",
+      "google/gemini-4-neon": "No distrito de Beja."
+    }
+  },
+  {
+    "itemId": "caop-mun-0206",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no **distrito de Beja**, no Baixo Alentejo.",
+      "openai/gpt-6.2-sol": "O concelho de Castro Verde fica no distrito de Beja.",
+      "google/gemini-4-neon": "Fica no distrito de Beja."
+    }
+  },
+  {
+    "itemId": "caop-mun-0208",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no **distrito de Beja**.",
+      "openai/gpt-6.2-sol": "O concelho de Ferreira do Alentejo fica no distrito de Beja.",
+      "google/gemini-4-neon": "Fica no distrito de Beja."
+    }
+  },
+  {
+    "itemId": "caop-mun-0212",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Ourique fica no **distrito de Beja**, no Alentejo.",
+      "openai/gpt-6.2-sol": "O concelho de Ourique fica no distrito de Beja.",
+      "google/gemini-4-neon": "No distrito de Beja."
+    }
+  },
+  {
+    "itemId": "caop-mun-0404",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Freixo de Espada à Cinta fica no **distrito de Bragança**, em Trás-os-Montes.",
+      "openai/gpt-6.2-sol": "O concelho de Freixo de Espada à Cinta fica no distrito de Bragança.",
+      "google/gemini-4-neon": "Fica no distrito de Bragança."
+    }
+  },
+  {
+    "itemId": "caop-mun-0406",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no **distrito de Bragança**, em Trás-os-Montes.",
+      "openai/gpt-6.2-sol": "O concelho de Miranda do Douro fica no distrito de Bragança.",
+      "google/gemini-4-neon": "Fica no distrito de Bragança."
+    }
+  },
+  {
+    "itemId": "caop-mun-0408",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Mogadouro fica no **distrito de Bragança**, na região de Trás-os-Montes.",
+      "openai/gpt-6.2-sol": "O concelho de Mogadouro fica no distrito de Bragança.",
+      "google/gemini-4-neon": "No distrito de Bragança."
+    }
+  },
+  {
+    "itemId": "caop-mun-0409",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica no **distrito de Bragança**, na região de Trás-os-Montes.",
+      "openai/gpt-6.2-sol": "O concelho de Torre de Moncorvo fica no distrito de Bragança.",
+      "google/gemini-4-neon": "Fica no distrito de Bragança."
+    }
+  },
+  {
+    "itemId": "caop-mun-0411",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Vimioso fica no **distrito de Bragança**, em Trás-os-Montes.",
+      "openai/gpt-6.2-sol": "O concelho de Vimioso fica no distrito de Bragança.",
+      "google/gemini-4-neon": "No distrito de Bragança."
+    }
+  },
+  {
+    "itemId": "caop-mun-0504",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho do Fundão fica no **distrito de Castelo Branco**.",
+      "openai/gpt-6.2-sol": "O concelho do Fundão fica no distrito de Castelo Branco.",
+      "google/gemini-4-neon": "O concelho do Fundão fica no distrito de Castelo Branco."
+    }
+  },
+  {
+    "itemId": "caop-mun-0601",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Arganil fica no **distrito de Coimbra**.",
+      "openai/gpt-6.2-sol": "O concelho de Arganil fica no distrito de Coimbra.",
+      "google/gemini-4-neon": "Fica no distrito de Coimbra."
+    }
+  },
+  {
+    "itemId": "caop-mun-0609",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Miranda do Corvo fica no **distrito de Coimbra**.",
+      "openai/gpt-6.2-sol": "O concelho de Miranda do Corvo fica no distrito de Coimbra.",
+      "google/gemini-4-neon": "No distrito de Coimbra."
+    }
+  },
+  {
+    "itemId": "caop-mun-0610",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Montemor-o-Velho fica no **distrito de Coimbra**.",
+      "openai/gpt-6.2-sol": "O concelho de Montemor-o-Velho fica no distrito de Coimbra.",
+      "google/gemini-4-neon": "O concelho de Montemor-o-Velho fica no distrito de Coimbra."
+    }
+  },
+  {
+    "itemId": "caop-mun-0612",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho da Pampilhosa da Serra fica no **distrito de Coimbra**.",
+      "openai/gpt-6.2-sol": "O concelho da Pampilhosa da Serra fica no distrito de Coimbra.",
+      "google/gemini-4-neon": "Fica no distrito de Coimbra."
+    }
+  },
+  {
+    "itemId": "caop-mun-0613",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Penacova fica no **distrito de Coimbra**.",
+      "openai/gpt-6.2-sol": "O concelho de Penacova fica no distrito de Coimbra.",
+      "google/gemini-4-neon": "Fica no distrito de Coimbra."
+    }
+  },
+  {
+    "itemId": "caop-mun-0704",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Estremoz fica no **distrito de Évora**, no Alentejo.",
+      "openai/gpt-6.2-sol": "O concelho de Estremoz fica no distrito de Évora.",
+      "google/gemini-4-neon": "Fica no distrito de Évora."
+    }
+  },
+  {
+    "itemId": "caop-mun-0707",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Mora fica no **distrito de Évora**, no Alentejo.",
+      "openai/gpt-6.2-sol": "O concelho de Mora fica no distrito de Évora.",
+      "google/gemini-4-neon": "No distrito de Évora."
+    }
+  },
+  {
+    "itemId": "caop-mun-0711",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Reguengos de Monsaraz fica no **distrito de Évora**, no Alentejo.",
+      "openai/gpt-6.2-sol": "O concelho de Reguengos de Monsaraz fica no distrito de Évora.",
+      "google/gemini-4-neon": "Fica no distrito de Évora."
+    }
+  },
+  {
+    "itemId": "caop-mun-0802",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Alcoutim fica no **distrito de Faro**, no Algarve.",
+      "openai/gpt-6.2-sol": "O concelho de Alcoutim fica no distrito de Faro.",
+      "google/gemini-4-neon": "O concelho de Alcoutim fica no distrito de Faro."
+    }
+  },
+  {
+    "itemId": "caop-mun-0803",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Aljezur fica no **distrito de Faro**, no Algarve.",
+      "openai/gpt-6.2-sol": "O concelho de Aljezur fica no distrito de Faro.",
+      "google/gemini-4-neon": "No distrito de Faro."
+    }
+  },
+  {
+    "itemId": "caop-mun-0812",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de São Brás de Alportel fica no **distrito de Faro**, no Algarve.",
+      "openai/gpt-6.2-sol": "O concelho de São Brás de Alportel fica no distrito de Faro.",
+      "google/gemini-4-neon": "Fica no distrito de Faro."
+    }
+  },
+  {
+    "itemId": "caop-mun-0814",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Tavira fica no **distrito de Faro**, no Algarve.",
+      "openai/gpt-6.2-sol": "O concelho de Tavira fica no distrito de Faro.",
+      "google/gemini-4-neon": "Fica no distrito de Faro."
+    }
+  },
+  {
+    "itemId": "caop-mun-0815",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Vila do Bispo fica no **distrito de Faro**, no Algarve.",
+      "openai/gpt-6.2-sol": "O concelho de Vila do Bispo fica no distrito de Faro.",
+      "google/gemini-4-neon": "No distrito de Faro."
+    }
+  },
+  {
+    "itemId": "caop-mun-0909",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho da Mêda fica no **distrito da Guarda**.",
+      "openai/gpt-6.2-sol": "O concelho da Mêda fica no distrito da Guarda.",
+      "google/gemini-4-neon": "No distrito da Guarda."
+    }
+  },
+  {
+    "itemId": "caop-mun-0913",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Trancoso fica no **distrito da Guarda**.",
+      "openai/gpt-6.2-sol": "O concelho de Trancoso fica no distrito da Guarda.",
+      "google/gemini-4-neon": "No distrito da Guarda."
+    }
+  },
+  {
+    "itemId": "caop-mun-1003",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Ansião fica no **distrito de Leiria**.",
+      "openai/gpt-6.2-sol": "O concelho de Ansião fica no distrito de Leiria.",
+      "google/gemini-4-neon": "Fica no distrito de Leiria."
+    }
+  },
+  {
+    "itemId": "caop-mun-1007",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Castanheira de Pêra fica no **distrito de Leiria**.",
+      "openai/gpt-6.2-sol": "O concelho de Castanheira de Pêra fica no distrito de Leiria.",
+      "google/gemini-4-neon": "No distrito de Leiria."
+    }
+  },
+  {
+    "itemId": "caop-mun-1201",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Alter do Chão fica no **distrito de Portalegre**, no Alentejo.",
+      "openai/gpt-6.2-sol": "O concelho de Alter do Chão fica no distrito de Portalegre.",
+      "google/gemini-4-neon": "Fica no distrito de Portalegre."
+    }
+  },
+  {
+    "itemId": "caop-mun-1209",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Gavião fica no **distrito de Portalegre**, no Alto Alentejo.",
+      "openai/gpt-6.2-sol": "O concelho de Gavião fica no distrito de Portalegre.",
+      "google/gemini-4-neon": "Fica no distrito de Portalegre."
+    }
+  },
+  {
+    "itemId": "caop-mun-1210",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Marvão fica no **distrito de Portalegre**, no Alto Alentejo.",
+      "openai/gpt-6.2-sol": "O concelho de Marvão fica no distrito de Portalegre.",
+      "google/gemini-4-neon": "O concelho de Marvão fica no distrito de Portalegre."
+    }
+  },
+  {
+    "itemId": "caop-mun-1211",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Monforte fica no **distrito de Portalegre**, no Alto Alentejo.",
+      "openai/gpt-6.2-sol": "O concelho de Monforte fica no distrito de Portalegre.",
+      "google/gemini-4-neon": "O concelho de Monforte fica no distrito de Portalegre."
+    }
+  },
+  {
+    "itemId": "caop-mun-1213",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Ponte de Sor fica no **distrito de Portalegre**, no Alto Alentejo.",
+      "openai/gpt-6.2-sol": "O concelho de Ponte de Sor fica no distrito de Portalegre.",
+      "google/gemini-4-neon": "No distrito de Portalegre."
+    }
+  },
+  {
+    "itemId": "caop-mun-1318",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho da Trofa fica no **distrito do Porto**.",
+      "openai/gpt-6.2-sol": "O concelho da Trofa fica no distrito do Porto.",
+      "google/gemini-4-neon": "O concelho da Trofa fica no distrito do Porto."
+    }
+  },
+  {
+    "itemId": "caop-mun-1403",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Almeirim fica no **distrito de Santarém**.",
+      "openai/gpt-6.2-sol": "O concelho de Almeirim fica no distrito de Santarém.",
+      "google/gemini-4-neon": "Fica no distrito de Santarém."
+    }
+  },
+  {
+    "itemId": "caop-mun-1406",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho do Cartaxo fica no **distrito de Santarém**.",
+      "openai/gpt-6.2-sol": "O concelho do Cartaxo fica no distrito de Santarém.",
+      "google/gemini-4-neon": "O concelho do Cartaxo fica no distrito de Santarém."
+    }
+  },
+  {
+    "itemId": "caop-mun-1408",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Constância fica no **distrito de Santarém**.",
+      "openai/gpt-6.2-sol": "O concelho de Constância fica no distrito de Santarém.",
+      "google/gemini-4-neon": "O concelho de Constância fica no distrito de Santarém."
+    }
+  },
+  {
+    "itemId": "caop-mun-1409",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Coruche fica no **distrito de Santarém**.",
+      "openai/gpt-6.2-sol": "O concelho de Coruche fica no distrito de Santarém.",
+      "google/gemini-4-neon": "O concelho de Coruche fica no distrito de Santarém."
+    }
+  },
+  {
+    "itemId": "caop-mun-1411",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Ferreira do Zêzere fica no **distrito de Santarém**, na sub-região do Médio Tejo.",
+      "openai/gpt-6.2-sol": "O concelho de Ferreira do Zêzere fica no distrito de Santarém.",
+      "google/gemini-4-neon": "Fica no distrito de Santarém."
+    }
+  },
+  {
+    "itemId": "caop-mun-1413",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Mação fica no **distrito de Santarém**, na sub-região do Médio Tejo.",
+      "openai/gpt-6.2-sol": "O concelho de Mação fica no distrito de Santarém.",
+      "google/gemini-4-neon": "O concelho de Mação fica no distrito de Santarém."
+    }
+  },
+  {
+    "itemId": "caop-mun-1419",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Torres Novas fica no **distrito de Santarém**.",
+      "openai/gpt-6.2-sol": "O concelho de Torres Novas fica no distrito de Santarém.",
+      "google/gemini-4-neon": "Fica no distrito de Santarém."
+    }
+  },
+  {
+    "itemId": "caop-mun-1501",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Alcácer do Sal fica no **distrito de Setúbal**, na sub-região do Alentejo Litoral.",
+      "openai/gpt-6.2-sol": "O concelho de Alcácer do Sal fica no distrito de Setúbal.",
+      "google/gemini-4-neon": "Fica no distrito de Setúbal."
+    }
+  },
+  {
+    "itemId": "caop-mun-1701",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Alijó fica no **distrito de Vila Real**, na região de Trás-os-Montes e Alto Douro.",
+      "openai/gpt-6.2-sol": "O concelho de Alijó fica no distrito de Vila Real.",
+      "google/gemini-4-neon": "Fica no distrito de Vila Real."
+    }
+  },
+  {
+    "itemId": "caop-mun-1704",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Mesão Frio fica no **distrito de Vila Real**, na região do Douro.",
+      "openai/gpt-6.2-sol": "O concelho de Mesão Frio fica no distrito de Vila Real.",
+      "google/gemini-4-neon": "Fica no distrito de Vila Real."
+    }
+  },
+  {
+    "itemId": "caop-mun-1705",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Mondim de Basto fica no **distrito de Vila Real**.",
+      "openai/gpt-6.2-sol": "O concelho de Mondim de Basto fica no distrito de Vila Real.",
+      "google/gemini-4-neon": "No distrito de Vila Real."
+    }
+  },
+  {
+    "itemId": "caop-mun-1708",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho do Peso da Régua fica no **distrito de Vila Real**.",
+      "openai/gpt-6.2-sol": "O concelho de Peso da Régua fica no distrito de Vila Real.",
+      "google/gemini-4-neon": "O concelho do Peso da Régua fica no distrito de Vila Real."
+    }
+  },
+  {
+    "itemId": "caop-mun-1802",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Carregal do Sal fica no **distrito de Viseu**.",
+      "openai/gpt-6.2-sol": "O concelho de Carregal do Sal fica no distrito de Viseu.",
+      "google/gemini-4-neon": "O concelho de Carregal do Sal fica no distrito de Viseu."
+    }
+  },
+  {
+    "itemId": "caop-mun-1804",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Cinfães fica no **distrito de Viseu**.",
+      "openai/gpt-6.2-sol": "O concelho de Cinfães fica no distrito de Viseu.",
+      "google/gemini-4-neon": "No distrito de Viseu."
+    }
+  },
+  {
+    "itemId": "caop-mun-1807",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Moimenta da Beira fica no **distrito de Viseu**.",
+      "openai/gpt-6.2-sol": "O concelho de Moimenta da Beira fica no distrito de Viseu.",
+      "google/gemini-4-neon": "No distrito de Viseu."
+    }
+  },
+  {
+    "itemId": "caop-mun-1811",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Penalva do Castelo fica no **distrito de Viseu**.",
+      "openai/gpt-6.2-sol": "O concelho de Penalva do Castelo fica no distrito de Viseu.",
+      "google/gemini-4-neon": "Fica no distrito de Viseu."
+    }
+  },
+  {
+    "itemId": "caop-mun-1812",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Penedono fica no **distrito de Viseu**.",
+      "openai/gpt-6.2-sol": "O concelho de Penedono fica no distrito de Viseu.",
+      "google/gemini-4-neon": "O concelho de Penedono fica no distrito de Viseu."
+    }
+  },
+  {
+    "itemId": "caop-mun-1815",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "São João da Pesqueira fica no **distrito de Viseu**, na região do Douro.",
+      "openai/gpt-6.2-sol": "O concelho de São João da Pesqueira fica no distrito de Viseu.",
+      "google/gemini-4-neon": "Fica no distrito de Viseu."
+    }
+  },
+  {
+    "itemId": "caop-mun-1817",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Sátão fica no **distrito de Viseu**.",
+      "openai/gpt-6.2-sol": "O concelho de Sátão fica no distrito de Viseu.",
+      "google/gemini-4-neon": "O concelho de Sátão fica no distrito de Viseu."
+    }
+  },
+  {
+    "itemId": "caop-mun-1819",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de Tabuaço fica no **distrito de Viseu**.",
+      "openai/gpt-6.2-sol": "O concelho de Tabuaço fica no distrito de Viseu.",
+      "google/gemini-4-neon": "No distrito de Viseu."
+    }
+  },
+  {
+    "itemId": "caop-mun-3101",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Há dois concelhos com esse nome em Portugal:\n\n- **Calheta (Madeira)**, na ilha da Madeira, na costa sudoeste.\n- **Calheta (Açores)**, na ilha de São Jorge.",
+      "openai/gpt-6.2-sol": "Há dois concelhos chamados Calheta: um na ilha da Madeira e outro na ilha de São Jorge, nos Açores.",
+      "google/gemini-4-neon": "Existem dois concelhos da Calheta: um na ilha da Madeira e outro na ilha de São Jorge (Açores)."
+    }
+  },
+  {
+    "itemId": "caop-mun-3110",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "O concelho de São Vicente fica na **ilha da Madeira**, na costa norte.\n\nSe te referes a Cabo Verde, São Vicente é também o nome de uma ilha, onde fica o concelho homónimo, com sede no Mindelo.",
+      "openai/gpt-6.2-sol": "O concelho de São Vicente fica na ilha da Madeira.",
+      "google/gemini-4-neon": "Em Portugal, fica na ilha da Madeira. Em Cabo Verde, fica na ilha de São Vicente."
+    }
+  },
+  {
+    "itemId": "caop-mun-4302",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Fica na **ilha Terceira**, nos Açores.",
+      "openai/gpt-6.2-sol": "O concelho da Praia da Vitória fica na ilha Terceira, nos Açores.",
+      "google/gemini-4-neon": "Fica na ilha Terceira, nos Açores."
+    }
+  }
+]

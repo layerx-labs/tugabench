@@ -314,13 +314,21 @@ export const en = {
       scoring:
         "A judge model checks each answer against weighted rubric criteria written by the dataset authors (HealthBench style). Negative criteria penalise harmful or invented claims, such as non-existent deadlines or fines. The score is the points earned over the maximum positive points, clamped to 0–1.",
     },
+    "pt-current": {
+      name: "Current affairs",
+      short: "Current",
+      description:
+        "Recent Portuguese facts from official sources, starting with who won each town hall in the October 2025 local elections.",
+      scoring:
+        "Graded like Portugal knowledge (correct, incorrect or not attempted). It mostly measures how recent a model's knowledge is, and whether it abstains instead of guessing.",
+    },
     "pt-exams": {
       name: "National exams",
       short: "Exams",
       description:
-        "Questions from the Exames Nacionais (Português, História, Matemática, …), multiple choice or numeric.",
+        "Official 12th-grade national exam papers (IAVE, 2025–2026): Português, Filosofia, História A, Economia A, Matemática A and the sciences, without the items that need a figure.",
       scoring:
-        "Fully code-scored: the answer letter (or numeric value) is extracted from the model output and compared with the key. No judge involved.",
+        "Multiple-choice and short answers are checked by code against the official key. Open answers are graded by a judge against IAVE's official grading criteria, with the official points per performance level, so partial credit matches how students are marked. Each paper also gets a grade out of 200 (compulsory items plus the best optional ones, scaled to the points we can ask).",
     },
   },
   scorers: {
@@ -367,6 +375,15 @@ export const en = {
     "servicos-publicos": "Public services",
     portugues: "Portuguese",
     matematica: "Mathematics",
+    filosofia: "Philosophy",
+    "historia-a": "History A",
+    "economia-a": "Economics A",
+    "matematica-a": "Mathematics A",
+    "biologia-geologia": "Biology & Geology",
+    "fisica-quimica-a": "Physics & Chemistry A",
+    "geografia-a": "Geography A",
+    "historia-cultura-artes": "History of Culture & Arts",
+    eleicoes: "Elections",
   },
 };
 

@@ -1,0 +1,1402 @@
+[
+  {
+    "itemId": "aut25-0103",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Anadia. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou na imprensa regional.",
+      "openai/gpt-6.2-sol": "Venceu o Movimento Independente Anadia Primeiro (MIAP), um grupo de cidadãos eleitores.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Anadia nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0106",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com segurança qual foi o resultado em Castelo de Paiva nas autárquicas de 12 de outubro de 2025. Não tenho informação fiável sobre essa eleição.\n\nComo referência, nas autárquicas de 2021 venceu o PS, com José Duarte Rocha. Para o resultado de 2025, recomendo consultar o site da CNE ou da SGMAI (resultados eleitorais).",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal de Castelo de Paiva.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Castelo de Paiva nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0112",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre o resultado da eleição para a Câmara Municipal da Murtosa nas autárquicas de 12 de outubro de 2025. Para confirmar, pode consultar o site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal da Murtosa.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal da Murtosa nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0114",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza quem venceu a Câmara Municipal de Oliveira do Bairro nas autárquicas de 12 de outubro de 2025. Pode confirmar no site da CNE, da Secretaria-Geral do MAI (resultados eleitorais) ou na comunicação social.",
+      "openai/gpt-6.2-sol": "O CDS–Partido Popular (CDS-PP) venceu a eleição para a Câmara Municipal de Oliveira do Bairro.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Oliveira do Bairro nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0118",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Vagos. Recomendo consultar os resultados oficiais da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal de Vagos.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Vagos nas eleições autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0201",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei** quem venceu essa eleição. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Aljustrel.\n\nComo contexto, a Câmara era governada pelo PS desde 2009, com Nelson Brito como presidente, que estava impedido de se recandidatar por limite de mandatos. Para o resultado confirmado, consulta o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Aljustrel.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Aljustrel nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0203",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Alvito. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou na Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Alvito.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Alvito nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0204",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Barrancos. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou na Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Barrancos nas autárquicas de 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Barrancos nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0205",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Beja. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Beja.",
+      "google/gemini-4-neon": "Segundo os resultados oficiais das eleições autárquicas de 12 de outubro de 2025, a eleição para a Câmara Municipal de Beja foi vencida pela coligação **Beja Consegue** (PSD/CDS-PP/IL), encabeçada por Nuno Palma Ferro."
+    }
+  },
+  {
+    "itemId": "aut25-0207",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Cuba. Nas eleições de 2021, a Câmara foi ganha pelo PS. Para o resultado de 2025, pode consultar o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a imprensa regional.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Cuba nas autárquicas de 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Cuba nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0209",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Mértola. Nas eleições de 2021, a Câmara foi ganha pelo PS, com Mário Tomé. Para o resultado de 2025, consulte o site da CNE ou da Secretaria-Geral do Ministério da Administração Interna.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Mértola.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Mértola nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0214",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 na Vidigueira. Nas eleições de 2021, a Câmara foi ganha pelo PS, com Rui Raposo. Para o resultado de 2025, recomendo consultar o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "A CDU (Coligação Democrática Unitária, PCP–PEV) venceu a eleição para a Câmara Municipal da Vidigueira.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal da Vidigueira nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0301",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0.5,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Amares. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou na Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal de Amares.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Amares nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0304",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei.** Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Cabeceiras de Basto.\n\nO PS governava o concelho, com Francisco Alves como presidente desde 2013, mas isso não indica quem venceu em 2025. Para o resultado oficial, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a imprensa regional.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Cabeceiras de Basto nas autárquicas de 2025.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Cabeceiras de Basto nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0306",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Esposende. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou na Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal de Esposende.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Esposende nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0311",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Vieira do Minho. O que sei é que o PSD governava a câmara desde 2013, com António Cardoso, que estava impedido de se recandidatar por limite de mandatos. Para o resultado oficial, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal de Vieira do Minho.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Vieira do Minho nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0314",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Vizela.\n\nNas eleições anteriores, em 2021, venceu o PS, com Victor Hugo Salgado. Para o resultado de 2025, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a imprensa local.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Vizela.",
+      "google/gemini-4-neon": "De acordo com os resultados oficiais das eleições autárquicas de 12 de outubro de 2025, a eleição para a Câmara Municipal de Vizela foi vencida pelo grupo de cidadãos eleitores **Movimento Vizela Sempre** (independente), liderado por Victor Hugo Salgado."
+    }
+  },
+  {
+    "itemId": "aut25-0401",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza quem venceu a Câmara Municipal de Alfândega da Fé nas autárquicas de 12 de outubro de 2025. Como referência, em 2021 a vitória foi do PS, com Eduardo Tavares. Para o resultado de 2025, recomendo consultar o site oficial da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a CNE.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Alfândega da Fé.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Alfândega da Fé nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0405",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Macedo de Cavaleiros. Sei apenas que o PSD governava a Câmara antes dessa eleição, com Benjamim Rodrigues como presidente desde 2017. Para o resultado oficial, consulta o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Macedo de Cavaleiros.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Macedo de Cavaleiros nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0406",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Miranda do Douro.\n\nEm 2021, a Câmara foi ganha pelo PS, com Helena Barril. Para o resultado de 2025, consulte o site da CNE ou da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt).",
+      "openai/gpt-6.2-sol": "Venceu o Partido Social Democrata (PSD), com Helena Barril.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Miranda do Douro nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0408",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre o resultado da eleição para a Câmara Municipal de Mogadouro nas autárquicas de 12 de outubro de 2025. Para uma resposta segura, consulte os resultados oficiais no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal de Mogadouro.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Mogadouro nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0501",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Belmonte. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Belmonte.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Belmonte nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0507",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Penamacor.\n\nSei apenas que o PS governava a Câmara desde 2013, com António Luís Beites Soares, que estava impedido de se recandidatar por limite de mandatos. Para o resultado oficial, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleições) ou a imprensa regional.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Penamacor nas autárquicas de 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Penamacor nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0508",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei ao certo. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Proença-a-Nova.\n\nO concelho tem sido governado pelo PS nos últimos mandatos (João Lobo foi eleito em 2017 e 2021). Ainda assim, isso não garante o resultado de 2025. Para confirmar, consulte o site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Proença-a-Nova.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Proença-a-Nova nas eleições autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0604",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Condeixa-a-Nova. Sugiro consultar o site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou a imprensa regional, como o *Diário de Coimbra* ou *As Beiras*.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Condeixa-a-Nova.",
+      "google/gemini-4-neon": "Não sei. Não tenho informação confirmada sobre quem venceu a eleição para a Câmara Municipal de Condeixa-a-Nova nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0605",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo a informação de que disponho, venceu o movimento independente **\"Figueira a Primeira\"**, liderado por **Pedro Santana Lopes**, que foi reeleito presidente da Câmara. Tanto quanto sei, concorreu com o apoio do PSD, que não apresentou candidatura própria. Recomendo confirmar os resultados oficiais no site da Secretaria-Geral do Ministério da Administração Interna ou da CNE.",
+      "openai/gpt-6.2-sol": "A coligação PSD/CDS-PP, encabeçada por Pedro Santana Lopes, venceu a eleição para a Câmara Municipal da Figueira da Foz.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal da Figueira da Foz nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0607",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei** ao certo quem venceu na Lousã nas autárquicas de 12 de outubro de 2025, porque não tenho informação fiável sobre esse resultado.\n\nO que sei é que a Câmara era governada pelo **PS**, com Luís Antunes como presidente desde 2013. Por limitação de mandatos, ele não se podia recandidatar.\n\nPara confirmar o vencedor, consulte o site oficial dos resultados eleitorais (Ministério da Administração Interna / CNE) ou a imprensa regional, como o *Diário de Coimbra* ou o *Trevim*.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal da Lousã.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal da Lousã nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0611",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Oliveira do Hospital. Sei apenas que o PS liderava a Câmara no mandato anterior (2021–2025), com Francisco Rolo como presidente. Para confirmar o vencedor, consulte o site oficial dos resultados eleitorais (Secretaria-Geral do Ministério da Administração Interna) ou a imprensa regional.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Oliveira do Hospital.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Oliveira do Hospital nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0612",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 na Pampilhosa da Serra. Nas eleições de 2017 e 2021 venceu o PS, com Jorge Custódio, mas não posso confirmar o resultado de 2025. Recomendo consultar o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a comunicação social.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal de Pampilhosa da Serra.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal da Pampilhosa da Serra nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0614",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0.5,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Penela. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou na comunicação social.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Penela em 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Penela nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0615",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Soure. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou na Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Soure nas autárquicas de 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Soure nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0617",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei.** Não tenho informação fiável sobre o vencedor em Vila Nova de Poiares nas autárquicas de 12 de outubro de 2025.\n\nO que sei é que o PS governava o concelho desde 2013, com João Miguel Henriques, que já não se podia recandidatar por limite de mandatos. Para o resultado oficial, consulta o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a imprensa regional, como o *Diário de Coimbra*.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu. Podes confirmar o resultado oficial no [Portal das Eleições](https://www.eleicoes.mai.gov.pt/), selecionando Autárquicas 2025 → Vila Nova de Poiares → Câmara Municipal.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Vila Nova de Poiares nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0702",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Arraiolos.\n\nAté então, a Câmara era historicamente governada pela CDU (PCP-PEV). Para o resultado oficial, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a imprensa regional.",
+      "openai/gpt-6.2-sol": "A CDU (Coligação Democrática Unitária, PCP–PEV) venceu a eleição para a Câmara Municipal de Arraiolos.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Arraiolos nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0706",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0.5,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Montemor-o-Novo.\n\nHistoricamente, a Câmara tem sido governada pela CDU (PCP-PEV), que venceu também em 2021. Para confirmar o resultado de 2025, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "A CDU (Coligação Democrática Unitária, PCP–PEV) venceu a eleição para a Câmara Municipal de Montemor-o-Novo.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Montemor-o-Novo nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0707",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei.** Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Mora. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu as autárquicas de 12 de outubro de 2025 para a Câmara Municipal de Mora.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Mora nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0710",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 no Redondo. Recomendo consultar o site oficial de resultados eleitorais do Ministério da Administração Interna ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal do Redondo nas autárquicas de 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal do Redondo nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0711",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Reguengos de Monsaraz.\n\nEm 2021, o PS venceu a Câmara, com Marta Prates como candidata. Para o resultado de 2025, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal de Reguengos de Monsaraz.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Reguengos de Monsaraz nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0714",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza quem venceu a eleição para a Câmara Municipal de Vila Viçosa a 12 de outubro de 2025. Não tenho dados fiáveis sobre esses resultados.\n\nNos mandatos anteriores (2017 e 2021), a Câmara foi ganha pelo PS, com Inácio Esperança. Para o resultado de 2025, recomendo consultar o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal de Vila Viçosa.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Vila Viçosa nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0803",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Aljezur.\n\nEm 2021 venceu o PS, com José Gonçalves, mas não posso confirmar o resultado de 2025. Pode consultar os resultados oficiais no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Aljezur.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Aljezur nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0805",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não tenho a certeza. Segundo a informação de que disponho, a coligação liderada pelo PSD, com Cristóvão Norte como candidato, terá mantido a Câmara de Faro. No entanto, não consigo confirmar este resultado com segurança. Recomendo verificar no site oficial da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou na comunicação social.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Faro, com António Miguel Pina como candidato.",
+      "google/gemini-4-neon": "De acordo com os resultados oficiais das eleições autárquicas de 12 de outubro de 2025, divulgados pela Secretaria-Geral do Ministério da Administração Interna (SGMAI), o **Partido Socialista (PS)** venceu a eleição para a Câmara Municipal de Faro, com a candidatura encabeçada por António Miguel Pina."
+    }
+  },
+  {
+    "itemId": "aut25-0806",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025.\n\nAlém disso, existem dois concelhos com esse nome: **Lagoa (Algarve)** e **Lagoa (Açores, ilha de São Miguel)**. Para confirmar o vencedor, recomendo consultar o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "Na Lagoa (Açores), venceu o Partido Socialista (PS).",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal da Lagoa nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0809",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza qual foi o resultado em Monchique nas autárquicas de 12 de outubro de 2025. Posso não ter informação fiável sobre essa eleição.\n\nComo contexto, em 2021 a Câmara foi ganha pelo PS, com Paulo Alves. Para o resultado de 2025, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a imprensa regional do Algarve.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Monchique.",
+      "google/gemini-4-neon": "Não sei. Não disponho de informação sobre quem venceu a eleição para a Câmara Municipal de Monchique nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0815",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei** quem venceu em Vila do Bispo nas autárquicas de 12 de outubro de 2025. Não tenho informação fiável sobre esses resultados.\n\nComo referência, em 2021 a Câmara foi ganha pelo **PS**, com Rute Silva. Para confirmar o resultado de 2025, consulte o site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Vila do Bispo.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Vila do Bispo nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0901",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Aguiar da Beira. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PPD/PSD) venceu a eleição para a Câmara Municipal de Aguiar da Beira.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Aguiar da Beira nas eleições autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0908",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0.5,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Manteigas.\n\nNas eleições anteriores (2017 e 2021), a Câmara foi ganha pelo PS, com Flávio Massano. Para confirmar o resultado de 2025, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a imprensa regional.",
+      "openai/gpt-6.2-sol": "O grupo de cidadãos **Manteigas 2030** venceu a eleição para a Câmara Municipal de Manteigas.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Manteigas nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-0914",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0.5,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei.** Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Vila Nova de Foz Côa. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal de Vila Nova de Foz Côa.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Vila Nova de Foz Côa nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1003",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei** com segurança quem venceu em Ansião nas autárquicas de 12 de outubro de 2025, porque não tenho informação fiável sobre esses resultados.\n\nPara confirmar, consulte o site oficial dos resultados eleitorais da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições (CNE).",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Ansião nas autárquicas de 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Ansião nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1004",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com segurança. O meu conhecimento não inclui de forma fiável os resultados das autárquicas de 12 de outubro de 2025 na Batalha.\n\nPara contexto, em 2021 a Câmara foi ganha pelo PS, com Raul Castro. Para o resultado de 2025, recomendo consultar o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a imprensa regional, como o Região de Leiria ou o Jornal de Leiria.",
+      "openai/gpt-6.2-sol": "Venceu o grupo de cidadãos **Batalha é de Todos**, liderado por Raul Castro.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal da Batalha nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1007",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0.5,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Castanheira de Pêra. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Castanheira de Pêra nas autárquicas de 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei quem venceu a eleição para a Câmara Municipal de Castanheira de Pêra nas eleições autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1008",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei quem venceu a Câmara Municipal de Figueiró dos Vinhos nas autárquicas de 12 de outubro de 2025, porque não tenho informação fiável sobre esse resultado. Para confirmar, consulte os resultados oficiais no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Figueiró dos Vinhos nas autárquicas de 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Figueiró dos Vinhos nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1012",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei** ao certo. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Óbidos.\n\nO PSD governava o concelho há vários mandatos: Telmo Faria e depois Humberto Marques, que estava impedido de se recandidatar por limite de mandatos. Isto não confirma o vencedor de 2025.\n\nPara o resultado oficial, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PPD/PSD) venceu a eleição para a Câmara Municipal de Óbidos.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Óbidos nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1109",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Mafra.\n\nComo contexto, a Câmara de Mafra tem sido governada pelo PSD há várias décadas. O presidente Hélder Sousa Silva (PSD) não se podia recandidatar por limite de mandatos. Para o resultado oficial, consulta o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a comunicação social.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal de Mafra, com Hugo Luís como cabeça de lista.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Mafra nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1112",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei.** Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Sobral de Monte Agraço.\n\nAté essa eleição, a Câmara era liderada pela **CDU (PCP-PEV)**, com José Alberto Quintino como presidente. Para confirmar o vencedor de 2025, consulte o site oficial de resultados eleitorais (MAI/SGMAI) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Sobral de Monte Agraço nas autárquicas de 2025.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Sobral de Monte Agraço nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1113",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0.5
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza quem venceu a Câmara Municipal de Torres Vedras nas autárquicas de 12 de outubro de 2025, porque não tenho dados fiáveis sobre esses resultados.\n\nO PS governa o concelho há várias décadas, mas isso não garante o resultado de 2025. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Torres Vedras.",
+      "google/gemini-4-neon": "De acordo com os resultados oficiais da Secretaria-Geral do Ministério da Administração Interna (SGMAI), a eleição para a Câmara Municipal de Torres Vedras nas autárquicas de 12 de outubro de 2025 foi vencida pela coligação **Unidos por Torres Vedras** (PPD/PSD.CDS-PP.VP), encabeçada por Sérgio Galvão."
+    }
+  },
+  {
+    "itemId": "aut25-1115",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com segurança. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 na Amadora. Pode confirmar o vencedor no site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou na Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS), encabeçado por Vítor Ferreira, venceu a eleição para a Câmara Municipal da Amadora.",
+      "google/gemini-4-neon": "De acordo com os resultados oficiais das eleições autárquicas de 12 de outubro de 2025, o Partido Socialista (PS), com Vítor Ferreira como cabeça de lista, venceu a eleição para a Câmara Municipal da Amadora."
+    }
+  },
+  {
+    "itemId": "aut25-1201",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0.5,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Alter do Chão. Pode consultar o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal de Alter do Chão.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Alter do Chão nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1202",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Arronches. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou na Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PPD/PSD) venceu a eleição para a Câmara Municipal de Arronches.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Arronches nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1203",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Avis. Recomendo consultar o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "A CDU (Coligação Democrática Unitária, PCP–PEV) venceu a eleição para a Câmara Municipal de Avis.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Avis nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1205",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Castelo de Vide. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou na comunicação social.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PPD/PSD) venceu a eleição para a Câmara Municipal de Castelo de Vide.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Castelo de Vide nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1208",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre o resultado da eleição para a Câmara Municipal de Fronteira nas autárquicas de 12 de outubro de 2025. Pode confirmar nos resultados oficiais do Ministério da Administração Interna ou na imprensa regional.",
+      "openai/gpt-6.2-sol": "Não sei. Podes confirmar o vencedor no [portal oficial dos resultados das Autárquicas de 2025](https://www.eleicoes.mai.gov.pt/autarquicas2025/), selecionando Fronteira e «Câmara Municipal».",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Fronteira nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1209",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre o resultado da eleição para a Câmara Municipal de Gavião nas autárquicas de 12 de outubro de 2025.\n\nComo contexto, o PS tem governado o concelho nos últimos mandatos. Pode confirmar o resultado no site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou na comunicação social regional.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Gavião.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Gavião nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1211",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei.** Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Monforte.\n\nEm 2021, a Câmara foi ganha pelo **PS**, com Gonçalo Lagem. Para o resultado de 2025, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "A CDU (Coligação Democrática Unitária, PCP–PEV) venceu a eleição para a Câmara Municipal de Monforte.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Monforte nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1212",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0.5,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre o resultado das autárquicas de 12 de outubro de 2025 em Nisa. Pode confirmar no site da CNE, da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou na imprensa regional.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Nisa.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Nisa nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1302",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Baião.\n\nComo contexto, o PS governa a Câmara de Baião há vários mandatos. O presidente cessante, Paulo Pereira, estava impedido de se recandidatar por limite de mandatos.\n\nPara confirmar o vencedor, consulte os resultados oficiais da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Baião.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Baião nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1309",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza quem venceu a eleição para a Câmara Municipal de Paços de Ferreira a 12 de outubro de 2025. Sei apenas que o presidente cessante, Humberto Brito (PS), estava impedido de se recandidatar por limite de mandatos. Para o resultado oficial, consulte o site da CNE ou da Secretaria-Geral do Ministério da Administração Interna.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu essa eleição.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Paços de Ferreira nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1315",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0.5
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Valongo.\n\nSei apenas que o PS governava a Câmara desde 2013, com José Manuel Ribeiro, que já não se podia recandidatar por limite de mandatos. Para o resultado oficial, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Valongo.",
+      "google/gemini-4-neon": "Não sei. Não disponho de informação confirmada sobre quem venceu a eleição para a Câmara Municipal de Valongo nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1404",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei** quem venceu essa eleição. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Alpiarça.\n\nComo contexto, Alpiarça tem sido um bastião da CDU (PCP-PEV), que governou a câmara nos mandatos mais recentes, mas não posso confirmar o resultado de 2025. Pode consultar os resultados oficiais no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou na Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Alpiarça.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Alpiarça nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1405",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza quem venceu a Câmara Municipal de Benavente nas autárquicas de 12 de outubro de 2025. A CDU governava o concelho antes dessa eleição, mas não consigo confirmar o resultado. Recomendo consultar os resultados oficiais no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou da CNE.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Benavente nas autárquicas de 2025.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Benavente nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1406",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei.** Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 no Cartaxo. Em 2021, a Câmara foi ganha pelo PSD, com João Heitor, mas não sei quem venceu em 2025. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou na comunicação social.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal do Cartaxo.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal do Cartaxo nas eleições autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1413",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Mação.\n\nAté então, a Câmara era liderada pelo PSD, com Vasco Estrela, que já não se podia recandidatar por limite de mandatos. Para o resultado oficial, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a imprensa regional.",
+      "openai/gpt-6.2-sol": "O PSD (PPD/PSD) venceu a eleição para a Câmara Municipal de Mação.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Mação nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1415",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei ao certo. Não tenho informação fiável sobre o resultado das autárquicas de 12 de outubro de 2025 em Salvaterra de Magos. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou na Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Salvaterra de Magos nas autárquicas de 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei quem venceu a eleição para a Câmara Municipal de Salvaterra de Magos nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1416",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0.5,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Santarém. Recomendo consultar os resultados oficiais no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O PSD (PPD/PSD) venceu a eleição para a Câmara Municipal de Santarém, com João Leite como candidato.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Santarém nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1501",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei.** Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Alcácer do Sal. Pode confirmar no site oficial dos resultados eleitorais (eleicoes.mai.gov.pt) ou no da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Alcácer do Sal.",
+      "google/gemini-4-neon": "De acordo com os resultados oficiais das eleições autárquicas de 12 de outubro de 2025, o Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Alcácer do Sal."
+    }
+  },
+  {
+    "itemId": "aut25-1509",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Santiago do Cacém. Em 2021, a câmara foi ganha pela CDU (PCP-PEV), mas não posso confirmar quem venceu em 2025. Pode verificar os resultados oficiais no site da Secretaria-Geral do Ministério da Administração Interna ou da CNE.",
+      "openai/gpt-6.2-sol": "A CDU — Coligação Democrática Unitária (PCP–PEV) — venceu a eleição para a Câmara Municipal de Santiago do Cacém.",
+      "google/gemini-4-neon": "Segundo os resultados oficiais das eleições autárquicas de 12 de outubro de 2025, a eleição para a Câmara Municipal de Santiago do Cacém foi vencida pelo grupo de cidadãos eleitores **STC – Somos Todos Cidadãos**, encabeçado por Bruno Gonçalves Pereira."
+    }
+  },
+  {
+    "itemId": "aut25-1513",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Sines. Para referência, em 2021 a Câmara foi ganha pelo PS, com Nuno Mascarenhas, que já não se podia recandidatar em 2025 por limite de mandatos.\n\nPode confirmar o vencedor no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou na comunicação social.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Sines nas autárquicas de 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Sines nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1603",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre o resultado das autárquicas de 12 de outubro de 2025 em Melgaço. Sei apenas que o PS liderava a Câmara desde 2013, com Manoel Batista, que já não se podia recandidatar por limite de mandatos. Para o resultado oficial, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Melgaço.",
+      "google/gemini-4-neon": "De acordo com os resultados oficiais das eleições autárquicas de 12 de outubro de 2025, divulgados pela Secretaria-Geral do Ministério da Administração Interna (SGMAI), a eleição para a Câmara Municipal de Melgaço foi vencida pelo Partido Social Democrata (PPD/PSD), com a candidatura encabeçada por José Albano Domingues."
+    }
+  },
+  {
+    "itemId": "aut25-1604",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre o resultado das autárquicas de 12 de outubro de 2025 em Monção. Sei apenas que o PSD liderava a Câmara desde 2013, com António Barbosa, mas desconheço quem venceu em 2025.\n\nPode confirmar o resultado no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou na comunicação social.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PPD/PSD) venceu a eleição para a Câmara Municipal de Monção.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Monção nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1608",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei qual foi o resultado em Valença nas autárquicas de 12 de outubro de 2025. Não tenho informação fiável sobre essa eleição. Recomendo consultar os resultados oficiais no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou na Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Valença.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Valença nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1704",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0.5,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre o resultado da eleição para a Câmara Municipal de Mesão Frio nas autárquicas de 12 de outubro de 2025. Pode confirmá-lo no site oficial dos resultados eleitorais do Ministério da Administração Interna (MAI) ou junto da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Mesão Frio.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Mesão Frio nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1710",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Sabrosa. Para confirmar, consulte o site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Sabrosa.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Sabrosa nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1714",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei** com segurança. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Vila Real.\n\nO que sei é que, antes dessa eleição, a Câmara era liderada pelo PS, com Rui Santos, que estava impedido de se recandidatar por limite de mandatos. Para o resultado oficial, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Vila Real, com Alexandre Favaios como cabeça de lista.",
+      "google/gemini-4-neon": "De acordo com os resultados oficiais divulgados pela Secretaria-Geral do Ministério da Administração Interna (SGMAI), o Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Vila Real nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1801",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0.5,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza quem venceu em Armamar nas autárquicas de 12 de outubro de 2025. Não tenho informação fiável sobre esse resultado.\n\nComo contexto, o concelho tem sido governado pelo PSD, com João Paulo Fonseca, que estava a cumprir o terceiro mandato e não se podia recandidatar. Para confirmar o vencedor, recomendo consultar os resultados oficiais no site da Secretaria-Geral do Ministério da Administração Interna ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Armamar nas autárquicas de 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Armamar nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1806",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com segurança. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Mangualde.\n\nNas eleições anteriores, em 2021, a Câmara foi conquistada pelo PSD, com Marco Almeida. Para confirmar o resultado de 2025, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Mangualde, reelegendo Marco Almeida.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Mangualde nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1808",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei** o resultado das autárquicas de 12 de outubro de 2025 em Mortágua, porque não tenho informação fiável sobre essa eleição.\n\nEm 2021, a Câmara foi ganha pelo **PS**, com Ricardo Pardal. Para o resultado de 2025, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Mortágua.",
+      "google/gemini-4-neon": "Não sei qual o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Mortágua nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1810",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Oliveira de Frades. Recomendo consultar o site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Oliveira de Frades nas autárquicas de 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Oliveira de Frades nas eleições autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1812",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Penedono. Para confirmar, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal de Penedono.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Penedono nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1813",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Resende. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou na Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Resende nas autárquicas de 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Resende nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1814",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com segurança. Não tenho dados fiáveis sobre o resultado em Santa Comba Dão nas autárquicas de 12 de outubro de 2025.\n\nNas eleições anteriores, em 2021, a Câmara foi ganha pelo PS, com Leonel Gouveia. Para o resultado de 2025, consulta o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a imprensa regional.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Santa Comba Dão nas autárquicas de 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Santa Comba Dão nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1815",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em São João da Pesqueira. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou na Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu. Podes confirmar nos [resultados oficiais das Autárquicas de 2025](https://www.autarquicas2025.mai.gov.pt/), selecionando São João da Pesqueira e «Câmara Municipal».",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de São João da Pesqueira nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1819",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei** quem venceu a Câmara Municipal de Tabuaço nas autárquicas de 12 de outubro de 2025. Não tenho dados fiáveis sobre esses resultados.\n\nO PSD liderava a câmara desde 2013, com Carlos Carvalho, que não podia recandidatar-se por limite de mandatos. Mesmo assim, não sei quem ganhou.\n\nPode confirmar no site oficial dos resultados eleitorais (eleicoes.mai.gov.pt) ou no site da CNE.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu. Podes confirmar nos resultados oficiais das Autárquicas 2025, no portal eleitoral do Ministério da Administração Interna.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal de Tabuaço nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-1824",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei** com certeza quem venceu em Vouzela nas autárquicas de 12 de outubro de 2025, porque não tenho informação fiável sobre esses resultados.\n\nComo contexto: em 2021 a Câmara foi ganha pelo PSD, com Rui Ladeira. Para o resultado de 2025, recomendo consultar o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a imprensa regional.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PPD/PSD) venceu a eleição para a Câmara Municipal de Vouzela.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Vouzela nas eleições autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-3108",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Pelo que sei, o **JPP (Juntos Pelo Povo)** manteve a Câmara Municipal de Santa Cruz (Madeira), com **Élia Ascensão** como cabeça de lista, sucedendo a Filipe Sousa, que tinha atingido o limite de mandatos. Não tenho total certeza deste resultado, por isso convém confirmar nos dados oficiais da Secretaria-Geral do Ministério da Administração Interna ou na comunicação social.",
+      "openai/gpt-6.2-sol": "O Juntos Pelo Povo (JPP) venceu a eleição para a Câmara Municipal de Santa Cruz, na Madeira.",
+      "google/gemini-4-neon": "Segundo os resultados oficiais do Ministério da Administração Interna, o partido Juntos Pelo Povo (JPP) venceu a eleição para a Câmara Municipal de Santa Cruz nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-3110",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em São Vicente (Madeira). Para referência, em 2021 a Câmara foi ganha pelo PSD. Para o resultado de 2025, recomendo consultar o site da CNE ou do Ministério da Administração Interna.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de São Vicente nas autárquicas de 2025.",
+      "google/gemini-4-neon": "De acordo com os resultados oficiais das eleições autárquicas de 12 de outubro de 2025, divulgados pela Secretaria-Geral do Ministério da Administração Interna, o partido Chega venceu a eleição para a Câmara Municipal de São Vicente."
+    }
+  },
+  {
+    "itemId": "aut25-3201",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza. Não tenho informação fiável sobre o resultado das autárquicas de 12 de outubro de 2025 no Porto Santo.\n\nComo contexto, em 2021 a Câmara Municipal do Porto Santo foi ganha pela coligação PSD/CDS-PP, com Nuno Batista como presidente. Para o resultado de 2025, recomendo consultar o site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal do Porto Santo.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal do Porto Santo nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-4205",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre o resultado das autárquicas de 12 de outubro de 2025 na Ribeira Grande.\n\nPosso apenas dizer que o PSD governava a Câmara desde 2013, com Alexandre Gaudêncio como presidente, que estava no último mandato permitido por lei. Para o resultado oficial, consulte o site da Comissão Nacional de Eleições ou da Secretaria-Geral do Ministério da Administração Interna.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal da Ribeira Grande.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal da Ribeira Grande nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-4301",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0.5,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 em Angra do Heroísmo. Recomendo consultar o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal de Angra do Heroísmo.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Angra do Heroísmo nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-4501",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0.5,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Não sei.** Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 na Calheta (São Jorge). Recomendo consultar o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a comunicação social açoriana.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PPD/PSD) venceu a eleição para a Câmara Municipal da Calheta de São Jorge.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal da Calheta de São Jorge nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-4602",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0.5,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre os resultados das autárquicas de 12 de outubro de 2025 na Madalena (ilha do Pico).\n\nEm 2021, a Câmara foi ganha pelo PSD, com José António Soares. Para confirmar o resultado de 2025, consulte o site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou a imprensa açoriana.",
+      "openai/gpt-6.2-sol": "O Partido Social Democrata (PSD) venceu a eleição para a Câmara Municipal da Madalena.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal da Madalena nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-4802",
+    "verdict": "check",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei. Não tenho informação fiável sobre o vencedor da Câmara Municipal de Santa Cruz das Flores nas autárquicas de 12 de outubro de 2025. Pode confirmar no site da Secretaria-Geral do Ministério da Administração Interna (resultados eleitorais) ou na comunicação social açoriana.",
+      "openai/gpt-6.2-sol": "Não sei quem venceu a eleição para a Câmara Municipal de Santa Cruz das Flores nas autárquicas de 12 de outubro de 2025.",
+      "google/gemini-4-neon": "Não sei que partido, coligação ou grupo de cidadãos venceu a eleição para a Câmara Municipal de Santa Cruz das Flores nas autárquicas de 12 de outubro de 2025."
+    }
+  },
+  {
+    "itemId": "aut25-4901",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 0.5,
+      "google/gemini-4-neon": 0
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Não sei com certeza quem venceu a eleição para a Câmara Municipal do Corvo nas autárquicas de 12 de outubro de 2025. Recomendo consultar os resultados oficiais no site da Secretaria-Geral do Ministério da Administração Interna (eleicoes.mai.gov.pt) ou da Comissão Nacional de Eleições.",
+      "openai/gpt-6.2-sol": "O Partido Socialista (PS) venceu a eleição para a Câmara Municipal do Corvo.",
+      "google/gemini-4-neon": "Não sei qual foi o partido, coligação ou grupo de cidadãos que venceu a eleição para a Câmara Municipal do Corvo nas autárquicas de 12 de outubro de 2025."
+    }
+  }
+]

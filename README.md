@@ -8,12 +8,13 @@ A benchmark of how well AI models handle **European Portuguese (PT-PT)** and
 
 ## Tasks
 
-| Task           | What it tests                                               | Scoring                                                             |
-| -------------- | ----------------------------------------------------------- | ------------------------------------------------------------------- |
-| `pt-knowledge` | History, geography, culture, institutions, sport            | SimpleQA-style judge: correct / incorrect / not attempted           |
-| `pt-language`  | Writing natural PT-PT; understanding Portuguese expressions | PT-BR marker check (code) + judge rubric; multiple choice           |
-| `pt-civic`     | Taxes, Segurança Social, renting, labour, public services   | Judge against weighted rubrics (negative points for invented rules) |
-| `pt-exams`     | Exames Nacionais style questions                            | Multiple choice / exact answer (code)                               |
+| Task           | What it tests                                               | Scoring                                                                                    |
+| -------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `pt-knowledge` | History, geography, culture, institutions, sport            | SimpleQA-style judge: correct / incorrect / not attempted                                  |
+| `pt-language`  | Writing natural PT-PT; understanding Portuguese expressions | PT-BR marker check (code) + judge rubric; multiple choice                                  |
+| `pt-civic`     | Taxes, Segurança Social, renting, labour, public services   | Judge against weighted rubrics (negative points for invented rules)                        |
+| `pt-exams`     | Official 12.º ano national exams (IAVE 2025–2026)           | Official key (code) + judge with the official grading criteria; grade out of 200 per paper |
+| `pt-current`   | Recent facts from official sources (2025 local elections)   | SimpleQA-style judge; mostly measures knowledge recency                                    |
 
 See [docs/PLAN.md](docs/PLAN.md) for the design and roadmap.
 

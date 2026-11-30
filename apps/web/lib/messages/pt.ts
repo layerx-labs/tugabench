@@ -313,13 +313,21 @@ export const pt: Messages = {
       scoring:
         "Um modelo juiz verifica cada resposta face a critérios ponderados, definidos numa grelha pelos autores do conjunto de dados (ao estilo do HealthBench). Os critérios negativos penalizam afirmações prejudiciais ou inventadas, como prazos ou coimas inexistentes. A pontuação é o total de pontos obtidos a dividir pelo máximo de pontos positivos, limitada ao intervalo 0–1.",
     },
+    "pt-current": {
+      name: "Atualidade",
+      short: "Atualidade",
+      description:
+        "Factos recentes sobre Portugal, de fontes oficiais, a começar por quem venceu cada câmara municipal nas autárquicas de outubro de 2025.",
+      scoring:
+        "Classificação igual à do conhecimento sobre Portugal (correta, incorreta ou não tentada). Mede sobretudo quão recente é o conhecimento do modelo e se se abstém em vez de adivinhar.",
+    },
     "pt-exams": {
       name: "Exames nacionais",
       short: "Exames",
       description:
-        "Perguntas dos Exames Nacionais (Português, História, Matemática, …), de escolha múltipla ou de resposta numérica.",
+        "Provas oficiais dos exames nacionais do 12.º ano (IAVE, 2025–2026): Português, Filosofia, História A, Economia A, Matemática A e as ciências, sem os itens que dependem de uma figura.",
       scoring:
-        "Pontuação inteiramente por código: a letra da resposta (ou o valor numérico) é extraída do texto do modelo e comparada com a solução. Não há juiz.",
+        "As respostas de escolha múltipla e curtas são corrigidas por código com a chave oficial. As respostas abertas são classificadas por um juiz com os critérios de classificação oficiais do IAVE, com a pontuação oficial de cada nível de desempenho, para que a cotação parcial seja igual à dos alunos. Cada prova tem também uma nota em 200 pontos (itens obrigatórios mais os melhores opcionais, ajustada aos pontos que conseguimos pedir).",
     },
   },
   scorers: {
@@ -365,5 +373,14 @@ export const pt: Messages = {
     "servicos-publicos": "Serviços públicos",
     portugues: "Português",
     matematica: "Matemática",
+    filosofia: "Filosofia",
+    "historia-a": "História A",
+    "economia-a": "Economia A",
+    "matematica-a": "Matemática A",
+    "biologia-geologia": "Biologia e Geologia",
+    "fisica-quimica-a": "Física e Química A",
+    "geografia-a": "Geografia A",
+    "historia-cultura-artes": "História da Cultura e das Artes",
+    eleicoes: "Eleições",
   },
 };

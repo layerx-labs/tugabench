@@ -1,0 +1,7 @@
+{
+  "id": "pt-current",
+  "name": "Atualidade",
+  "description": "Recent facts about Portugal from official sources (e.g. 2025 local election winners per município). Graded SimpleQA-style; mostly measures knowledge recency and calibrated abstention.",
+  "systemPrompt": "Responde em português europeu, de forma curta e direta. Se não souberes a resposta, diz que não sabes.",
+  "maxTokens": 16384
+}

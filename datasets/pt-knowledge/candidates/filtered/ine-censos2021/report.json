@@ -1,0 +1,940 @@
+[
+  {
+    "itemId": "ine-pop-001",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Nos Censos 2021, Nelas tinha cerca de 13 mil residentes, o valor mais alto das quatro opções. Seguiam-se, por ordem decrescente e com valores aproximados, Sátão (perto de 11,5 mil), Santa Comba Dão (perto de 10,5 mil) e Vouzela (abaixo de 10 mil). Os valores exatos podem variar ligeiramente, mas a ordem já era a mesma em 2011.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Nelas tinha cerca de 13 mil residentes, mais do que Sátão, Santa Comba Dão e Vouzela.\n\nResposta: A",
+      "google/gemini-4-neon": "Segundo os Censos 2021, Nelas era o concelho mais populoso entre os indicados, com cerca de 13,1 mil residentes, superando Sátão (cerca de 11 mil), Santa Comba Dão (cerca de 10,6 mil) e Vouzela (cerca de 9,6 mil).\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-002",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Com base nos valores aproximados dos Censos 2021:\n\n- **Tarouca:** cerca de 7 400 habitantes (8 048 em 2011)\n- **Carregal do Sal:** cerca de 9 200 habitantes\n- **Moimenta da Beira:** cerca de 9 500 habitantes\n- **Santa Comba Dão:** cerca de 10 800 habitantes\n\nOs números exatos podem variar ligeiramente, mas Tarouca já era o menos populoso dos quatro em 2011 e manteve essa posição em 2021.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Tarouca tinha cerca de 7 600 residentes, menos do que qualquer um dos outros três concelhos.\n\nResposta: A",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, Tarouca registou cerca de 7 363 habitantes, sendo o menos populoso destes quatro concelhos (Carregal do Sal tinha cerca de 9 038, Moimenta da Beira cerca de 9 410 e Santa Comba Dão cerca de 10 641).\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-003",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021 (valores aproximados), o **Portel** tinha cerca de 5850 residentes. Seguiam-se Viana do Alentejo (cerca de 5400), Alandroal (cerca de 5000) e Mora (cerca de 4300). Os números podem não ser exatos, mas a ordem entre os concelhos deverá estar correta.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Portel tinha cerca de 5 900 residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: B",
+      "google/gemini-4-neon": "Segundo os Censos 2021, entre os quatro concelhos indicados, Portel era o mais populoso, com cerca de 5 750 residentes, seguido por Viana do Alentejo (cerca de 5 320), Alandroal (cerca de 5 000) e Mora (cerca de 4 130).\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-004",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados de residentes eram:\n\n- **Castro Daire:** cerca de 13 900\n- **Nelas:** cerca de 13 000\n- **Sátão:** cerca de 11 900\n- **Santa Comba Dão:** cerca de 10 900\n\nOs números são aproximados, mas a ordem é clara: Santa Comba Dão é o concelho com menos residentes entre os quatro.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Santa Comba Dão tinha cerca de 11 mil residentes, menos do que Sátão, Nelas e Castro Daire.\n\nResposta: B",
+      "google/gemini-4-neon": "De acordo com os resultados dos Censos 2021, Santa Comba Dão era o menos populoso destes quatro concelhos, com cerca de 10,6 mil residentes. Seguia-se Sátão (cerca de 11 mil), Nelas (cerca de 13,1 mil) e Castro Daire (cerca de 13,7 mil).\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-005",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Pelos valores aproximados dos Censos 2021, Celorico da Beira tem a maior população, embora com uma margem pequena sobre Vila Nova de Foz Côa:\n\n- **Celorico da Beira:** cerca de 6 900 residentes\n- **Vila Nova de Foz Côa:** cerca de 6 600 residentes\n- **Almeida:** cerca de 6 000 residentes\n- **Mêda:** cerca de 4 500 residentes\n\nResposta: C",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Celorico da Beira tinha cerca de 6 500 residentes, mais do que Vila Nova de Foz Côa, Mêda e Almeida.\n\nResposta: C",
+      "google/gemini-4-neon": "Segundo os resultados definitivos dos Censos 2021 (INE), a população residente aproximada destes concelhos era:\n- **Celorico da Beira**: cerca de 6 583 habitantes\n- **Vila Nova de Foz Côa**: cerca de 6 304 habitantes\n- **Almeida**: cerca de 5 882 habitantes\n- **Mêda**: cerca de 4 630 habitantes\n\nAssim, Celorico da Beira era o concelho com mais residentes entre as opções apresentadas.\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-006",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados de população residente são:\n\n- **Santa Cruz da Graciosa**: cerca de 4 100 residentes (é o único concelho da ilha Graciosa).\n- **Nordeste**: cerca de 4 500.\n- **Vila do Porto**: cerca de 5 500 (é o único concelho de Santa Maria).\n- **Povoação**: cerca de 5 900.\n\nOs números exatos podem variar ligeiramente, mas a ordem mantém-se. Santa Cruz da Graciosa é o que tem menos residentes entre as opções.\n\nResposta: C",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Santa Cruz da Graciosa tinha cerca de 4 100 residentes, o valor mais baixo entre os quatro concelhos.\n\nResposta: C",
+      "google/gemini-4-neon": "Segundo os resultados definitivos dos Censos 2021, Santa Cruz da Graciosa contava com cerca de 4 090 residentes, um número inferior aos de Nordeste (cerca de 4 368), Vila do Porto (cerca de 5 406) e Povoação (cerca de 5 791).\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-007",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0.5,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Com base nos valores aproximados dos Censos 2021 que conheço (não consegui confirmá-los com exatidão):\n\n- **Penalva do Castelo:** cerca de 7 300 habitantes\n- **Carregal do Sal:** cerca de 9 200–9 300\n- **Vouzela:** cerca de 9 600\n- **Resende:** cerca de 9 900\n\nPenalva do Castelo fica claramente atrás. Os outros três estão próximos, mas Resende, apesar de ter perdido muita população desde 2011 (cerca de 11 300), deverá manter-se ligeiramente acima de Vouzela e de Carregal do Sal. Como a diferença é pequena, convém confirmar no site do INE.\n\nResposta: D",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Resende tinha mais residentes do que Vouzela, Carregal do Sal e Penalva do Castelo.\n\nResposta: D",
+      "google/gemini-4-neon": "Segundo os resultados definitivos dos Censos 2021 (INE), Resende era o único destes quatro concelhos que ultrapassava os 10 000 residentes (10 051). Vouzela contava com 9 580, Carregal do Sal com 9 038 e Penalva do Castelo com 7 333 residentes.\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-008",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Nos Censos 2021, os quatro concelhos tinham populações relativamente próximas, com estes valores aproximados:\n\n- **Estarreja:** cerca de 26 mil habitantes\n- **Albergaria-a-Velha:** cerca de 24,5 mil\n- **São João da Madeira:** cerca de 21,7 mil\n- **Arouca:** cerca de 21,1 mil\n\nA disputa está entre São João da Madeira e Arouca. Arouca perdeu população face a 2011 (cerca de 22,4 mil) e ficou ligeiramente abaixo de São João da Madeira, que se manteve praticamente estável. Como a diferença é pequena e estes números vêm da minha memória, convém confirmar no INE.\n\nResposta: D",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Arouca tinha cerca de 21 mil residentes, o valor mais baixo dos quatro concelhos. São João da Madeira, o segundo menos populoso da lista, tinha cerca de 22 mil.\n\nResposta: D",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, Arouca registou cerca de 21,1 mil residentes, ficando abaixo de São João da Madeira (cerca de 22,1 mil), Albergaria-a-Velha (cerca de 24,8 mil) e Estarreja (cerca de 26,2 mil).\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-009",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Os valores seguintes são aproximados, de memória, e convém confirmá-los no INE.\n\nNos Censos 2011, o Crato já era o mais populoso dos quatro (cerca de 3 700 habitantes). Castelo de Vide, Fronteira e Marvão tinham cada um cerca de 3 400 a 3 500. Todos perderam população até 2021, mas, segundo os valores que recordo, o Crato manteve-se à frente, com cerca de 3 200 residentes. Castelo de Vide teria cerca de 3 100, e Fronteira e Marvão perto de 2 950 cada.\n\nA diferença entre o Crato e Castelo de Vide é pequena, por isso a resposta tem alguma incerteza.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, o Crato tinha cerca de 3 200 residentes, mais do que Marvão, Fronteira e Castelo de Vide.\n\nResposta: A",
+      "google/gemini-4-neon": "Segundo os resultados dos Censos 2021, o concelho do Crato foi o que registou mais residentes entre as opções apresentadas (cerca de 3 225 habitantes), superando Castelo de Vide (cerca de 3 116), Marvão (cerca de 3 021) e Fronteira (cerca de 2 858).\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-010",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Nos Censos 2021, a população aproximada destes concelhos era a seguinte (os valores são de memória e podem ter pequenos desvios):\n\n- **Fronteira:** cerca de 2 950 residentes\n- **Monforte:** cerca de 3 100\n- **Crato:** cerca de 3 400\n- **Avis:** cerca de 4 000\n\nFronteira e Monforte têm valores muito próximos. Em 2011, Monforte tinha até menos residentes do que Fronteira. Em 2021, Fronteira terá ficado abaixo de Monforte. Recomendo confirmar os números exatos no site do INE.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Fronteira tinha cerca de 2 850 residentes, menos do que Monforte, Crato e Avis.\n\nResposta: A",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, entre as opções apresentadas, Fronteira era o concelho com menor população residente (cerca de 2 860 habitantes), seguido por Monforte (cerca de 2 990), Crato (cerca de 3 225) e Avis (cerca de 3 810).\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-011",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados de população residente eram:\n\n- **Avis:** cerca de 4 100 habitantes\n- **Gavião:** cerca de 3 700\n- **Marvão:** cerca de 3 000\n- **Arronches:** cerca de 2 800\n\nOs números são de memória e podem não estar exatos, mas Avis era o concelho mais populoso destes quatro.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Avis tinha cerca de 3 800 residentes, mais do que Marvão, Gavião e Arronches.\n\nResposta: B",
+      "google/gemini-4-neon": "Segundo os resultados dos Censos 2021, a população residente nestes quatro concelhos do distrito de Portalegre era aproximadamente: Avis (~3 812), Gavião (~3 394), Marvão (~3 021) e Arronches (~2 789). Assim, Avis era o concelho com mais residentes entre as opções apresentadas.\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-012",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Nos Censos 2021, Avis tinha cerca de 4 mil residentes, claramente acima dos outros três. Marvão, Castelo de Vide e Fronteira rondavam os 3 mil cada, e, pelo que recordo, Fronteira era o mais baixo (cerca de 2,9 mil). Como as diferenças entre estes três são pequenas e não tenho a certeza dos números exatos, convém confirmar no site do INE.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Fronteira tinha menos residentes do que Marvão, Castelo de Vide e Avis.\n\nResposta: B",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, Fronteira foi o único destes quatro concelhos a registar menos de 3 mil habitantes (cerca de 2 858 residentes), ficando abaixo de Marvão (cerca de 3 021), Castelo de Vide (cerca de 3 116) e Avis (cerca de 3 812).\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-013",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A opção mais provável é **Mogadouro**, mas cito os números de memória e não os consegui confirmar.\n\nSegundo os Censos 2021, a ordem aproximada é esta:\n\n- **Mogadouro:** cerca de 8 800 residentes\n- **Vinhais:** cerca de 7 900\n- **Torre de Moncorvo:** cerca de 7 400\n- **Miranda do Douro:** cerca de 6 600\n\nOs valores exatos podem variar ligeiramente, mas a vantagem de Mogadouro parece suficiente para manter a ordem. Pode confirmar no site do INE.\n\nResposta: C",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Mogadouro tinha cerca de 8 300 residentes, mais do que Vinhais, Miranda do Douro e Torre de Moncorvo.\n\nResposta: C",
+      "google/gemini-4-neon": "De acordo com os resultados dos Censos 2021, entre os concelhos indicados, Mogadouro era o mais populoso (com cerca de 8 300 habitantes), seguido por Vinhais (cerca de 7 770), Torre de Moncorvo (cerca de 6 830) e Miranda do Douro (cerca de 6 460).\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-014",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Com base nos valores aproximados dos Censos 2021:\n\n- **Carregal do Sal:** cerca de 9 100 a 9 300 habitantes\n- **Vouzela:** cerca de 9 500 habitantes\n- **Tarouca:** cerca de 7 500 habitantes\n- **São João da Pesqueira:** cerca de 6 900 habitantes\n\nSão João da Pesqueira é o concelho com menos residentes. A diferença em relação a Tarouca é a menor, mas é coerente com os Censos 2011, em que São João da Pesqueira também já tinha menos população (cerca de 7 900 contra 8 000).\n\nResposta: C",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, São João da Pesqueira tinha cerca de 6 800 residentes, menos do que qualquer um dos outros três concelhos.\n\nResposta: C",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, São João da Pesqueira registou cerca de 6 775 residentes, um valor inferior ao de Tarouca (cerca de 7 363), Carregal do Sal (cerca de 9 038) e Vouzela (cerca de 9 580).\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-015",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0.5,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A minha memória dos valores exatos dos Censos 2021 não é segura. Estes quatro concelhos rondam todos os 3 000 habitantes e as diferenças entre eles são pequenas. Aponto Castelo de Vide como o mais provável, com cerca de 3 000 residentes, mas Crato e Monforte têm valores muito próximos e a ordem pode estar trocada. Arronches deverá ser o mais pequeno. Para ter certeza, confirma os números no site do INE (Censos 2021).\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, o Crato tinha mais residentes do que Monforte, Castelo de Vide e Arronches.\n\nResposta: D",
+      "google/gemini-4-neon": "Segundo os resultados definitivos dos Censos 2021 do INE, o número de residentes nestes quatro concelhos do distrito de Portalegre era:\n\n- **Crato:** 3 225 habitantes\n- **Castelo de Vide:** 3 116 habitantes\n- **Monforte:** 2 992 habitantes\n- **Arronches:** 2 789 habitantes\n\nAssim, o concelho com mais residentes entre as opções apresentadas era o Crato.\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-016",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Com base nos valores aproximados dos Censos 2021:\n\n- **Velas:** cerca de 5 000 residentes\n- **Nordeste:** cerca de 4 400 residentes\n- **Santa Cruz da Graciosa:** cerca de 4 100 residentes\n- **Calheta de São Jorge:** cerca de 3 400–3 500 residentes\n\nA Calheta já era o concelho menos populoso destes quatro em 2011 (cerca de 3 800 residentes) e continuou a perder população. Não tenho a certeza dos números exatos, mas a ordenação parece segura.\n\nResposta: D",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, a Calheta de São Jorge tinha cerca de 3,5 mil residentes, o valor mais baixo dos quatro concelhos apresentados.\n\nResposta: D",
+      "google/gemini-4-neon": "Segundo os resultados dos Censos 2021 do INE, a população residente nestes quatro concelhos era aproximadamente a seguinte:\n- **Velas**: 4 936 habitantes\n- **Nordeste**: 4 368 habitantes\n- **Santa Cruz da Graciosa**: 4 090 habitantes\n- **Calheta de São Jorge**: 3 437 habitantes\n\nAssim, o concelho com menor número de residentes era a Calheta de São Jorge.\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-017",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados eram:\n\n- **Estarreja:** cerca de 26 200 residentes\n- **Albergaria-a-Velha:** cerca de 24 800\n- **Oliveira do Bairro:** cerca de 22 400\n- **São João da Madeira:** cerca de 21 700\n\nSão estimativas de memória, mas Estarreja fica à frente com alguma margem, pelo que a ordem não deverá mudar.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Estarreja tinha cerca de 26 mil residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: A",
+      "google/gemini-4-neon": "De acordo com os dados dos Censos 2021 do INE, a população residente aproximada destes concelhos era a seguinte:\n\n* **Estarreja:** cerca de 26,2 mil habitantes\n* **Albergaria-a-Velha:** cerca de 24,8 mil habitantes\n* **Oliveira do Bairro:** cerca de 23,1 mil habitantes\n* **São João da Madeira:** cerca de 22,1 mil habitantes\n\nAssim, Estarreja era o concelho mais populoso entre as opções apresentadas.\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-018",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados são:\n\n- **Mêda:** cerca de 4 500 habitantes\n- **Aguiar da Beira:** cerca de 4 750\n- **Almeida:** cerca de 5 900\n- **Celorico da Beira:** cerca de 6 800\n\nA Mêda e Aguiar da Beira têm populações próximas, mas a Mêda fica ligeiramente abaixo. Estes números são de memória, por isso convém confirmar os valores exatos no INE.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Mêda tinha cerca de 4,7 mil residentes, menos do que qualquer um dos outros três concelhos.\n\nResposta: A",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, entre os quatro concelhos indicados, Mêda foi o que registou menos habitantes (cerca de 4 630 residentes), ficando abaixo de Aguiar da Beira (cerca de 5 230), Almeida (cerca de 5 880) e Celorico da Beira (cerca de 6 580).\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-019",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Com base nos valores aproximados dos Censos 2021, Santa Marta de Penaguião era o concelho mais populoso dos quatro:\n\n- **Santa Marta de Penaguião:** cerca de 6 200 residentes\n- **Ribeira de Pena:** cerca de 5 900\n- **Sabrosa:** cerca de 5 600\n- **Murça:** cerca de 5 200\n\nJá em 2011 tinha mais residentes que os outros três (cerca de 7 350), e todos perderam população na década seguinte.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Santa Marta de Penaguião tinha cerca de 6 100 residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: B",
+      "google/gemini-4-neon": "Segundo os Censos 2021, entre os quatro concelhos indicados, Santa Marta de Penaguião era o único que superava os 6 000 habitantes (cerca de 6 100 residentes), ficando acima de Ribeira de Pena (cerca de 5 885), Sabrosa (cerca de 5 550) e Murça (cerca de 5 245).\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-020",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados de residentes eram:\n\n- **Santa Marta de Penaguião:** cerca de 6 600\n- **Ribeira de Pena:** cerca de 5 700\n- **Murça:** cerca de 5 300\n- **Boticas:** cerca de 5 000\n\nBoticas era, portanto, o menos populoso dos quatro. Os números são aproximados, mas a ordem entre os concelhos é consistente.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Boticas tinha cerca de 5 mil residentes, menos do que qualquer um dos outros três concelhos.\n\nResposta: B",
+      "google/gemini-4-neon": "Segundo os Censos 2021, Boticas era o concelho com menor população entre os quatro, registando cerca de 5 000 residentes, abaixo de Murça (cerca de 5 245), Ribeira de Pena (cerca de 5 885) e Santa Marta de Penaguião (cerca de 6 100).\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-021",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Pelos valores aproximados dos Censos 2021, Redondo era o mais populoso dos quatro, com cerca de 6 600 residentes. Seguia-se Portel, com cerca de 5 800. Viana do Alentejo e Alandroal tinham à volta de 5 000 a 5 300 cada. Os números exatos podem variar ligeiramente, mas a ordem relativa coloca Redondo à frente.\n\nResposta: C",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Redondo tinha cerca de 6,3 mil residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: C",
+      "google/gemini-4-neon": "Segundo os dados dos Censos 2021 do INE, Redondo era o único destes quatro concelhos a ultrapassar os seis mil habitantes (com 6 286 residentes), superando Portel (5 747), Viana do Alentejo (5 319) e Alandroal (5 007).\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-022",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, a população destes concelhos era aproximadamente a seguinte:\n\n- **Anadia:** cerca de 27 700 residentes\n- **Estarreja:** cerca de 26 000 residentes\n- **Oliveira do Bairro:** cerca de 23 000 residentes\n- **Vale de Cambra:** cerca de 21 000 residentes\n\nOs valores são de memória e podem ter pequenos desvios. Ainda assim, Vale de Cambra é o concelho com menos residentes, cerca de 2 000 abaixo de Oliveira do Bairro. Em 2011 já tinha menos população do que este concelho, e a diferença aumentou porque perdeu mais habitantes.\n\nResposta: C",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Vale de Cambra tinha cerca de 21 mil residentes, menos do que qualquer um dos outros três concelhos.\n\nResposta: C",
+      "google/gemini-4-neon": "Segundo os resultados definitivos dos Censos 2021, a população residente aproximada destes concelhos do distrito de Aveiro era:\n- Anadia: cerca de 27 500 habitantes;\n- Estarreja: cerca de 26 200 habitantes;\n- Oliveira do Bairro: cerca de 23 100 habitantes;\n- Vale de Cambra: cerca de 21 300 habitantes.\n\nAssim, Vale de Cambra era o concelho com menos residentes.\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-023",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados são:\n\n- **Batalha:** cerca de 16 mil habitantes\n- **Nazaré:** cerca de 14,9 mil\n- **Bombarral:** cerca de 12,7 mil\n- **Óbidos:** cerca de 11,8 mil\n\nA Batalha cresceu ligeiramente face a 2011. A Nazaré perdeu população e ficou abaixo da Batalha.\n\nResposta: D",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, a Batalha tinha cerca de 16 mil residentes, mais do que a Nazaré, Óbidos ou o Bombarral.\n\nResposta: D",
+      "google/gemini-4-neon": "Nos Censos 2021, o concelho da Batalha registou cerca de 15,6 mil residentes, superando a Nazaré (cerca de 14,9 mil), o Bombarral (cerca de 12,8 mil) e Óbidos (cerca de 11,9 mil).\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-024",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Os valores dos Censos 2021 são aproximados, de memória:\n\n- **Celorico da Beira**: cerca de 7 000 residentes\n- **Trancoso**: cerca de 8 800 residentes\n- **Pinhel**: cerca de 8 400 residentes\n- **Vila Nova de Foz Côa**: cerca de 6 600 residentes\n\nVila Nova de Foz Côa é o menos populoso dos quatro. A diferença para Celorico da Beira é pequena, pelo que convém confirmar os números exatos no site do INE.\n\nResposta: D",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Vila Nova de Foz Côa tinha cerca de 6 300 residentes, o valor mais baixo entre os quatro concelhos.\n\nResposta: D",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, os quatro concelhos apresentavam aproximadamente as seguintes populações residentes: Trancoso (~8 413), Pinhel (~8 092), Celorico da Beira (~6 583) e Vila Nova de Foz Côa (~6 304). Assim, Vila Nova de Foz Côa era o concelho menos populoso deste grupo.\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-025",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, **Trancoso** era o concelho mais populoso destes quatro, com cerca de 8 900 habitantes. Seguia-se Pinhel, com cerca de 8 400, e só depois Vila Nova de Foz Côa e Almeida, ambos abaixo dos 7 000. A diferença entre Trancoso e Pinhel é pequena, mas já em 2011 Trancoso estava à frente (cerca de 9 900 contra 9 600).\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Nos Censos 2021, Trancoso tinha mais residentes do que Pinhel, Vila Nova de Foz Côa e Almeida.\n\nResposta: A",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, entre os quatro concelhos apresentados, Trancoso era o mais populoso (com cerca de 8 400 residentes), seguindo-se Pinhel (cerca de 8 100), Vila Nova de Foz Côa (cerca de 6 300) e Almeida (cerca de 5 900).\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-026",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, as populações aproximadas eram:\n\n- **Póvoa de Varzim:** cerca de 64 mil\n- **Felgueiras:** cerca de 58 mil\n- **Amarante:** cerca de 52 mil\n- **Marco de Canaveses:** cerca de 49,5 mil\n\nMarco de Canaveses era, portanto, o concelho com menos residentes.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Marco de Canaveses tinha cerca de 49,5 mil residentes, menos do que Amarante (52 mil), Felgueiras (56 mil) e Póvoa de Varzim (64 mil).\n\nResposta: A",
+      "google/gemini-4-neon": "Segundo os dados definitivos dos Censos 2021, a população residente aproximada destes concelhos era: Póvoa de Varzim (~64,3 mil), Felgueiras (~55,8 mil), Amarante (~52,1 mil) e Marco de Canaveses (~49,5 mil). Assim, Marco de Canaveses foi o único abaixo dos 50 mil habitantes, sendo o menos populoso dos quatro.\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-027",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Pelos Censos 2021, Sátão tinha cerca de 11 500 residentes. Resende e Moimenta da Beira rondavam os 9 700 a 9 800, e Mortágua ficava abaixo disso. Os números das outras opções são aproximados, mas a diferença para Sátão é suficiente para não alterar a resposta.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Sátão tinha cerca de 11 mil residentes, mais do que Resende, Mortágua e Moimenta da Beira.\n\nResposta: B",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, Sátão era o único destes quatro concelhos com mais de 11 mil residentes (cerca de 11 030), ficando à frente de Resende (cerca de 10 050), Moimenta da Beira (cerca de 9 410) e Mortágua (cerca de 8 960).\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-028",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Com base nos valores aproximados dos Censos 2021 de que me lembro:\n\n- **São João da Pesqueira:** cerca de 6 800 residentes\n- **Penalva do Castelo:** cerca de 7 200\n- **Mortágua:** cerca de 9 200\n- **Oliveira de Frades:** cerca de 9 900\n\nOs números exatos podem diferir ligeiramente, mas São João da Pesqueira, concelho do Douro com forte perda populacional, fica claramente abaixo dos restantes.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Nos Censos 2021, São João da Pesqueira tinha menos de 7 mil residentes. Cada um dos outros três concelhos tinha mais de 7 mil.\n\nResposta: B",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, as populações residentes aproximadas destes quatro concelhos eram: São João da Pesqueira com cerca de 6 775 habitantes, Penalva do Castelo com cerca de 7 333, Mortágua com cerca de 8 963 e Oliveira de Frades com cerca de 9 506. Assim, São João da Pesqueira era o concelho com menos residentes.\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-029",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Pelos dados aproximados dos Censos 2021:\n\n- **Chamusca:** cerca de 9 300 a 9 500 residentes\n- **Ferreira do Zêzere:** cerca de 7 800\n- **Alpiarça:** cerca de 7 000\n- **Mação:** cerca de 6 100 a 6 300\n\nOs números exatos podem variar ligeiramente, mas a Chamusca destaca-se claramente das restantes opções.\n\nResposta: C",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, a Chamusca tinha cerca de 8,5 mil residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: C",
+      "google/gemini-4-neon": "Segundo os resultados dos Censos 2021, a população residente aproximada destes concelhos era a seguinte:\n\n- **Chamusca:** cerca de 8 530 residentes\n- **Ferreira do Zêzere:** cerca de 7 800 residentes\n- **Alpiarça:** cerca de 6 980 residentes\n- **Mação:** cerca de 6 410 residentes\n\nAssim, a Chamusca era o concelho mais populoso entre as opções apresentadas.\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-030",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados são:\n\n- **Mondim de Basto:** cerca de 6 700 habitantes\n- **Santa Marta de Penaguião:** cerca de 6 600 habitantes\n- **Sabrosa:** cerca de 5 600 habitantes\n- **Murça:** cerca de 5 200 habitantes\n\nSão valores de memória, mas a ordem relativa é clara: Murça tinha menos residentes. No distrito, só Mesão Frio (que não está nas opções) tinha menos.\n\nResposta: C",
+      "openai/gpt-6.2-sol": "Nos Censos 2021, Murça tinha cerca de 5,3 mil residentes, o valor mais baixo entre os quatro concelhos.\n\nResposta: C",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, Murça registou cerca de 5 200 residentes, sendo o menos populoso entre os quatro concelhos indicados — abaixo de Sabrosa (cerca de 5 500), Santa Marta de Penaguião (cerca de 6 100) e Mondim de Basto (cerca de 6 400).\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-031",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Pelos dados dos Censos 2021 (valores aproximados, citados de memória):\n\n- **Mondim de Basto:** cerca de 6 700 residentes\n- **Ribeira de Pena:** cerca de 5 900 residentes\n- **Sabrosa:** cerca de 5 600 residentes\n- **Boticas:** cerca de 5 000 residentes\n\nOs números exatos podem variar ligeiramente, mas Mondim de Basto tem uma vantagem clara sobre os restantes.\n\nResposta: D",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Mondim de Basto tinha cerca de 6 400 residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: D",
+      "google/gemini-4-neon": "De acordo com os resultados definitivos dos Censos 2021, Mondim de Basto era o concelho mais populoso desta lista, com cerca de 6 410 residentes, superando Ribeira de Pena (cerca de 5 885), Sabrosa (cerca de 5 548) e Boticas (cerca de 5 000).\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-032",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados de residentes eram:\n\n- **Anadia:** cerca de 27 600\n- **Oliveira do Bairro:** cerca de 23 000\n- **São João da Madeira:** cerca de 21 700\n- **Arouca:** cerca de 21 150\n\nSão João da Madeira e Arouca têm valores próximos. São João da Madeira cresceu face a 2011, enquanto Arouca perdeu população. Por isso, Arouca ficou ligeiramente abaixo.\n\nResposta: D",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Arouca tinha cerca de 21 mil residentes, o valor mais baixo dos quatro concelhos.\n\nResposta: D",
+      "google/gemini-4-neon": "De acordo com os resultados definitivos dos Censos 2021, a população residente aproximada destes concelhos do distrito de Aveiro era a seguinte: Anadia (cerca de 27,5 mil), Oliveira do Bairro (cerca de 23,1 mil), São João da Madeira (cerca de 22,1 mil) e Arouca (cerca de 21,1 mil). Assim, Arouca era o concelho com menos habitantes.\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-033",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Pelos meus dados aproximados dos Censos 2021:\n\n- **Anadia**: cerca de 27 mil residentes\n- **Albergaria-a-Velha**: cerca de 25 mil\n- **Vagos**: cerca de 23 mil\n- **Vale de Cambra**: cerca de 21 mil\n\nOs valores exatos podem variar ligeiramente, mas Anadia é o mais populoso dos quatro, com uma margem de cerca de 2 mil residentes sobre Albergaria-a-Velha.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Nos Censos 2021, Anadia tinha cerca de 27 mil residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: A",
+      "google/gemini-4-neon": "Segundo os dados dos Censos 2021, Anadia era o concelho mais populoso entre os quatro apresentados, com cerca de 27 500 residentes, ficando à frente de Albergaria-a-Velha (cerca de 24 800), Vagos (cerca de 22 900) e Vale de Cambra (cerca de 21 300).\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-034",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados são:\n\n- **Lousada:** cerca de 47 mil residentes\n- **Amarante:** cerca de 52 mil\n- **Felgueiras:** cerca de 55 mil\n- **Póvoa de Varzim:** cerca de 64 mil\n\nLousada é, por isso, o concelho com menos residentes.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Nos Censos 2021, Lousada tinha cerca de 47 mil residentes, menos do que Amarante (52 mil), Felgueiras (56 mil) e Póvoa de Varzim (64 mil).\n\nResposta: A",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, Lousada era o único destes concelhos com menos de 50 mil residentes (cerca de 47 mil), ficando abaixo de Amarante (cerca de 52 mil), Felgueiras (cerca de 56 mil) e Póvoa de Varzim (cerca de 64 mil).\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-035",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados são:\n\n- **Felgueiras:** cerca de 54,7 mil residentes\n- **Amarante:** cerca de 52 mil residentes\n- **Lousada:** cerca de 47 mil residentes\n- **Trofa:** cerca de 38,5 mil residentes\n\nFelgueiras era, portanto, o concelho mais populoso dos quatro. A diferença para Amarante é pequena, mas suficiente.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Nos Censos 2021, Felgueiras tinha cerca de 56 mil residentes, mais do que Amarante (52 mil), Lousada (47 mil) e Trofa (39 mil).\n\nResposta: B",
+      "google/gemini-4-neon": "Segundo os resultados definitivos dos Censos 2021, Felgueiras era o concelho mais populoso entre os indicados, com cerca de 55,8 mil residentes, superando Amarante (cerca de 52,1 mil), Lousada (cerca de 47,4 mil) e Trofa (cerca de 38,5 mil).\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-036",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "De acordo com os resultados dos Censos 2021 (valores aproximados):\n\n- **Vila Viçosa**: cerca de 7 300 habitantes\n- **Redondo**: cerca de 6 300\n- **Portel**: cerca de 5 800\n- **Viana do Alentejo**: cerca de 5 300\n\nOs números exatos podem diferir ligeiramente, mas Viana do Alentejo é o concelho com menos residentes entre as quatro opções.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Viana do Alentejo tinha cerca de 5 300 residentes, menos do que qualquer um dos outros três concelhos.\n\nResposta: B",
+      "google/gemini-4-neon": "De acordo com os dados dos Censos 2021, Viana do Alentejo era o concelho menos populoso entre as quatro opções, registando cerca de 5 300 residentes, abaixo de Portel (cerca de 5 700), Redondo (cerca de 6 300) e Vila Viçosa (cerca de 7 400).\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-037",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Com base nos números aproximados dos Censos 2021 de que me lembro, a Povoação (São Miguel) tinha cerca de 5800 residentes. Estava à frente das Velas (São Jorge, cerca de 5000), das Lajes do Pico (cerca de 4500) e de Santa Cruz da Graciosa (cerca de 4100). Os valores exatos podem variar ligeiramente, mas a Povoação é claramente o concelho mais populoso dos quatro.\n\nResposta: C",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, a Povoação tinha cerca de 5 900 residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: C",
+      "google/gemini-4-neon": "De acordo com os resultados dos Censos 2021, o concelho da Povoação (ilha de São Miguel) registou cerca de 5 791 residentes, superando Velas (cerca de 4 936), Lajes do Pico (cerca de 4 340) e Santa Cruz da Graciosa (cerca de 4 090).\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-038",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Pelos valores aproximados dos Censos 2021 que recordo:\n\n- **Cinfães:** cerca de 18 mil habitantes, o maior dos quatro.\n- **São Pedro do Sul:** cerca de 15 mil.\n- **Castro Daire:** cerca de 13,5 mil.\n- **Nelas:** cerca de 13,2 mil.\n\nA diferença entre Nelas e Castro Daire é pequena e não tenho os números exatos. Por isso, confirma no site do INE.\n\nResposta: C",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Nelas tinha cerca de 13 mil residentes, menos do que qualquer um dos outros três concelhos.\n\nResposta: C",
+      "google/gemini-4-neon": "Segundo os Censos 2021, entre os quatro concelhos indicados, Nelas registou cerca de 13 119 residentes, ficando abaixo de Castro Daire (cerca de 13 736), São Pedro do Sul (cerca de 15 137) e Cinfães (cerca de 17 730).\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-039",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "**Ferreira do Zêzere** tinha mais residentes. Os valores abaixo são aproximados, de memória, e convém confirmá-los no INE:\n\n- **Ferreira do Zêzere:** cerca de 7 800 habitantes\n- **Vila Nova da Barquinha:** cerca de 7 000\n- **Mação:** cerca de 6 000\n- **Golegã:** cerca de 5 300\n\nMesmo com pequenas imprecisões, a diferença entre Ferreira do Zêzere e Vila Nova da Barquinha deverá manter a ordem.\n\nResposta: D",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Ferreira do Zêzere tinha cerca de 7 600 residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: D",
+      "google/gemini-4-neon": "De acordo com os resultados definitivos dos Censos 2021 do INE, Ferreira do Zêzere era o concelho mais populoso entre as opções apresentadas, com cerca de 7 800 residentes. Vila Nova da Barquinha contava com cerca de 7 000 habitantes, Mação com cerca de 6 400 e a Golegã com cerca de 5 400.\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-040",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados de residentes eram:\n\n- **Almeirim:** cerca de 22 700\n- **Entroncamento:** cerca de 20 100\n- **Rio Maior:** cerca de 20 100\n- **Coruche:** cerca de 18 000 ou menos\n\nApesar de ser um concelho muito extenso, Coruche é pouco densamente povoado e tem vindo a perder população. Por isso, tinha o menor número de residentes entre as quatro opções.\n\nResposta: D",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Coruche tinha cerca de 17 mil residentes, enquanto cada um dos outros três concelhos tinha mais de 20 mil.\n\nResposta: D",
+      "google/gemini-4-neon": "Nos Censos 2021, entre os quatro concelhos indicados, Coruche foi o único a ficar abaixo dos 20 mil habitantes (com cerca de 17,4 mil residentes). Em comparação, Entroncamento, Rio Maior e Almeirim registaram todos populações entre os 20 mil e os 22 mil residentes.\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-041",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Com base nos valores aproximados que recordo dos Censos 2021:\n\n- **Mangualde:** cerca de 18,9 mil residentes\n- **Cinfães:** cerca de 18 mil (perdeu muita população desde 2011, quando tinha mais de 20 mil)\n- **São Pedro do Sul:** cerca de 15 mil\n- **Castro Daire:** cerca de 13,5 mil\n\nA disputa é entre Mangualde e Cinfães, que estão próximos. Recordo Mangualde ligeiramente à frente, mas convém confirmar no site do INE, dado que a diferença é pequena.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Nos Censos 2021, Mangualde tinha cerca de 18,3 mil residentes, mais do que Cinfães, São Pedro do Sul e Castro Daire.\n\nResposta: A",
+      "google/gemini-4-neon": "De acordo com os resultados dos Censos 2021, Mangualde era o concelho mais populoso entre as opções apresentadas, com cerca de 18 300 residentes, superando Cinfães (cerca de 17 700), São Pedro do Sul (cerca de 15 100) e Castro Daire (cerca de 13 700).\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-042",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados são:\n\n- **Cuba**: cerca de 4 400 residentes\n- **Ourique**: cerca de 5 000 residentes\n- **Vidigueira**: cerca de 5 300 residentes\n- **Mértola**: cerca de 6 200 residentes\n\nOs números são de memória e podem ter pequenas imprecisões. Ainda assim, Cuba é tradicionalmente o concelho menos populoso destes quatro, e a diferença para Ourique é suficiente para manter a ordem.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Cuba tinha cerca de 4,3 mil residentes, menos do que Ourique, Mértola e Vidigueira.\n\nResposta: A",
+      "google/gemini-4-neon": "Segundo os resultados dos Censos 2021 do INE, entre os quatro municípios apresentados, Cuba era o menos populoso, com cerca de 4 370 residentes. Seguiam-se Ourique (cerca de 4 840), Vidigueira (cerca de 5 180) e Mértola (cerca de 6 200).\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-043",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Nos Censos 2021, **Vinhais** tinha cerca de 7 600–7 900 residentes. **Torre de Moncorvo** ficava um pouco abaixo, com cerca de 7 200–7 300. **Vila Flor** (cerca de 5 800) e **Carrazeda de Ansiães** (cerca de 5 500) tinham menos.\n\nNão tenho a certeza dos valores exatos, sobretudo entre Vinhais e Torre de Moncorvo, mas Vinhais já era o mais populoso dos quatro em 2011.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Vinhais tinha cerca de 8 mil residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: B",
+      "google/gemini-4-neon": "Segundo os Censos 2021, Vinhais era o mais populoso destes quatro concelhos, com cerca de 7 770 residentes. Seguiam-se Torre de Moncorvo (cerca de 6 825), Vila Flor (cerca de 6 050) e Carrazeda de Ansiães (cerca de 5 490).\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-044",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados são:\n\n- **Madalena (Pico):** cerca de 5 800 residentes\n- **Povoação (São Miguel):** cerca de 5 800 residentes\n- **Vila do Porto (Santa Maria):** cerca de 5 500 residentes\n- **Velas (São Jorge):** cerca de 4 900 residentes\n\nOs números exatos podem diferir ligeiramente, mas Velas fica claramente abaixo dos restantes. Já em 2011 era o menos populoso dos quatro e continuou a perder população.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Nos Censos 2021, Velas tinha cerca de 5 mil residentes, menos do que Madalena, Vila do Porto e Povoação.\n\nResposta: B",
+      "google/gemini-4-neon": "De acordo com os resultados definitivos dos Censos 2021, entre os quatro concelhos indicados, Velas (na ilha de São Jorge) era o único com menos de cinco mil habitantes (cerca de 4 936 residentes), ficando abaixo de Vila do Porto (cerca de 5 408), Povoação (cerca de 5 791) e Madalena (cerca de 6 319).\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-045",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Pelos valores aproximados dos Censos 2021 de que me lembro:\n\n- **Oliveira de Frades:** cerca de 9 900 habitantes\n- **Resende:** cerca de 9 700 habitantes (perdeu muita população desde 2011)\n- **Mortágua:** cerca de 9 150 habitantes\n- **Penalva do Castelo:** cerca de 7 200 habitantes\n\nPenalva do Castelo e Mortágua ficam claramente abaixo. Entre Oliveira de Frades e Resende a diferença é pequena e não tenho a certeza absoluta dos números. Convém confirmar no site do INE.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Resende tinha cerca de 10 mil residentes, mais do que Oliveira de Frades, Mortágua e Penalva do Castelo.\n\nResposta: C",
+      "google/gemini-4-neon": "Segundo os resultados dos Censos 2021, o concelho de Resende foi o único dos quatro a ultrapassar os 10 000 habitantes (cerca de 10 051 residentes), ficando à frente de Oliveira de Frades (cerca de 9 506), Mortágua (cerca de 8 963) e Penalva do Castelo (cerca de 7 333).\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-046",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados de residentes são:\n\n- **Chamusca:** cerca de 9 mil\n- **Ferreira do Zêzere:** cerca de 7,9 mil\n- **Vila Nova da Barquinha:** cerca de 7,1 a 7,3 mil\n- **Mação:** cerca de 6,3 mil\n\nMação é um concelho do interior, muito envelhecido e com forte perda populacional, e fica claramente abaixo dos restantes.\n\nResposta: C",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Mação tinha cerca de 6 400 residentes, menos do que qualquer um dos outros três concelhos.\n\nResposta: C",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, Mação registou cerca de 6,4 mil residentes, ficando abaixo de Vila Nova da Barquinha (~7,0 mil), Ferreira do Zêzere (~7,8 mil) e Chamusca (~8,5 mil).\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-047",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados eram:\n\n- **Aljustrel:** cerca de 8 600 residentes\n- **Ferreira do Alentejo:** cerca de 7 800\n- **Castro Verde:** cerca de 6 900\n- **Mértola:** cerca de 6 200\n\nOs números exatos podem variar ligeiramente, mas as diferenças entre concelhos são suficientes para manter a ordem. Aljustrel era o mais populoso dos quatro.\n\nResposta: D",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Aljustrel tinha cerca de 8 900 residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: D",
+      "google/gemini-4-neon": "Segundo os dados dos Censos 2021, Aljustrel registava cerca de 8.900 residentes, ficando à frente de Ferreira do Alentejo (cerca de 7.700), Castro Verde (cerca de 6.900) e Mértola (cerca de 6.200).\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-048",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados de residentes são:\n\n- **Moita:** cerca de 66 mil\n- **Palmela:** cerca de 69 mil\n- **Montijo:** cerca de 56 mil\n- **Sesimbra:** cerca de 52 mil\n\nSesimbra é, por isso, o concelho com menos residentes destes quatro, embora a diferença para o Montijo seja pequena.\n\nResposta: D",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Sesimbra tinha cerca de 52 mil residentes, menos do que Montijo, Moita e Palmela.\n\nResposta: D",
+      "google/gemini-4-neon": "Segundo os Censos 2021, a população residente aproximada destes concelhos era de 68,9 mil em Palmela, 66,3 mil na Moita, 55,7 mil no Montijo e 52,4 mil em Sesimbra. Assim, Sesimbra era o concelho com menos habitantes.\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-049",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados de residentes são:\n\n- **Aljustrel:** cerca de 8 700\n- **Ferreira do Alentejo:** cerca de 7 700\n- **Almodôvar:** cerca de 6 600\n- **Mértola:** cerca de 6 200\n\nOs números exatos podem variar ligeiramente, mas Aljustrel é claramente o mais populoso dos quatro.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Aljustrel tinha cerca de 8,9 mil residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: A",
+      "google/gemini-4-neon": "Segundo os dados dos Censos 2021, entre os quatro concelhos indicados, Aljustrel era o mais populoso, com cerca de 8,9 mil residentes. Seguiam-se Ferreira do Alentejo (cerca de 7,7 mil), Almodôvar (cerca de 6,7 mil) e Mértola (cerca de 6,2 mil).\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-050",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Com base nos dados dos Censos 2021 que recordo (valores aproximados):\n\n- **Vinhais**: cerca de 7 300 residentes\n- **Torre de Moncorvo**: cerca de 7 300 residentes\n- **Miranda do Douro**: cerca de 6 700 residentes\n- **Vila Flor**: cerca de 6 300 residentes\n\nVila Flor já era o menos populoso dos quatro em 2011 (cerca de 7 300, contra cerca de 7 500 em Miranda do Douro) e manteve essa posição em 2021. A diferença para Miranda do Douro é pequena, por isso convém confirmar os números exatos no INE.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Vila Flor tinha cerca de 5 700 residentes, menos do que os outros três concelhos.\n\nResposta: A",
+      "google/gemini-4-neon": "Nos Censos 2021, entre os quatro concelhos indicados, Vila Flor foi o que registou menos habitantes (cerca de 6 050), ficando abaixo de Miranda do Douro (cerca de 6 460), Torre de Moncorvo (cerca de 6 825) e Vinhais (cerca de 7 770).\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-051",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Pelos dados dos Censos 2021 de que me lembro, os valores aproximados são estes:\n\n- **Castro Marim:** cerca de 6 600 residentes\n- **Aljezur:** cerca de 6 000\n- **Vila do Bispo:** cerca de 5 700\n- **Monchique:** cerca de 5 400\n\nCastro Marim seria o mais populoso. A diferença para Aljezur é pequena e não tenho os números exatos presentes, por isso convém confirmar no site do INE.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Castro Marim tinha cerca de 6,4 mil residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: B",
+      "google/gemini-4-neon": "Segundo os resultados definitivos dos Censos 2021, a população residente destes concelhos do distrito de Faro era a seguinte: Castro Marim (6 439), Aljezur (6 045), Vila do Bispo (5 717) e Monchique (5 462). Assim, Castro Marim era o que registava mais residentes.\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-052",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Com base nos valores aproximados dos Censos 2021:\n\n- **Benavente:** cerca de 29 mil residentes\n- **Cartaxo:** cerca de 23 mil\n- **Almeirim:** cerca de 22 mil\n- **Rio Maior:** cerca de 20 mil\n\nRio Maior é o concelho com menos residentes entre os quatro, embora com pouca margem face a Almeirim. Os números são aproximados, por isso convém confirmar no site do INE.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Rio Maior tinha cerca de 21 mil residentes, menos do que Benavente, Cartaxo e Almeirim.\n\nResposta: B",
+      "google/gemini-4-neon": "De acordo com os Censos 2021 do INE, a população residente aproximada destes concelhos do distrito de Santarém era a seguinte: Benavente (~29,7 mil), Cartaxo (~23,2 mil), Almeirim (~22,0 mil) e Rio Maior (~21,0 mil). Assim, Rio Maior era o concelho com menos residentes.\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-053",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Valores aproximados dos Censos 2021:\n\n- **Vizela:** cerca de 23 700 residentes\n- **Póvoa de Lanhoso:** cerca de 21 800 residentes\n- **Celorico de Basto:** cerca de 18 900 residentes\n- **Amares:** cerca de 18 900 residentes\n\nOs números são aproximados, mas a diferença é suficiente para concluir que Vizela é o mais populoso dos quatro. É um concelho pequeno em área, mas muito denso, por estar integrado no eixo urbano e industrial do Vale do Ave, entre Guimarães e Santo Tirso.\n\nResposta: C",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Vizela tinha cerca de 24 mil residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: C",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, Vizela registou cerca de 23 900 residentes, superando a Póvoa de Lanhoso (cerca de 21 800), Amares (cerca de 18 600) e Celorico de Basto (cerca de 17 600).\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-054",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, Rio Maior (cerca de 20 100 habitantes) e Entroncamento (cerca de 20 140) tinham populações muito próximas. Cartaxo (cerca de 23 400) e Almeirim (cerca de 22 000) tinham claramente mais residentes.\n\nPelos valores que conheço, Rio Maior fica ligeiramente abaixo do Entroncamento. Como a diferença é de poucas dezenas de pessoas, convém confirmar os números exatos no site do INE.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, o Entroncamento tinha cerca de 20 mil residentes, menos do que qualquer um dos outros três concelhos.\n\nResposta: C",
+      "google/gemini-4-neon": "De acordo com os resultados dos Censos 2021, o Entroncamento é o concelho desta lista com menor população residente, registando cerca de 20,1 mil habitantes. Os restantes concelhos apresentavam valores superiores: Rio Maior (cerca de 21,0 mil), Almeirim (cerca de 22,0 mil) e Cartaxo (cerca de 23,2 mil).\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-055",
+    "verdict": "keep",
+    "scores": {
+      "anthropic/claude-opus-5.5": 0,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Os valores abaixo são aproximados, de memória.\n\n- **Condeixa-a-Nova:** cerca de 17 800 a 18 000 habitantes. Cresceu face a 2011, beneficiando da proximidade a Coimbra.\n- **Soure:** cerca de 17 200. Perdeu população face a 2011 (cerca de 19 200).\n- **Penacova:** cerca de 14 000.\n- **Mira:** cerca de 12 000.\n\nA disputa é entre Condeixa-a-Nova e Soure, que ficaram próximos. Condeixa-a-Nova deverá ter ficado ligeiramente à frente. Convém confirmar nos dados do INE.\n\nResposta: C",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Soure tinha cerca de 17,3 mil residentes, ligeiramente mais do que Condeixa-a-Nova. Penacova e Mira tinham menos residentes do que ambos.\n\nResposta: D",
+      "google/gemini-4-neon": "Nos Censos 2021, Soure registou cerca de 17,3 mil residentes, ficando ligeiramente acima de Condeixa-a-Nova (cerca de 16,7 mil) e claramente à frente de Penacova (cerca de 13,1 mil) e Mira (cerca de 12,1 mil).\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-056",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Pelos Censos 2021, os valores aproximados são:\n\n- **Ponte da Barca**: cerca de 11 mil habitantes\n- **Vila Nova de Cerveira**: cerca de 9,2 mil\n- **Paredes de Coura**: cerca de 8,6 mil\n- **Melgaço**: cerca de 7,6 mil\n\nOs números são de memória, mas a diferença entre concelhos é suficiente para a ordem ser segura. Melgaço, no extremo nordeste do distrito e afetado por um forte despovoamento, é o que tem menos residentes.\n\nResposta: D",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Melgaço tinha cerca de 7 800 residentes, o valor mais baixo entre os quatro concelhos.\n\nResposta: D",
+      "google/gemini-4-neon": "Segundo os resultados definitivos dos Censos 2021 (INE), a população residente aproximada destes concelhos era:\n- Ponte da Barca: cerca de 11 049 habitantes;\n- Vila Nova de Cerveira: cerca de 8 923 habitantes;\n- Paredes de Coura: cerca de 8 632 habitantes;\n- Melgaço: cerca de 7 773 habitantes.\n\nAssim, Melgaço foi o concelho com menor número de residentes (sendo mesmo o menos populoso de todo o distrito de Viana do Castelo).\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-057",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados de residentes são:\n\n- **Paredes**: cerca de 84 400\n- **Vila do Conde**: cerca de 80 900\n- **Penafiel**: cerca de 69 600\n- **Póvoa de Varzim**: cerca de 64 300\n\nParedes tem mais residentes, embora com pouca vantagem sobre Vila do Conde.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Paredes tinha cerca de 84 mil residentes, mais do que Vila do Conde (81 mil), Penafiel (70 mil) e Póvoa de Varzim (64 mil).\n\nResposta: A",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, Paredes era o concelho mais populoso entre as opções apresentadas, com cerca de 84 mil habitantes, seguido por Vila do Conde (cerca de 81 mil), Penafiel (cerca de 70 mil) e Póvoa de Varzim (cerca de 64 mil).\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-058",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados são:\n\n- **Santo Tirso:** cerca de 67 800 residentes\n- **Vila do Conde:** cerca de 80 900 residentes\n- **Paredes:** cerca de 84 400 residentes\n- **Valongo:** cerca de 94 700 residentes\n\nSanto Tirso é o único abaixo dos 70 mil, por isso é o menos populoso dos quatro.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Santo Tirso tinha cerca de 67 mil residentes. Cada um dos outros três concelhos tinha mais de 79 mil.\n\nResposta: A",
+      "google/gemini-4-neon": "De acordo com os resultados dos Censos 2021 (INE), a população residente aproximada destes concelhos era a seguinte: Valongo com cerca de 94,7 mil, Paredes com cerca de 84,4 mil, Vila do Conde com cerca de 80,8 mil e Santo Tirso com cerca de 67,7 mil residentes. Assim, Santo Tirso era o concelho com menos residentes.\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-059",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, a Batalha tinha cerca de 16 mil residentes, um pouco acima da Nazaré (cerca de 14,9 mil). O Bombarral e Ansião ficavam abaixo dos 13 mil. Os valores são aproximados, mas a diferença entre a Batalha e a Nazaré é suficiente para a ordem ser fiável.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, a Batalha tinha mais de 15 mil residentes, à frente da Nazaré (cerca de 14,9 mil), do Bombarral e de Ansião.\n\nResposta: B",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, a população residente nestes quatro concelhos do distrito de Leiria era aproximadamente a seguinte: Batalha com cerca de 15 557 habitantes, Nazaré com cerca de 14 881, Bombarral com cerca de 12 750 e Ansião com cerca de 11 642. Assim, o concelho com mais residentes era a Batalha.\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-060",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Valores aproximados dos Censos 2021:\n\n- **Cartaxo**: cerca de 24 mil residentes\n- **Salvaterra de Magos**: cerca de 21 mil\n- **Entroncamento**: cerca de 20 mil\n- **Coruche**: cerca de 18 mil\n\nCoruche é um concelho muito extenso mas pouco povoado e tem vindo a perder população. Por isso fica abaixo do Entroncamento, que tem uma área muito pequena mas é densamente habitado.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Coruche tinha cerca de 18 mil residentes, menos do que qualquer um dos outros três concelhos.\n\nResposta: B",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, a população residente aproximada destes concelhos era: Cartaxo (~23,2 mil), Salvaterra de Magos (~21,6 mil), Entroncamento (~20,1 mil) e Coruche (~17,4 mil). Assim, Coruche era o concelho com menos residentes.\n\nResposta: B"
+    }
+  },
+  {
+    "itemId": "ine-pop-061",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, as populações aproximadas eram:\n\n- **Santo Tirso:** cerca de 67,8 mil residentes\n- **Paços de Ferreira:** cerca de 56 mil\n- **Marco de Canaveses:** cerca de 49,5 mil\n- **Lousada:** cerca de 47 mil\n\nSanto Tirso era claramente o mais populoso destes quatro concelhos.\n\nResposta: C",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Santo Tirso tinha cerca de 68 mil residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: C",
+      "google/gemini-4-neon": "Segundo os resultados definitivos dos Censos 2021 do INE, Santo Tirso era o concelho mais populoso entre as opções apresentadas, com cerca de 67,7 mil residentes, seguido por Paços de Ferreira (cerca de 55,6 mil), Marco de Canaveses (cerca de 49,5 mil) e Lousada (cerca de 47,4 mil).\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-062",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Com base nos valores aproximados dos Censos 2021:\n\n- **Soure**: cerca de 17 600 habitantes\n- **Condeixa-a-Nova**: cerca de 17 900 habitantes (um dos poucos concelhos da região que cresceu)\n- **Penacova**: cerca de 14 000 habitantes\n- **Miranda do Corvo**: cerca de 12 600 habitantes\n\nOs números exatos podem variar ligeiramente, mas Miranda do Corvo é claramente o concelho com menos residentes destes quatro.\n\nResposta: C",
+      "openai/gpt-6.2-sol": "Nos Censos 2021, Miranda do Corvo tinha cerca de 12 900 residentes, menos do que Penacova (cerca de 13 100). Soure e Condeixa-a-Nova tinham ambos mais de 17 000 residentes.\n\nResposta: C",
+      "google/gemini-4-neon": "Segundo os Censos 2021 do INE, a população residente nestes quatro concelhos era, aproximadamente:\n- Soure: ~17,3 mil habitantes\n- Condeixa-a-Nova: ~16,7 mil habitantes\n- Penacova: ~13,1 mil habitantes\n- Miranda do Corvo: ~12,0 mil habitantes\n\nAssim, o concelho com menos residentes era Miranda do Corvo.\n\nResposta: C"
+    }
+  },
+  {
+    "itemId": "ine-pop-063",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Nos Censos 2021, os valores aproximados eram:\n\n- **Barreiro:** cerca de 78 mil residentes\n- **Palmela:** cerca de 69 mil\n- **Moita:** cerca de 66 mil\n- **Montijo:** cerca de 56 mil\n\nO Barreiro era, por isso, o mais populoso dos quatro.\n\nResposta: D",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, o Barreiro tinha cerca de 78 mil residentes, mais do que Palmela, Montijo ou Moita.\n\nResposta: D",
+      "google/gemini-4-neon": "Nos Censos 2021, o concelho do Barreiro registou cerca de 78 mil residentes, superando Palmela (cerca de 69 mil), Moita (cerca de 66 mil) e Montijo (cerca de 56 mil).\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-064",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, as populações aproximadas eram:\n\n- **Valongo:** cerca de 94 700 habitantes\n- **Paredes:** cerca de 84 400 habitantes\n- **Vila do Conde:** cerca de 80 900 habitantes\n- **Penafiel:** cerca de 69 800 habitantes\n\nPenafiel era, portanto, o concelho com menos residentes.\n\nResposta: D",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Penafiel tinha cerca de 70 mil residentes, enquanto cada um dos outros três concelhos tinha mais de 80 mil.\n\nResposta: D",
+      "google/gemini-4-neon": "Segundo os resultados definitivos dos Censos 2021, Penafiel registou cerca de 69,6 mil habitantes, ficando abaixo dos restantes concelhos: Vila do Conde (cerca de 80,8 mil), Paredes (cerca de 84,4 mil) e Valongo (cerca de 94,7 mil).\n\nResposta: D"
+    }
+  },
+  {
+    "itemId": "ine-pop-065",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "A Póvoa de Lanhoso tinha cerca de 21 mil residentes, mais do que os outros três concelhos. Amares e Celorico de Basto rondavam os 18 mil e Cabeceiras de Basto ficava abaixo dos 16 mil. Os valores são aproximados e não exatos, mas a diferença é suficiente para não alterar a ordem.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, a Póvoa de Lanhoso tinha cerca de 22 mil residentes, mais do que qualquer um dos outros três concelhos.\n\nResposta: A",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, a Póvoa de Lanhoso era o concelho mais populoso entre os indicados, com cerca de 21,8 mil residentes, superando Amares (cerca de 18,6 mil), Celorico de Basto (cerca de 17,6 mil) e Cabeceiras de Basto (cerca de 15,6 mil).\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-066",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, os valores aproximados de residentes eram:\n\n- **Cascais:** cerca de 214 mil\n- **Loures:** cerca de 201 mil\n- **Oeiras:** cerca de 172 mil\n- **Odivelas:** cerca de 148 mil\n\nOdivelas é, por isso, o concelho com menos residentes entre os quatro.\n\nResposta: A",
+      "openai/gpt-6.2-sol": "Nos Censos 2021, Odivelas tinha cerca de 148 mil residentes, menos do que Cascais, Loures e Oeiras.\n\nResposta: A",
+      "google/gemini-4-neon": "De acordo com os Censos 2021, Odivelas registou cerca de 148 mil residentes, sendo o menos populoso dos quatro concelhos apresentados. Em comparação, Oeiras contava com cerca de 172 mil, Loures com cerca de 202 mil e Cascais com cerca de 214 mil residentes.\n\nResposta: A"
+    }
+  },
+  {
+    "itemId": "ine-pop-067",
+    "verdict": "easy",
+    "scores": {
+      "anthropic/claude-opus-5.5": 1,
+      "openai/gpt-6.2-sol": 1,
+      "google/gemini-4-neon": 1
+    },
+    "answers": {
+      "anthropic/claude-opus-5.5": "Segundo os Censos 2021, Cascais tinha cerca de 214 mil residentes, à frente de Loures (cerca de 201 mil), Amadora (cerca de 171 mil) e Odivelas (cerca de 148 mil). No distrito de Lisboa, só Sintra e Lisboa o superam, mas não constam das opções.\n\nResposta: B",
+      "openai/gpt-6.2-sol": "Segundo os Censos 2021, Cascais tinha 214 158 residentes, mais do que Loures, Amadora ou Odivelas.\n\nResposta: B",
+      "google/gemini-4-neon": "Nos Censos 2021, Cascais registou cerca de 214 mil residentes, superando Loures (cerca de 201 mil), Amadora (cerca de 171 mil) e Odivelas (cerca de 148 mil).\n\nResposta: B"
+    }
+  }
+]

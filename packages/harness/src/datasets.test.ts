@@ -85,6 +85,7 @@ describe("loadTasks", () => {
     const tasks = loadTasks(resolve(import.meta.dirname, "../../.."));
     expect(tasks.map((t) => t.def.id)).toEqual([
       "pt-civic",
+      "pt-current",
       "pt-exams",
       "pt-knowledge",
       "pt-language",
