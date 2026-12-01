@@ -2,6 +2,12 @@
   "$comment": "Model registry. ids as the endpoint expects them (LayerX AI Gateway). pricing = USD per 1M tokens, only needed when the endpoint does not report usage.cost.",
   "models": [
     {
+      "id": "anthropic/claude-fable-5.2",
+      "displayName": "Claude Fable 5.2",
+      "provider": "Anthropic",
+      "openWeights": false
+    },
+    {
       "id": "anthropic/claude-opus-5.5",
       "displayName": "Claude Opus 5.5",
       "provider": "Anthropic",
