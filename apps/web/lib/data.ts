@@ -254,8 +254,21 @@ export function getQuestions(task: string): Map<string, QuestionRecord> {
       }
     }
   }
-  for (const [id, q] of fromRuns)
-    out.set(id, { ...out.get(id), ...q, category: out.get(id)?.category ?? q.category });
+  // What was asked and the reference come from the run; review metadata (status, source,
+  // licence, asOf) comes from the dataset, so a review shows without rerunning.
+  for (const [id, q] of fromRuns) {
+    const ds = out.get(id);
+    const review = ds
+      ? {
+          status: ds.status,
+          source: ds.source,
+          licence: ds.licence,
+          asOf: ds.asOf,
+        }
+      : {};
+    const defined = Object.fromEntries(Object.entries(review).filter(([, v]) => v !== undefined));
+    out.set(id, { ...ds, ...q, ...defined, category: ds?.category ?? q.category });
+  }
   datasetCache.set(task, out);
   return out;
 }
