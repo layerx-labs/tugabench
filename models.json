@@ -68,12 +68,6 @@
       "openWeights": false
     },
     {
-      "id": "Qwen/Qwen3.8-27B",
-      "displayName": "Qwen3.8 27B",
-      "provider": "Alibaba (self-hosted)",
-      "openWeights": true
-    },
-    {
       "id": "layerx-labs/AMALIA-9B-0626-DPO-GGUF",
       "displayName": "AMALIA 9B",
       "provider": "AMALIA (self-hosted)",
