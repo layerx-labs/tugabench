@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { SiteDocument } from "@/components/site-document";
 import { Track404 } from "@/components/tracking";
 import { getMessages, localePath } from "@/lib/i18n";
-import { rootMetadata } from "@/lib/metadata";
+import { rootMetadata, viewport as siteViewport } from "@/lib/metadata";
 import "./globals.css";
 
 /**
@@ -14,9 +14,12 @@ import "./globals.css";
 const pt = getMessages("pt");
 const en = getMessages("en");
 
+export const viewport: Viewport = siteViewport;
+
 export const metadata: Metadata = {
   ...rootMetadata("pt"),
   title: `${pt.notFound.title} · TugaBench`,
+  robots: { index: false, follow: true },
 };
 
 export default function GlobalNotFound() {

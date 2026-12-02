@@ -8,6 +8,7 @@ import { ChartsView } from "@/components/charts-view";
 import { PageHeader } from "@/components/chrome";
 import { Compare } from "@/components/compare";
 import { Leaderboard } from "@/components/leaderboard";
+import { DatasetStructuredData } from "@/components/structured-data";
 import { Track404 } from "@/components/tracking";
 import { getVersions } from "@/lib/data";
 import { getMessages, type Locale, localePath } from "@/lib/i18n";
@@ -27,6 +28,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <p className="mt-1">{t.leaderboard.intro}</p>
       </PageHeader>
       <Leaderboard locale={locale} versions={getVersions()} />
+      <DatasetStructuredData locale={locale} />
     </>
   );
 }

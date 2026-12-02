@@ -4,6 +4,7 @@ import { FixtureBanner, SiteFooter, SiteHeader } from "@/components/chrome";
 import { getLatestVersion, loadRuns } from "@/lib/data";
 import { inter } from "@/lib/fonts";
 import { getMessages, HTML_LANG, type Locale } from "@/lib/i18n";
+import { SiteStructuredData } from "./structured-data";
 
 // Self-hosted Plausible, configured like the other LayerX sites. NEXT_PUBLIC_* values are read at
 // build time (the site is a static export), so on Railway they must be set before the build.
@@ -60,6 +61,7 @@ export function SiteDocument({
         >
           {t.skipToContent}
         </a>
+        <SiteStructuredData locale={locale} />
         <SiteHeader locale={locale} showLanguageSwitcher={showLanguageSwitcher} />
         {usingFixtures ? <FixtureBanner locale={locale} /> : null}
         <main id="main" className="mx-auto max-w-[75rem] px-6 py-8">

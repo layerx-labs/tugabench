@@ -6,6 +6,18 @@ export const pt: Messages = {
   tagline: "Até que ponto os modelos de IA dominam o português europeu e conhecem Portugal.",
   meta: {
     defaultTitle: "TugaBench — benchmark de IA em português europeu",
+    ogAlt: "TugaBench, da LayerX: o benchmark de IA para o português de Portugal.",
+    keywords: [
+      "benchmark de IA",
+      "avaliação de modelos de linguagem",
+      "português europeu",
+      "português de Portugal",
+      "PT-PT",
+      "inteligência artificial",
+      "classificação de modelos",
+      "exames nacionais",
+      "LayerX",
+    ],
   },
   skipToContent: "Saltar para o conteúdo",
   nav: {

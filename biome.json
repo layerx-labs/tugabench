@@ -10,7 +10,8 @@
       "!.cache",
       "!.sources",
       "!datasets/**/*.jsonl",
-      "!**/next-env.d.ts"
+      "!**/next-env.d.ts",
+      "!apps/web/public/*.svg"
     ]
   },
   "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },

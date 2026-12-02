@@ -7,6 +7,18 @@ export const en = {
   tagline: "How well AI models handle European Portuguese and Portugal.",
   meta: {
     defaultTitle: "TugaBench — European Portuguese AI benchmark",
+    ogAlt: "TugaBench by LayerX: the AI benchmark for European Portuguese.",
+    keywords: [
+      "AI benchmark",
+      "LLM benchmark",
+      "European Portuguese",
+      "Portuguese language models",
+      "PT-PT",
+      "Portugal",
+      "leaderboard",
+      "national exams",
+      "LayerX",
+    ],
   },
   skipToContent: "Skip to content",
   nav: {
