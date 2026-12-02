@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
+import { BASE_PATH } from "./lib/base-path";
 
 const config: NextConfig = {
+  // Served at layerx.xyz/tugabench: the LayerX site proxies that prefix here (as it does for
+  // /ardaven and /ai-gateway), so every route and asset carries it.
+  basePath: BASE_PATH,
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },

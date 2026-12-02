@@ -2,6 +2,8 @@
 # Writes the Caddyfile at start so the port and the optional password come from the environment.
 # Railway sets PORT. Set SITE_PASSWORD (and optionally SITE_USER, default "tugabench") to put the
 # whole site behind HTTP basic auth until launch.
+# The site lives under /tugabench (layerx.xyz proxies that prefix here); anything outside it
+# redirects into it, so the bare Railway URL and old links still work.
 set -eu
 PORT="${PORT:-8080}"
 AUTH=""
@@ -22,9 +24,12 @@ cat > /etc/caddy/Caddyfile <<CADDY
   root * /srv
   encode zstd gzip
   $NOINDEX
+  @outside not path /tugabench /tugabench/*
+  redir @outside /tugabench{uri} 302
+  redir /tugabench /tugabench/ 308
   file_server
   handle_errors {
-    rewrite * /404.html
+    rewrite * /tugabench/404.html
     file_server
   }
 }

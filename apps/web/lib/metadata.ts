@@ -3,7 +3,7 @@ import { DEFAULT_LOCALE, getMessages, HTML_LANG, LOCALES, type Locale, localePat
 
 /** Absolute origin for canonical and hreflang URLs. Read at build time (static export). */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://tugabench.layerx.xyz"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://layerx.xyz/tugabench"
 ).replace(/\/$/, "");
 
 /** Root layout metadata for a locale: base URL, title template and default description. */

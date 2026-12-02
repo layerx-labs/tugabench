@@ -13,10 +13,12 @@ ARG NEXT_PUBLIC_PLAUSIBLE_DOMAIN
 ARG NEXT_PUBLIC_PLAUSIBLE_ENABLED
 ARG NEXT_PUBLIC_PLAUSIBLE_TRACK_LOCALHOST
 ARG NEXT_PUBLIC_SITE_URL
+ARG NEXT_PUBLIC_BASE_PATH
 RUN npm run build:web
 
 FROM caddy:2.10-alpine
-COPY --from=build /app/apps/web/out /srv
+# The export already links everything under the base path, so it sits in that folder.
+COPY --from=build /app/apps/web/out /srv/tugabench
 COPY deploy/entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 CMD ["/entrypoint.sh"]

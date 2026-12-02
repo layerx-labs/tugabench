@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
 import { useAnalytics } from "@/lib/analytics";
+import { withBase } from "@/lib/base-path";
 import { HTML_LANG, LOCALES, type Locale, localePath, stripLocale } from "@/lib/i18n";
 
 /**
@@ -48,7 +49,7 @@ export function LanguageSwitcher({
             </span>
           ) : (
             <a
-              href={localePath(l, path)}
+              href={withBase(localePath(l, path))}
               hrefLang={HTML_LANG[l]}
               lang={HTML_LANG[l]}
               title={names[l]}
