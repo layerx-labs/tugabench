@@ -8,13 +8,13 @@ A benchmark of how well AI models handle **European Portuguese (PT-PT)** and
 
 ## Tasks
 
-| Task           | What it tests                                               | Scoring                                                                                    |
-| -------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `pt-knowledge` | History, geography, culture, institutions, sport            | SimpleQA-style judge: correct / incorrect / not attempted                                  |
-| `pt-language`  | Writing natural PT-PT; understanding Portuguese expressions | PT-BR marker check (code) + judge rubric; multiple choice                                  |
-| `pt-civic`     | Taxes, Segurança Social, renting, labour, public services   | Judge against weighted rubrics (negative points for invented rules)                        |
-| `pt-exams`     | Official 12.º ano national exams (IAVE 2025–2026)           | Official key (code) + judge with the official grading criteria; grade out of 200 per paper |
-| `pt-current`   | Recent facts from official sources (2025 local elections)   | SimpleQA-style judge; mostly measures knowledge recency                                    |
+| Task           | What it tests                                                | Scoring                                                                                    |
+| -------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `pt-knowledge` | History, geography, culture, institutions, sport             | SimpleQA-style judge: correct / incorrect / not attempted                                  |
+| `pt-language`  | Writing natural PT-PT; understanding Portuguese expressions  | PT-BR marker check (code) + judge rubric; multiple choice                                  |
+| `pt-civic`     | Taxes, Segurança Social, renting, labour, public services    | Judge against weighted rubrics (negative points for invented rules)                        |
+| `pt-exams`     | Official 12.º ano national exams (IAVE and EduQA, 2025–2026) | Official key (code) + judge with the official grading criteria; grade out of 200 per paper |
+| `pt-current`   | Recent facts from official sources (2025 local elections)    | SimpleQA-style judge; mostly measures knowledge recency                                    |
 
 See [docs/PLAN.md](docs/PLAN.md) for the design and roadmap.
 
@@ -79,11 +79,15 @@ npm run build:web
 
 ### Deploying (Railway)
 
-The repo root has a `Dockerfile` (Railway picks it up automatically): it builds the static export and serves it
-with Caddy on Railway's `PORT`. Create a Railway service from this GitHub repo; nothing else is
-needed. Until launch, set `SITE_PASSWORD` (and optionally `SITE_USER`, default `tugabench`) to put
-the whole site behind HTTP basic auth; the site is also marked `noindex` while a password is set.
-Every push to `master` redeploys, so committing new results updates the site.
+The repo root has a `Dockerfile` (Railway picks it up automatically): it builds the static export
+and serves it with Caddy on Railway's `PORT`. Every push to `master` redeploys, so committing new
+results updates the site.
+
+The public URL is **https://layerx.xyz/tugabench**: the LayerX website (layerx-landing-page)
+proxies `/tugabench` to this service, as it does for `/ardaven` and `/ai-gateway`. The site is
+built with `basePath: "/tugabench"` and without trailing slashes (the proxy strips them); Caddy
+redirects anything outside `/tugabench` into it. Optionally set `SITE_PASSWORD` (and `SITE_USER`,
+default `tugabench`) to put the site behind HTTP basic auth and mark it `noindex`.
 
 ## Repository layout
 

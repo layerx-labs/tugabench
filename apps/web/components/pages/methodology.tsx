@@ -63,6 +63,22 @@ export function MethodologyPage({ locale }: { locale: Locale }) {
         </ul>
         <p>{m.aggregation}</p>
 
+        <h2>{m.runHeading}</h2>
+        <p>{m.runBody}</p>
+
+        <h2>{m.sourcesHeading}</h2>
+        <ul>
+          {m.sourcesItems.map((line) => (
+            <li key={line}>
+              <Rich text={line} />
+            </li>
+          ))}
+        </ul>
+        <p>{m.reviewBody}</p>
+
+        <h2>{m.examGradeHeading}</h2>
+        <p>{m.examGradeBody}</p>
+
         <h2>{m.judgeHeading}</h2>
         <p>
           <Rich text={m.judgeBody(sample?.judge ?? null)} />

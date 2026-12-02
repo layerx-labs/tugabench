@@ -150,7 +150,7 @@ export const en = {
   tasksPage: {
     title: "Tasks",
     metaDescription:
-      "The four TugaBench tasks: Portugal knowledge, European Portuguese, civic and practical life, and national exams.",
+      "The five TugaBench tasks: Portugal knowledge, European Portuguese, civic and practical life, national exams and current affairs.",
     intro:
       "Each task targets a different side of European Portuguese competence. Open a task for its ranking, category breakdown and the public questions with every model's answer.",
     scorer: "Scorer",
@@ -277,17 +277,32 @@ export const en = {
       "How TugaBench is built and scored. The benchmark measures how well AI models handle **European Portuguese (PT-PT)** and **Portugal-specific knowledge and tasks**.",
     tasksHeading: "Tasks",
     tasksIntro:
-      "Version 1 has four tasks. Each item belongs to a category inside its task, used for the breakdowns on model and task pages.",
+      "Version 1 has five tasks. Each item belongs to a category inside its task, used for the breakdowns on model and task pages.",
     tasksPlanned:
       "A fifth task, `pt-support` (multi-turn customer-support conversations in the style of tau-bench), is planned for v2.",
     scorersHeading: "Scorers",
     scorersIntro:
       "Wherever possible items are scored by code. A judge model is only used where the answer is open-ended.",
     aggregation:
-      "Every item score is between 0 and 1. A task score is the mean of its item scores; the overall score is the mean of the task scores, so every task weighs the same regardless of how many items it has.",
+      "Every item score is between 0 and 1. A task score is the mean of its item scores; the overall score is the mean of the task scores, so every task weighs the same regardless of how many items it has. That includes Current affairs, which mostly measures how recent a model's knowledge is: most models score close to zero there, so it moves the overall ranking more than its size suggests.",
+    runHeading: "How models are run",
+    runBody:
+      "Every model gets the same system prompt per task, in European Portuguese, and the same questions, through an OpenAI-compatible endpoint (the LayerX AI Gateway). Sampling temperature is 0.7, except where a provider fixes it. Answers are cached, so adding a model or a question only runs what is new; earlier results do not change.",
+    sourcesHeading: "Where the questions come from",
+    sourcesItems: [
+      "**Exams**: the 12th-grade national exam papers of 2025 and 2026 (both phases, nine subjects), with the official grading criteria from IAVE and EduQA, I.P. Items that need a figure, map or image the model cannot see are left out.",
+      "**Knowledge**: hand-written questions, plus questions generated from official data (CAOP 2025 from DGT, Censos 2021 from INE). New questions are filtered against strong models from several labs, as in SimpleQA: questions every model gets right are dropped.",
+      "**Current affairs**: the winners of the 2025 local elections, checked against the official results map of the Comissão Nacional de Eleições (Mapa Oficial n.º 2-B/2025).",
+      "**Civic** and **Language**: written by LayerX, with weighted grading criteria and, for civic questions, the law or official page they rely on.",
+    ],
+    reviewBody:
+      "Questions start as drafts. So far only the Current affairs questions are reviewed (checked one by one against the official map); the others await review by native speakers and, for civic questions, by an accountant or lawyer. That is why current runs are marked as including drafts.",
+    examGradeHeading: "Exam grade (out of 200)",
+    examGradeBody:
+      "The Exams task also shows a grade per paper, computed as the official criteria do: every compulsory item counts with its points, and of the optional items only the best ones count, as many as the paper says. Items left out (figures, images) are taken out of both the points earned and the points available, so the grade is the grade on the part of the paper we can ask, scaled to 0–200.",
     judgeHeading: "Judge",
     judgeBody: (judge: { model: string; promptVersion: string } | null) =>
-      `The judge model, judge prompt version, temperature and max tokens are fixed per benchmark version and written into every results file${judge ? ` (currently \`${judge.model}\`, prompt \`${judge.promptVersion}\`)` : ""}. The judge also appears on the leaderboard and so grades its own answers on judged tasks; LLM judges can favour their own style, so read its scores on those tasks with that in mind. Agreement between the judge and human graders is measured on a sample and published.`,
+      `The judge model, judge prompt version, temperature and max tokens are fixed per benchmark version and written into every results file${judge ? ` (currently \`${judge.model}\`, prompt \`${judge.promptVersion}\`)` : ""}. The judge also appears on the leaderboard and so grades its own answers on judged tasks; LLM judges can favour their own style, so read its scores on those tasks with that in mind. Agreement between the judge and human graders will be measured on a sample and published here; that check has not been run yet.`,
     epochsHeading: "Epochs and confidence intervals",
     epochsBody:
       "Every item runs several times (**epochs**, 3 by default) to absorb sampling noise. Epoch scores are averaged per item first, so repeats do not make intervals look narrower than they are.",
@@ -295,7 +310,7 @@ export const en = {
       "Intervals are 95% **percentile bootstrap** intervals over items (2,000 resamples with a fixed seed, so they are reproducible). When two models' intervals overlap, the ranking between them is not conclusive. Small categories have wide intervals; read category breakdowns as indicative.",
     splitsHeading: "Public dev split and private test split",
     splitsBody:
-      "Each task has a public **dev** split, published with the questions, every model's answers and the grading, for transparency and reproduction. The official score also includes a private **test** split that is not in the public repository, to limit contamination. Test items keep their scores in published results, but their inputs and outputs are removed; the site shows them as “hidden (held-out split)”. Dataset files carry a canary string so they can be filtered from training data.",
+      "Each task has a public **dev** split, published with the questions, every model's answers and the grading, for transparency and reproduction. A private **test** split, kept out of the public repository to limit contamination, is planned: v0.1 has none yet, so every score on this site comes from public items. When it exists, test items will keep their scores in published results with their inputs and outputs removed. Dataset files carry a canary string so they can be filtered from training data.",
     versioningHeading: "Versioning",
     versioningBody:
       "Each results file records the benchmark version and a SHA-256 hash of the dataset items that were run. Scores from different benchmark versions are never mixed in one table; the site defaults to the newest version and offers a selector when older versions exist. When a model was run more than once on the same version, the most recent run is shown. Runs that include draft (not yet reviewed) items are marked as not official.",
@@ -311,7 +326,7 @@ export const en = {
     ptbrFile: "The full list, with the excluded words and the reasons, is in",
     licensingHeading: "Licensing",
     licensingBody:
-      "Code is Apache-2.0. Data is CC-BY-4.0 where we own it; third-party sources are listed per item with their licence. Exames Nacionais items stay private until IAVE confirms reuse terms.",
+      "Code is Apache-2.0. Data written by LayerX is CC-BY-4.0; third-party sources are listed per item with their licence. The exam questions reproduce official national exam papers and grading criteria (IAVE and EduQA, I.P.), which are official texts excluded from copyright (Portuguese Copyright Code, art. 8; Parecer PGR n.º 31/2016). Excerpts of other authors quoted in those papers are shown with their reference on each question page, under the quotation exception (art. 75(2)(g)).",
   },
   /** Task copy keyed by task id. Unknown task ids fall back to the id. */
   tasks: {
@@ -351,7 +366,7 @@ export const en = {
       name: "National exams",
       short: "Exams",
       description:
-        "Official 12th-grade national exam papers (IAVE, 2025–2026): Português, Filosofia, História A, Economia A, Matemática A and the sciences, without the items that need a figure.",
+        "Official 12th-grade national exam papers (IAVE and EduQA, I.P., 2025–2026): Português, Filosofia, História A, Economia A, Matemática A, Geografia A, HCA and the sciences, without the items that need a figure.",
       scoring:
         "Multiple-choice and short answers are checked by code against the official key. Open answers are graded by a judge against IAVE's official grading criteria, with the official points per performance level, so partial credit matches how students are marked. Each paper also gets a grade out of 200 (compulsory items plus the best optional ones, scaled to the points we can ask).",
     },

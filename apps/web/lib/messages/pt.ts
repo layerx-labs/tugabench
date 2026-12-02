@@ -150,7 +150,7 @@ export const pt: Messages = {
   tasksPage: {
     title: "Tarefas",
     metaDescription:
-      "As quatro tarefas do TugaBench: conhecimento sobre Portugal, português europeu, vida cívica e prática, e exames nacionais.",
+      "As cinco tarefas do TugaBench: conhecimento sobre Portugal, português europeu, vida cívica e prática, exames nacionais e atualidade.",
     intro:
       "Cada tarefa avalia uma vertente diferente da competência em português europeu. A página de cada tarefa mostra a classificação, a análise por categoria e as perguntas públicas com a resposta de cada modelo.",
     scorer: "Avaliador",
@@ -278,17 +278,32 @@ export const pt: Messages = {
       "Como o TugaBench é construído e pontuado. O benchmark mede até que ponto os modelos de IA dominam o **português europeu (PT-PT)** e o **conhecimento e as tarefas específicos de Portugal**.",
     tasksHeading: "Tarefas",
     tasksIntro:
-      "A versão 1 tem quatro tarefas. Cada item pertence a uma categoria dentro da respetiva tarefa, usada nas análises das páginas de modelos e de tarefas.",
+      "A versão 1 tem cinco tarefas. Cada item pertence a uma categoria dentro da respetiva tarefa, usada nas análises das páginas de modelos e de tarefas.",
     tasksPlanned:
       "Está prevista para a v2 uma quinta tarefa, `pt-support` (conversas de apoio ao cliente com várias interações, ao estilo do tau-bench).",
     scorersHeading: "Avaliadores",
     scorersIntro:
       "Sempre que possível, os itens são pontuados por código. Só se recorre a um modelo juiz quando a resposta é aberta.",
     aggregation:
-      "A pontuação de cada item está entre 0 e 1. A pontuação de uma tarefa é a média das pontuações dos seus itens; a pontuação global é a média das pontuações das tarefas, pelo que todas as tarefas têm o mesmo peso, independentemente do número de itens.",
+      "A pontuação de cada item está entre 0 e 1. A pontuação de uma tarefa é a média das pontuações dos seus itens; a pontuação global é a média das pontuações das tarefas, pelo que todas as tarefas têm o mesmo peso, independentemente do número de itens. Isto inclui a Atualidade, que mede sobretudo quão recente é o conhecimento de um modelo: a maioria dos modelos fica perto de zero nessa tarefa, por isso ela pesa mais na ordem global do que o número de perguntas faria supor.",
+    runHeading: "Como os modelos são executados",
+    runBody:
+      "Todos os modelos recebem o mesmo prompt de sistema por tarefa, em português europeu, e as mesmas perguntas, através de um endpoint compatível com a API da OpenAI (o LayerX AI Gateway). A temperatura de amostragem é 0,7, exceto quando o fornecedor a fixa. As respostas ficam em cache, por isso juntar um modelo ou uma pergunta só executa o que é novo; os resultados anteriores não mudam.",
+    sourcesHeading: "De onde vêm as perguntas",
+    sourcesItems: [
+      "**Exames**: os enunciados dos exames nacionais do 12.º ano de 2025 e 2026 (as duas fases, nove disciplinas), com os critérios de classificação oficiais do IAVE e da EduQA, I.P. Ficam de fora os itens que precisam de uma figura, mapa ou imagem que o modelo não vê.",
+      "**Conhecimento**: perguntas escritas à mão e perguntas geradas a partir de dados oficiais (CAOP 2025 da DGT, Censos 2021 do INE). As perguntas novas são filtradas contra modelos fortes de vários laboratórios, como no SimpleQA: as que todos os modelos acertam são descartadas.",
+      "**Atualidade**: os vencedores das eleições autárquicas de 2025, confirmados contra o mapa oficial de resultados da Comissão Nacional de Eleições (Mapa Oficial n.º 2-B/2025).",
+      "**Vida cívica** e **Língua**: escritas pela LayerX, com critérios de avaliação ponderados e, nas perguntas de vida cívica, a lei ou a página oficial em que se baseiam.",
+    ],
+    reviewBody:
+      "As perguntas começam como rascunho. Até agora só as de Atualidade estão revistas (confirmadas uma a uma contra o mapa oficial); as restantes aguardam revisão por falantes nativos e, nas de vida cívica, por um contabilista ou jurista. É por isso que as execuções atuais estão marcadas como incluindo rascunhos.",
+    examGradeHeading: "Nota de exame (0 a 200)",
+    examGradeBody:
+      "A tarefa Exames mostra também uma nota por prova, calculada como nos critérios oficiais: todos os itens obrigatórios contam com a sua cotação e, dos itens opcionais, só contam os melhores, tantos quantos a prova indica. Os itens deixados de fora (figuras, imagens) saem tanto dos pontos obtidos como dos pontos possíveis, por isso a nota é a nota na parte da prova que conseguimos perguntar, numa escala de 0 a 200.",
     judgeHeading: "Juiz",
     judgeBody: (judge) =>
-      `O modelo juiz, a versão do prompt do juiz, a temperatura e o número máximo de tokens são fixos para cada versão do benchmark e ficam registados em todos os ficheiros de resultados${judge ? ` (atualmente \`${judge.model}\`, prompt \`${judge.promptVersion}\`)` : ""}. O juiz também consta da classificação e, por isso, avalia as próprias respostas nas tarefas com juiz; os juízes baseados em modelos de linguagem podem favorecer o próprio estilo, pelo que as pontuações dele nessas tarefas devem ser lidas com isso em mente. A concordância entre o juiz e avaliadores humanos é medida numa amostra e publicada.`,
+      `O modelo juiz, a versão do prompt do juiz, a temperatura e o número máximo de tokens são fixos para cada versão do benchmark e ficam registados em todos os ficheiros de resultados${judge ? ` (atualmente \`${judge.model}\`, prompt \`${judge.promptVersion}\`)` : ""}. O juiz também consta da classificação e, por isso, avalia as próprias respostas nas tarefas com juiz; os juízes baseados em modelos de linguagem podem favorecer o próprio estilo, pelo que as pontuações dele nessas tarefas devem ser lidas com isso em mente. A concordância entre o juiz e avaliadores humanos vai ser medida numa amostra e publicada aqui; essa verificação ainda não foi feita.`,
     epochsHeading: "Épocas e intervalos de confiança",
     epochsBody:
       "Cada item é executado várias vezes (**épocas**, 3 por omissão) para absorver o ruído de amostragem. As pontuações das épocas são primeiro calculadas em média por item, para que as repetições não façam os intervalos parecer mais estreitos do que são.",
@@ -296,7 +311,7 @@ export const pt: Messages = {
       "Os intervalos são intervalos de 95% obtidos por **bootstrap de percentis** sobre os itens (2000 reamostragens com uma semente fixa, para serem reprodutíveis). Quando os intervalos de dois modelos se sobrepõem, a ordem entre eles não é conclusiva. As categorias pequenas têm intervalos largos; as análises por categoria são apenas indicativas.",
     splitsHeading: "Subconjunto dev público e subconjunto de teste privado",
     splitsBody:
-      "Cada tarefa tem um subconjunto **dev** público, publicado com as perguntas, as respostas de todos os modelos e a avaliação, por uma questão de transparência e reprodutibilidade. A pontuação oficial inclui também um subconjunto de **teste** privado, que não está no repositório público, para limitar a contaminação. Os itens de teste mantêm as pontuações nos resultados publicados, mas as entradas e as respostas são removidas; o site mostra-os como “oculto (subconjunto reservado)”. Os ficheiros do conjunto de dados incluem uma cadeia canária para poderem ser excluídos dos dados de treino.",
+      "Cada tarefa tem um subconjunto **dev** público, publicado com as perguntas, as respostas de todos os modelos e a avaliação, por uma questão de transparência e reprodutibilidade. Está previsto um subconjunto de **teste** privado, fora do repositório público, para limitar a contaminação: a v0.1 ainda não o tem, por isso todas as pontuações deste site vêm de perguntas públicas. Quando existir, os itens de teste manterão a pontuação nos resultados publicados, mas sem a pergunta nem a resposta. Os ficheiros de dados têm uma cadeia canário para poderem ser excluídos de dados de treino.",
     versioningHeading: "Versões",
     versioningBody:
       "Cada ficheiro de resultados regista a versão do benchmark e um hash SHA-256 dos itens executados. As pontuações de versões diferentes do benchmark nunca se misturam na mesma tabela; o site mostra por omissão a versão mais recente e disponibiliza um seletor quando existem versões anteriores. Quando um modelo foi executado mais do que uma vez na mesma versão, é mostrada a execução mais recente. As execuções que incluem itens em rascunho (ainda não revistos) são assinaladas como não oficiais.",
@@ -312,7 +327,7 @@ export const pt: Messages = {
     ptbrFile: "A lista completa, com as palavras excluídas e as razões, está em",
     licensingHeading: "Licenças",
     licensingBody:
-      "O código está sob a licença Apache-2.0. Os dados estão sob CC-BY-4.0 quando são nossos; as fontes de terceiros são indicadas em cada item, com a respetiva licença. Os itens dos Exames Nacionais mantêm-se privados até o IAVE confirmar as condições de reutilização.",
+      "O código está sob Apache-2.0. Os dados escritos pela LayerX estão sob CC-BY-4.0; as fontes de terceiros estão indicadas em cada item, com a respetiva licença. As perguntas de exame reproduzem enunciados e critérios de classificação oficiais dos exames nacionais (IAVE e EduQA, I.P.), textos oficiais excluídos da proteção do direito de autor (CDADC, art. 8.º; Parecer da PGR n.º 31/2016). Os excertos de outros autores citados nesses enunciados aparecem com a respetiva referência na página de cada pergunta, ao abrigo do direito de citação (art. 75.º, n.º 2, al. g)).",
   },
   tasks: {
     "pt-knowledge": {
@@ -351,7 +366,7 @@ export const pt: Messages = {
       name: "Exames nacionais",
       short: "Exames",
       description:
-        "Provas oficiais dos exames nacionais do 12.º ano (IAVE, 2025–2026): Português, Filosofia, História A, Economia A, Matemática A e as ciências, sem os itens que dependem de uma figura.",
+        "Provas oficiais dos exames nacionais do 12.º ano (IAVE e EduQA, I.P., 2025–2026): Português, Filosofia, História A, Economia A, Matemática A, Geografia A, HCA e as ciências, sem os itens que dependem de uma figura.",
       scoring:
         "As respostas de escolha múltipla e curtas são corrigidas por código com a chave oficial. As respostas abertas são classificadas por um juiz com os critérios de classificação oficiais do IAVE, com a pontuação oficial de cada nível de desempenho, para que a cotação parcial seja igual à dos alunos. Cada prova tem também uma nota em 200 pontos (itens obrigatórios mais os melhores opcionais, ajustada aos pontos que conseguimos pedir).",
     },
