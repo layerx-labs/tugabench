@@ -151,6 +151,11 @@ export function ItemPage({ locale, task, item }: { locale: Locale; task: string;
               {question.status === "draft" ? ` · ${t.item.draft}` : ""}
             </p>
           ) : null}
+          {question?.notes && /terceiros/i.test(question.licence ?? "") ? (
+            <p className="mt-1 text-xs text-faint">
+              {t.item.excerpts}: {question.notes}
+            </p>
+          ) : null}
         </Card>
       </Section>
 

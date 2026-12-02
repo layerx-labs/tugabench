@@ -226,6 +226,7 @@ export const en = {
     alsoAccepted: (list: string) => `(also accepted: ${list})`,
     rubric: "Rubric",
     source: "Source",
+    excerpts: "Quoted excerpts (quotation exception, Portuguese Copyright Code art. 75(2)(g))",
     asOf: (date: string) => `as of ${date}`,
     draft: "draft",
     answers: "Model answers",

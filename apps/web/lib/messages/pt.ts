@@ -226,6 +226,7 @@ export const pt: Messages = {
     alsoAccepted: (list) => `(também aceite: ${list})`,
     rubric: "Grelha de critérios",
     source: "Fonte",
+    excerpts: "Excertos citados (direito de citação, CDADC art. 75.º, n.º 2, al. g))",
     asOf: (date) => `à data de ${date}`,
     draft: "rascunho",
     answers: "Respostas dos modelos",

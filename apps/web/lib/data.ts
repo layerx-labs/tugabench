@@ -209,6 +209,7 @@ export type QuestionRecord = {
   licence?: string;
   asOf?: string;
   status?: string;
+  notes?: string;
 };
 
 const datasetCache = new Map<string, Map<string, QuestionRecord>>();
@@ -255,7 +256,7 @@ export function getQuestions(task: string): Map<string, QuestionRecord> {
     }
   }
   // What was asked and the reference come from the run; review metadata (status, source,
-  // licence, asOf) comes from the dataset, so a review shows without rerunning.
+  // licence, asOf, notes) comes from the dataset, so a review shows without rerunning.
   for (const [id, q] of fromRuns) {
     const ds = out.get(id);
     const review = ds
@@ -264,6 +265,7 @@ export function getQuestions(task: string): Map<string, QuestionRecord> {
           source: ds.source,
           licence: ds.licence,
           asOf: ds.asOf,
+          notes: ds.notes,
         }
       : {};
     const defined = Object.fromEntries(Object.entries(review).filter(([, v]) => v !== undefined));

@@ -42,6 +42,16 @@ cached in `.cache/`, so an interrupted run resumes where it stopped. Requests ar
 per API key (`--rpm`, default 50; the LayerX AI Gateway allows 60/min) and `Retry-After` is
 honoured. Run `npm run tugabench -- help` for all options.
 
+The cache is what keeps reruns cheap (rebuilding it costs about $200), so back it up after a run:
+
+```bash
+npm run cache:backup                   # .cache/ → S3-compatible bucket (keeps the newest 10)
+npm run cache:backup -- --list
+npm run cache:restore                  # newest backup, merged into .cache/
+```
+
+The bucket and its credentials come from `BACKUP_S3_*` in `.env` (see `.env.example`).
+
 Models are declared in [`models.json`](models.json): id as the endpoint expects it, display
 name, provider, open-weights flag. Cost comes from the endpoint's `usage.cost` when it reports
 one; otherwise from optional `pricing` (USD per 1M tokens); otherwise it is shown as n/a.

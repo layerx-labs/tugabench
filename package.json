@@ -19,9 +19,12 @@
     "typecheck": "tsc --noEmit -p packages/core && tsc --noEmit -p packages/harness && npm run typecheck -w @tugabench/web",
     "test": "vitest run",
     "dev:web": "npm run dev -w @tugabench/web",
-    "build:web": "npm run build -w @tugabench/web"
+    "build:web": "npm run build -w @tugabench/web",
+    "cache:backup": "node --env-file-if-exists=.env scripts/cache-backup.ts backup",
+    "cache:restore": "node --env-file-if-exists=.env scripts/cache-backup.ts restore"
   },
   "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1183.0",
     "@biomejs/biome": "^2.2.0",
     "@types/node": "^24.10.0",
     "typescript": "^5.9.0",
