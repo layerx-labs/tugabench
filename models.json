@@ -62,6 +62,12 @@
       "openWeights": true
     },
     {
+      "id": "qwen/qwen4-max",
+      "displayName": "Qwen4 Max",
+      "provider": "Alibaba",
+      "openWeights": false
+    },
+    {
       "id": "Qwen/Qwen3.8-27B",
       "displayName": "Qwen3.8 27B",
       "provider": "Alibaba (self-hosted)",
