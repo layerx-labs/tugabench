@@ -1,6 +1,6 @@
 {
   "$comment": "Brazilian Portuguese (PT-BR) markers that natural European Portuguese (PT-PT) text would not contain. Used by the ptpt-writing scorer (code part) and by the PT-BR drift measure on the site. Only unambiguous forms: words with a different but valid PT-PT meaning are in `excluded`, with the reason. Patterns are JavaScript regular expressions; capture group 1 is what gets reported.",
-  "version": 2,
+  "version": 3,
   "status": "draft: needs review by a native PT-PT speaker",
   "terms": [
     {
@@ -561,6 +561,91 @@
       "kind": "spelling"
     },
     {
+      "ptbr": "seção",
+      "ptpt": "secção",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "seções",
+      "ptpt": "secções",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "infecção",
+      "ptpt": "infeção",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "anistia",
+      "ptpt": "amnistia",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "aterrissar",
+      "ptpt": "aterrar",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "aterrissagem",
+      "ptpt": "aterragem",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "Moscou",
+      "ptpt": "Moscovo",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "Irã",
+      "ptpt": "Irão",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "Teerã",
+      "ptpt": "Teerão",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "Vietnã",
+      "ptpt": "Vietname",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "Cingapura",
+      "ptpt": "Singapura",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "Bagdá",
+      "ptpt": "Bagdade",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "Amsterdã",
+      "ptpt": "Amesterdão",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "Copenhague",
+      "ptpt": "Copenhaga",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "Zimbábue",
+      "ptpt": "Zimbabué",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "Nova Délhi",
+      "ptpt": "Nova Deli",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "Islã",
+      "ptpt": "Islão",
+      "kind": "spelling"
+    },
+    {
       "ptbr": "CPF",
       "ptpt": "NIF",
       "kind": "institution"
@@ -647,7 +732,7 @@
       "label": "Gerúndio progressivo",
       "hint": "estar a + infinitivo",
       "description": "«Estou fazendo» em vez de «estou a fazer».",
-      "regex": "(?<![\\p{L}])((?:estou|estás|está|estamos|estão|estava|estavas|estávamos|estavam|esteja|estar|estive|ficou|fico)\\s+(?!(?:quando|mundo|fundo|segundo|profundo|redondo|lindo|brando|bando|comando|tremendo|estupendo|horrendo)(?![\\p{L}]))\\p{L}+ndo)(?![\\p{L}])",
+      "regex": "(?<![\\p{L}])((?:estou|estás|está|estamos|estão|estava|estavas|estávamos|estavam|esteja|estejam|estiver|estivesse|estará|estaria|esteve|estiveram|estivemos|estar|estive|fico|ficas|fica|ficamos|ficam|ficou|ficaram|ficava|ficar)\\s+(?!(?:quando|mundo|fundo|segundo|profundo|redondo|lindo|brando|bando|comando|tremendo|estupendo|horrendo)(?![\\p{L}]))\\p{L}+ndo)(?![\\p{L}])",
       "flags": "giu",
       "examples": {
         "flag": ["Estou mandando o ficheiro."],
@@ -729,6 +814,75 @@
       "examples": {
         "flag": ["Tu vai gostar."],
         "ok": ["Tu vais gostar."]
+      }
+    },
+    {
+      "id": "gerund-aspect",
+      "label": "Andar / continuar / viver + gerúndio",
+      "hint": "andar a + infinitivo, continuar a + infinitivo",
+      "description": "«Anda fazendo», «continua chovendo», «segue sendo» em vez de «anda a fazer», «continua a chover», «continua a ser».",
+      "regex": "(?<![\\p{L}])((?:ando|andas|anda|andamos|andam|andava|andavam|continuo|continuas|continua|continuamos|continuam|continuava|continuavam|continuou|vivo|vives|vive|vivem|vivia|sigo|segue|seguem|seguia)\\s+(?!(?:quando|mundo|fundo|segundo|profundo|redondo|lindo|brando|bando|comando)(?![\\p{L}]))\\p{L}+ndo)(?![\\p{L}])",
+      "flags": "giu",
+      "examples": {
+        "flag": ["Ele anda fazendo muito barulho.", "O problema continua sendo grave."],
+        "ok": [
+          "Ele anda a fazer muito barulho.",
+          "O problema continua a ser grave.",
+          "Anda quando puderes."
+        ]
+      }
+    },
+    {
+      "id": "proclisis-auxiliary",
+      "label": "Pronome solto entre auxiliar e infinitivo",
+      "hint": "vou dizer-te / vou-te dizer",
+      "description": "«Vou te dizer», «pode me ajudar», «quer se casar» (pronome sem hífen entre o auxiliar e o infinitivo) em vez de «vou dizer-te» ou «vou-te dizer».",
+      "regex": "(?<![\\p{L}])((?:vou|vais|vai|vamos|vão|ia|iam|posso|podes|pode|podemos|podem|podia|quero|queres|quer|queremos|querem|queria|devo|deves|deve|devemos|devem|devia|preciso|precisa|precisam|tenho que|tem que|temos que|têm que)\\s+(?:me|te|se|lhe|lhes|nos)\\s+(?!(?:puder|quiser|tiver|for|fizer|estiver|souber|vier|der|disser|houver|vir|puserem|puderem|quiserem|tiverem|forem)(?![\\p{L}]))\\p{L}+[aeiô]r)(?![\\p{L}])",
+      "flags": "giu",
+      "examples": {
+        "flag": ["Vou te dizer uma coisa.", "Pode me ajudar?"],
+        "ok": [
+          "Vou dizer-te uma coisa.",
+          "Vou-te dizer uma coisa.",
+          "Pode ajudar-me?",
+          "Vou se puder."
+        ]
+      }
+    },
+    {
+      "id": "subject-pronoun-object",
+      "label": "Pronome sujeito como complemento direto",
+      "hint": "vi-o, encontrei-a",
+      "description": "«Eu vi ele», «encontrei ela» em vez de «vi-o», «encontrei-a».",
+      "regex": "(?<![\\p{L}])((?:vi|viu|vimos|viram|vejo|encontrei|encontrou|encontramos|conheço|conheci|conheceu|chamei|chamou|ajudei|ajudou|deixei|deixou|levei|levou|peguei|pegou|achei|achou|amo|odeio|convidei|convidou|esperei|esperou|abracei|beijei|visitei|visitou)\\s+(?:ele|ela|eles|elas))(?![\\p{L}])",
+      "flags": "giu",
+      "examples": {
+        "flag": ["Ontem vi ele no café.", "Convidei ela para jantar."],
+        "ok": ["Ontem vi-o no café.", "Convidei-a para jantar.", "Foi ele que me ajudou."]
+      }
+    },
+    {
+      "id": "chegar-em",
+      "label": "«Chegar em casa»",
+      "hint": "chegar a casa",
+      "description": "«Cheguei em casa» em vez de «cheguei a casa». Só conta com «casa»: noutros casos «chegar em» também se usa em PT-PT (chegou em quantidade, chegou em 1500).",
+      "regex": "(?<![\\p{L}])((?:cheguei|chegaste|chegou|chegámos|chegamos|chegaram|chego|chegas|chega|chegam|chegar|chegarei|chegará|chegava)\\s+em\\s+casa)(?![\\p{L}])",
+      "flags": "giu",
+      "examples": {
+        "flag": ["Quando cheguei em casa, liguei-te."],
+        "ok": ["Quando cheguei a casa, liguei-te.", "A luz chegava em quantidade suficiente."]
+      }
+    },
+    {
+      "id": "existential-ter",
+      "label": "«Ter» existencial",
+      "hint": "há",
+      "description": "«Tem gente», «tem muita gente» em vez de «há gente», «há muita gente».",
+      "regex": "(?<![\\p{L}])(tem\\s+(?:muita\\s+)?gente)(?![\\p{L}])",
+      "flags": "giu",
+      "examples": {
+        "flag": ["Hoje tem muita gente na praia."],
+        "ok": ["Hoje há muita gente na praia."]
       }
     },
     {
@@ -829,6 +983,14 @@
     {
       "word": "suco (sozinho)",
       "reason": "Em PT-PT usa-se em ciência (suco gástrico, suco vacuolar); só conta «suco de fruta/laranja…»."
+    },
+    {
+      "word": "de/em + possessivo sem artigo",
+      "reason": "«Em teu nome», «de minha parte» e citações literárias («Tanto de meu estado…») são PT-PT corretos; o padrão dava demasiados falsos alarmes."
+    },
+    {
+      "word": "chegar em (exceto «chegar em casa»)",
+      "reason": "«Chegou em quantidade», «chegou em Sydney 2000», «chegou em 1500» são PT-PT corretos."
     },
     {
       "word": "celular (sozinho)",
