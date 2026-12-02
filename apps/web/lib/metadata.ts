@@ -19,7 +19,7 @@ const OG_LOCALE: Record<Locale, string> = { pt: "pt_PT", en: "en_US" };
 /** The share image of a locale: a plain file in public/ (works under the base path). */
 function ogImage(locale: Locale) {
   return {
-    url: absoluteUrl(`/og-${locale}.png`),
+    url: absoluteUrl(`/og-${locale}.jpg`),
     width: 1200,
     height: 630,
     alt: getMessages(locale).meta.ogAlt,

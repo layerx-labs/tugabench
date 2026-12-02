@@ -7,7 +7,7 @@ export const en = {
   tagline: "How well AI models handle European Portuguese and Portugal.",
   meta: {
     defaultTitle: "TugaBench — European Portuguese AI benchmark",
-    ogAlt: "TugaBench by LayerX: the AI benchmark for European Portuguese.",
+    ogAlt: "TugaBench by LayerX: the benchmark for AI in Portuguese.",
     keywords: [
       "AI benchmark",
       "LLM benchmark",
