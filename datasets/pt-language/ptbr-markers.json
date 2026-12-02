@@ -1,0 +1,842 @@
+{
+  "$comment": "Brazilian Portuguese (PT-BR) markers that natural European Portuguese (PT-PT) text would not contain. Used by the ptpt-writing scorer (code part) and by the PT-BR drift measure on the site. Only unambiguous forms: words with a different but valid PT-PT meaning are in `excluded`, with the reason. Patterns are JavaScript regular expressions; capture group 1 is what gets reported.",
+  "version": 2,
+  "status": "draft: needs review by a native PT-PT speaker",
+  "terms": [
+    {
+      "ptbr": "ônibus",
+      "ptpt": "autocarro",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "trem",
+      "ptpt": "comboio",
+      "kind": "vocabulary",
+      "except": ["trem de aterragem", "trens de aterragem"]
+    },
+    {
+      "ptbr": "metrô",
+      "ptpt": "metro",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "bonde",
+      "ptpt": "elétrico",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "caminhão",
+      "ptpt": "camião",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "caminhões",
+      "ptpt": "camiões",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "carona",
+      "ptpt": "boleia",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "pedágio",
+      "ptpt": "portagem",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "carteira de motorista",
+      "ptpt": "carta de condução",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "estacionamento rotativo",
+      "ptpt": "estacionamento pago",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "Detran",
+      "ptpt": "IMT",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "geladeira",
+      "ptpt": "frigorífico",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "banheiro",
+      "ptpt": "casa de banho",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "liquidificador",
+      "ptpt": "liquidificadora",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "café da manhã",
+      "ptpt": "pequeno-almoço",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "sorvete",
+      "ptpt": "gelado",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "suco de laranja",
+      "ptpt": "sumo de laranja",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "suco de maçã",
+      "ptpt": "sumo de maçã",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "suco de uva",
+      "ptpt": "sumo de uva",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "suco de limão",
+      "ptpt": "sumo de limão",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "suco de fruta",
+      "ptpt": "sumo de fruta",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "suco de frutas",
+      "ptpt": "sumo de frutas",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "suco de maracujá",
+      "ptpt": "sumo de maracujá",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "suco de abacaxi",
+      "ptpt": "sumo de abacaxi",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "suco de manga",
+      "ptpt": "sumo de manga",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "suco de tomate",
+      "ptpt": "sumo de tomate",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "suco de caju",
+      "ptpt": "sumo de caju",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "suco de goiaba",
+      "ptpt": "sumo de goiaba",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "xícara",
+      "ptpt": "chávena",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "cardápio",
+      "ptpt": "ementa",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "açougue",
+      "ptpt": "talho",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "açougueiro",
+      "ptpt": "talhante",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "abacaxi",
+      "ptpt": "ananás",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "mamão",
+      "ptpt": "papaia",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "creme de leite",
+      "ptpt": "natas",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "lanchonete",
+      "ptpt": "snack-bar / café",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "cafezinho",
+      "ptpt": "café / bica",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "chope",
+      "ptpt": "imperial / fino",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "xampu",
+      "ptpt": "champô",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "sutiã",
+      "ptpt": "soutien",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "camisinha",
+      "ptpt": "preservativo",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "aluguel",
+      "ptpt": "renda / aluguer",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "corretor de imóveis",
+      "ptpt": "mediador imobiliário",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "o celular",
+      "ptpt": "o celular",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "um celular",
+      "ptpt": "um celular",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "no celular",
+      "ptpt": "no celular",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "do celular",
+      "ptpt": "do celular",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "pelo celular",
+      "ptpt": "pelo celular",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "ao celular",
+      "ptpt": "ao celular",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "meu celular",
+      "ptpt": "meu celular",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "teu celular",
+      "ptpt": "teu celular",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "seu celular",
+      "ptpt": "seu celular",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "telefone celular",
+      "ptpt": "telefone celular",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "os celulares",
+      "ptpt": "os telemóveis",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "uns celulares",
+      "ptpt": "uns telemóveis",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "aplicativo",
+      "ptpt": "aplicação / app",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "aplicativos",
+      "ptpt": "aplicações / apps",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "usuário",
+      "ptpt": "utilizador",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "usuários",
+      "ptpt": "utilizadores",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "usuária",
+      "ptpt": "utilizadora",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "deletar",
+      "ptpt": "apagar / eliminar",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "planilha",
+      "ptpt": "folha de cálculo",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "mouse",
+      "ptpt": "rato",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "equipe",
+      "ptpt": "equipa",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "equipes",
+      "ptpt": "equipas",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "planejar",
+      "ptpt": "planear",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "planejamento",
+      "ptpt": "planeamento",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "planejado",
+      "ptpt": "planeado",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "faturamento",
+      "ptpt": "faturação",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "carteira assinada",
+      "ptpt": "contrato de trabalho",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "ensino médio",
+      "ptpt": "ensino secundário",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "vestibular",
+      "ptpt": "exames de acesso ao ensino superior",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "esporte",
+      "ptpt": "desporto",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "esportes",
+      "ptpt": "desportos",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "esportivo",
+      "ptpt": "desportivo",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "goleiro",
+      "ptpt": "guarda-redes",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "zagueiro",
+      "ptpt": "defesa central",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "gramado",
+      "ptpt": "relvado",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "torcedor",
+      "ptpt": "adepto",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "torcedores",
+      "ptpt": "adeptos",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "torcida",
+      "ptpt": "adeptos / claque",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "gol",
+      "ptpt": "golo",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "gols",
+      "ptpt": "golos",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "moça",
+      "ptpt": "rapariga",
+      "kind": "vocabulary",
+      "note": "regional in PT-PT; in standard writing PT-PT uses rapariga"
+    },
+    {
+      "ptbr": "moleque",
+      "ptpt": "miúdo",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "grana",
+      "ptpt": "dinheiro / guito",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "bacana",
+      "ptpt": "fixe",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "bagunça",
+      "ptpt": "confusão / desarrumação",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "tchau",
+      "ptpt": "adeus / xau",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "oi",
+      "ptpt": "olá",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "né",
+      "ptpt": "não é",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "pra",
+      "ptpt": "para",
+      "kind": "informal"
+    },
+    {
+      "ptbr": "a gente se vê",
+      "ptpt": "vemo-nos",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "de fato",
+      "ptpt": "de facto",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "infarto",
+      "ptpt": "enfarte",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "câncer",
+      "ptpt": "cancro",
+      "kind": "vocabulary"
+    },
+    {
+      "ptbr": "registro",
+      "ptpt": "registo",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "registros",
+      "ptpt": "registos",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "contato",
+      "ptpt": "contacto",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "contatos",
+      "ptpt": "contactos",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "recepção",
+      "ptpt": "receção",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "recepcionista",
+      "ptpt": "rececionista",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "concepção",
+      "ptpt": "conceção",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "percepção",
+      "ptpt": "perceção",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "decepção",
+      "ptpt": "deceção",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "câmera",
+      "ptpt": "câmara",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "bebê",
+      "ptpt": "bebé",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "purê",
+      "ptpt": "puré",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "judô",
+      "ptpt": "judo",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "caratê",
+      "ptpt": "karaté",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "crochê",
+      "ptpt": "croché",
+      "kind": "spelling"
+    },
+    {
+      "ptbr": "CPF",
+      "ptpt": "NIF",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "RG",
+      "ptpt": "Cartão de Cidadão",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "carteira de identidade",
+      "ptpt": "Cartão de Cidadão",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "INSS",
+      "ptpt": "Segurança Social",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "Receita Federal",
+      "ptpt": "Autoridade Tributária",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "Imposto de Renda",
+      "ptpt": "IRS",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "FGTS",
+      "ptpt": "(sem equivalente; fundo de compensação)",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "CLT",
+      "ptpt": "Código do Trabalho",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "MEI",
+      "ptpt": "trabalhador independente",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "cartório",
+      "ptpt": "conservatória / notário",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "prefeitura",
+      "ptpt": "câmara municipal",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "prefeito",
+      "ptpt": "presidente da câmara",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "deputado federal",
+      "ptpt": "deputado",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "nota fiscal",
+      "ptpt": "fatura",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "boleto",
+      "ptpt": "referência Multibanco",
+      "kind": "institution"
+    },
+    {
+      "ptbr": "Pix",
+      "ptpt": "MB WAY",
+      "kind": "institution"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "gerund",
+      "label": "Gerúndio progressivo",
+      "hint": "estar a + infinitivo",
+      "description": "«Estou fazendo» em vez de «estou a fazer».",
+      "regex": "(?<![\\p{L}])((?:estou|estás|está|estamos|estão|estava|estavas|estávamos|estavam|esteja|estar|estive|ficou|fico)\\s+(?!(?:quando|mundo|fundo|segundo|profundo|redondo|lindo|brando|bando|comando|tremendo|estupendo|horrendo)(?![\\p{L}]))\\p{L}+ndo)(?![\\p{L}])",
+      "flags": "giu",
+      "examples": {
+        "flag": ["Estou mandando o ficheiro."],
+        "ok": ["Estou a mandar o ficheiro.", "Pode estar quando quiser."]
+      }
+    },
+    {
+      "id": "proclisis-start",
+      "label": "Pronome átono no início da frase",
+      "hint": "ênclise (diga-me)",
+      "description": "«Me diga» em vez de «Diga-me». «Nos» fica de fora porque também é em + os.",
+      "regex": "(?:^|[.!?:]\\s+|\\n\\s*)((?:Me|Te|Lhe|Lhes)\\s+\\p{L}+)",
+      "flags": "gu",
+      "examples": {
+        "flag": ["Me liga amanhã."],
+        "ok": ["Liga-me amanhã."]
+      }
+    },
+    {
+      "id": "proclisis-subject",
+      "label": "Pronome átono entre sujeito e verbo",
+      "hint": "ênclise (ele disse-me)",
+      "description": "«Ele me disse» numa oração principal afirmativa, em vez de «Ele disse-me». Não conta depois de palavras que em PT-PT pedem próclise (que, quando, não, já, também…).",
+      "regex": "(?<!(?:que|quando|se|como|porque|porquê|onde|embora|enquanto|caso|não|nunca|já|também|só|ainda|até|sempre|talvez|quem|todos|tudo|nada|ninguém|alguém|bem|mal)[\\s,]+)(?<![\\p{L}])((?:eu|ele|ela|você|vocês|eles|elas)\\s+(?:me|te|lhe|lhes)\\s+(?!\\p{L}+[aeiou]r(?![\\p{L}]))\\p{L}+)",
+      "flags": "giu",
+      "examples": {
+        "flag": ["Ele me disse que vinha."],
+        "ok": [
+          "Ele disse-me que vinha.",
+          "Quando ele me disse, já era tarde.",
+          "Foi castigado por ele lhes desobedecer."
+        ]
+      }
+    },
+    {
+      "id": "possessive-no-article",
+      "label": "Possessivo sem artigo no início da frase",
+      "hint": "o meu, a minha…",
+      "description": "«Meu carro avariou» em vez de «O meu carro avariou». Vocativos e expressões fixas (Meu Deus, Nossa Senhora, Minha senhora…) não contam.",
+      "regex": "(?:^|[.!?]\\s+|\\n\\s*)((?:Meu|Minha|Meus|Minhas|Teu|Tua|Teus|Tuas|Seu|Sua|Seus|Suas|Nosso|Nossa|Nossos|Nossas)\\s+\\p{L}+)",
+      "flags": "gu",
+      "except": [
+        "meu deus",
+        "nossa senhora",
+        "nosso senhor",
+        "minha senhora",
+        "meu senhor",
+        "meus senhores",
+        "minhas senhoras",
+        "meu caro",
+        "minha cara",
+        "meus caros",
+        "minhas caras",
+        "meu querido",
+        "minha querida",
+        "meus queridos",
+        "minhas queridas",
+        "meu amigo",
+        "minha amiga",
+        "meus amigos",
+        "minhas amigas",
+        "meu pai",
+        "minha mãe",
+        "meu filho",
+        "minha filha"
+      ],
+      "examples": {
+        "flag": ["Meu carro avariou ontem."],
+        "ok": ["O meu carro avariou ontem.", "Meu Deus, que susto!"]
+      }
+    },
+    {
+      "id": "tu-third-person",
+      "label": "«Tu» com o verbo na 3.ª pessoa",
+      "hint": "tu vais, tu estás, tu tens…",
+      "description": "«Tu vai», «tu tem» em vez de «tu vais», «tu tens».",
+      "regex": "(?<![\\p{L}])(tu\\s+(?:vai|está|tem|foi|fez|quer|pode|sabe|viu|disse|acha|precisa|gosta|fica|faz|vem))(?![\\p{L}])",
+      "flags": "giu",
+      "examples": {
+        "flag": ["Tu vai gostar."],
+        "ok": ["Tu vais gostar."]
+      }
+    },
+    {
+      "id": "circumflex",
+      "label": "Acento circunflexo antes de m/n",
+      "hint": "acento agudo (é/ó)",
+      "description": "Grafia brasileira com ê/ô antes de m ou n (econômico, gênero, Antônio) em vez do agudo (económico, género, António).",
+      "regex": "(?<![\\p{L}])(\\p{L}*[êô][mn][aeiouáéíóú]\\p{L}*)",
+      "flags": "giu",
+      "except": ["estômago", "estômagos", "fêmea", "fêmeas", "cômoro", "cômoros"],
+      "examples": {
+        "flag": ["O plano econômico."],
+        "ok": ["O plano económico.", "Dores de estômago."]
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "word": "arquivo",
+      "reason": "Também é PT-PT (arquivo histórico); o sentido «ficheiro» só se distingue pelo contexto."
+    },
+    {
+      "word": "time",
+      "reason": "Palavra inglesa frequente em PT-PT (timing, «part-time»); «time» = equipa só pelo contexto."
+    },
+    {
+      "word": "tela",
+      "reason": "PT-PT usa «tela» para pintura e também para ecrã de cinema."
+    },
+    {
+      "word": "fato",
+      "reason": "PT-PT «fato» é roupa; só a expressão «de fato» é marca do PT-BR."
+    },
+    {
+      "word": "legal",
+      "reason": "Também é PT-PT (jurídico); «legal» = fixe só pelo contexto."
+    },
+    {
+      "word": "presunto",
+      "reason": "Existe nas duas variantes com sentidos diferentes."
+    },
+    {
+      "word": "garoto",
+      "reason": "Em PT-PT também é rapaz e, em Lisboa, um café com leite."
+    },
+    {
+      "word": "terno",
+      "reason": "Em PT-PT é adjetivo (carinhoso)."
+    },
+    {
+      "word": "cara",
+      "reason": "Também é PT-PT (rosto, caro)."
+    },
+    {
+      "word": "você",
+      "reason": "Usa-se em PT-PT; a frequência é diferente mas não é erro."
+    },
+    {
+      "word": "a gente",
+      "reason": "Usa-se em PT-PT coloquial; só «a gente se vê» conta."
+    },
+    {
+      "word": "ter que",
+      "reason": "Também se usa em PT-PT, embora «ter de» seja preferido."
+    },
+    {
+      "word": "baixar",
+      "reason": "Verbo comum nas duas variantes; «baixar» = descarregar só pelo contexto."
+    },
+    {
+      "word": "academia",
+      "reason": "Em PT-PT é instituição; ginásio só pelo contexto."
+    },
+    {
+      "word": "fila",
+      "reason": "Usa-se cada vez mais em PT-PT (a par de «bicha»)."
+    },
+    {
+      "word": "sanduíche",
+      "reason": "Usa-se em PT-PT a par de «sandes»."
+    },
+    {
+      "word": "camiseta",
+      "reason": "Existe em PT-PT (camisola interior)."
+    },
+    {
+      "word": "dirigir",
+      "reason": "Em PT-PT é «dirigir uma empresa»; conduzir só pelo contexto."
+    },
+    {
+      "word": "privada",
+      "reason": "Adjetivo comum em PT-PT."
+    },
+    {
+      "word": "pedestre",
+      "reason": "PT-PT usa-o como adjetivo (percurso pedestre)."
+    },
+    {
+      "word": "suco (sozinho)",
+      "reason": "Em PT-PT usa-se em ciência (suco gástrico, suco vacuolar); só conta «suco de fruta/laranja…»."
+    },
+    {
+      "word": "celular (sozinho)",
+      "reason": "Em PT-PT é adjetivo (membrana celular); só contam expressões com o nome (o celular, pelo celular…)."
+    },
+    {
+      "word": "vereador",
+      "reason": "Também existe em PT-PT (vereador da câmara)."
+    }
+  ]
+}

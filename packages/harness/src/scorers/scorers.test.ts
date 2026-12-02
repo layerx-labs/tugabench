@@ -1,7 +1,9 @@
+import { readFileSync } from "node:fs";
+import { PtBrMarkersFile } from "@tugabench/core";
 import { describe, expect, it, vi } from "vitest";
 import type { LoadedItem } from "../datasets.ts";
 import { exact, extractLetter, finalAnswer, mcq, normalize } from "./match.ts";
-import { detectPtBrMarkers, lexiconScore } from "./ptpt.ts";
+import { detectPtBrMarkers, lexiconScore, PTBR_MARKERS_PATH, ptbrDetector } from "./ptpt.ts";
 import { judgeRubric, rubricScore } from "./rubric.ts";
 import { simpleqa } from "./simpleqa.ts";
 import type { JudgeFn } from "./types.ts";
@@ -113,10 +115,10 @@ describe("PT-BR markers", () => {
     );
     const kinds = m.map((x) => `${x.kind}:${x.match.toLowerCase()}`);
     expect(kinds).toContain("lexicon:ônibus");
-    expect(kinds).toContain("lexicon:celular");
+    expect(kinds).toContain("lexicon:pelo celular");
     expect(kinds).toContain("gerund:estou mandando");
-    expect(kinds).toContain("proclisis:me liga");
-    expect(kinds).toContain("spelling:econômico");
+    expect(kinds).toContain("proclisis-start:me liga");
+    expect(kinds).toContain("circumflex:econômico");
     expect(kinds.filter((k) => k.includes("ônibus"))).toHaveLength(1);
   });
   it("does not flag natural PT-PT", () => {
@@ -126,6 +128,28 @@ describe("PT-BR markers", () => {
   });
   it("does not match inside longer words", () => {
     expect(detectPtBrMarkers("O treme-treme e a tremoçada.")).toEqual([]);
+  });
+  it("the marker file is valid and every pattern behaves as its own examples say", () => {
+    const file = PtBrMarkersFile.parse(JSON.parse(readFileSync(PTBR_MARKERS_PATH, "utf8")));
+    for (const p of file.patterns) {
+      for (const ex of p.examples.flag)
+        expect(
+          detectPtBrMarkers(ex).some((m) => m.kind === p.id),
+          `${p.id}: ${ex}`,
+        ).toBe(true);
+      for (const ex of p.examples.ok) expect(detectPtBrMarkers(ex), `${p.id}: ${ex}`).toEqual([]);
+    }
+  });
+  it("respects term exceptions, subordinate-clause proclisis and quoted input", () => {
+    expect(detectPtBrMarkers("O trem de aterragem do avião.")).toEqual([]);
+    expect(detectPtBrMarkers("Disse que ele me ligava. Não te esqueças.")).toEqual([]);
+    expect(detectPtBrMarkers("Ele me ligou ontem.").map((m) => m.kind)).toEqual([
+      "proclisis-subject",
+    ]);
+    expect(detectPtBrMarkers("Tu vai ver.").map((m) => m.kind)).toEqual(["tu-third-person"]);
+    expect(detectPtBrMarkers("O RGPD e o NIF.")).toEqual([]);
+    const q = "Em PT-PT, como se diz «celular»?";
+    expect(ptbrDetector().detect("«Celular» diz-se telemóvel.", { ignoreIn: q })).toEqual([]);
   });
   it("lexicon score loses 0.25 per marker, floored at 0", () => {
     expect(lexiconScore([])).toBe(1);

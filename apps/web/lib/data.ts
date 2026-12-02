@@ -6,10 +6,18 @@
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
-import { DatasetItem, type ItemResult, RunResult } from "@tugabench/core";
+import {
+  countWords,
+  DatasetItem,
+  type ItemResult,
+  makePtBrDetector,
+  type PtBrDetector,
+  PtBrMarkersFile,
+  RunResult,
+} from "@tugabench/core";
 import { compareVersions, modelSlug } from "./format";
 import { taskOrder } from "./tasks";
-import type { ModelRow, TaskCell, VersionData } from "./types";
+import type { ModelRow, PtBrDrift, TaskCell, VersionData } from "./types";
 
 /** `next build` and `next dev` run with cwd = apps/web. */
 const APP_DIR = process.cwd();
@@ -121,6 +129,69 @@ function colorSlotFor(modelId: string): number {
   return colorSlots.get(modelId) ?? 1;
 }
 
+let ptbr: { detector: PtBrDetector; file: PtBrMarkersFile } | null | undefined;
+
+/** The PT-BR marker list (datasets/pt-language/ptbr-markers.json), or null if missing. */
+export function getPtBrMarkers(): { detector: PtBrDetector; file: PtBrMarkersFile } | null {
+  if (ptbr !== undefined) return ptbr;
+  const path = join(DATASETS_DIR, "pt-language", "ptbr-markers.json");
+  if (existsSync(path)) {
+    const file = PtBrMarkersFile.parse(JSON.parse(readFileSync(path, "utf8")));
+    ptbr = { detector: makePtBrDetector(file), file };
+  } else ptbr = null;
+  return ptbr;
+}
+
+const driftCache = new Map<string, PtBrDrift | null>();
+
+/**
+ * PT-BR drift: Brazilian markers in a model's answers across every task, per 10,000 words.
+ * Markers that also appear in the question (a model quoting it) are not counted.
+ */
+function driftOf(r: RunResult): PtBrDrift | null {
+  const hit = driftCache.get(r.run.id);
+  if (hit !== undefined) return hit;
+  const m = getPtBrMarkers();
+  if (!m) return null;
+  let markers = 0;
+  let words = 0;
+  let answers = 0;
+  let answersWithMarkers = 0;
+  const top = new Map<string, { match: string; hint: string; kind: string; count: number }>();
+  for (const it of r.items) {
+    if (!it.output) continue;
+    const q = getQuestions(it.task).get(it.itemId);
+    const found = m.detector.detect(it.output, {
+      ignoreIn: [q?.input ?? "", ...(q?.choices ?? [])].join("\n"),
+    });
+    answers++;
+    words += countWords(it.output);
+    if (found.length) answersWithMarkers++;
+    markers += found.length;
+    for (const f of found) {
+      const key = `${f.kind}:${f.match.toLowerCase()}`;
+      const cur = top.get(key) ?? {
+        match: f.match.toLowerCase(),
+        hint: f.hint ?? "",
+        kind: f.kind,
+        count: 0,
+      };
+      cur.count++;
+      top.set(key, cur);
+    }
+  }
+  const out: PtBrDrift = {
+    markers,
+    words,
+    per10k: words ? (markers / words) * 10_000 : 0,
+    answers,
+    answersWithMarkers,
+    top: [...top.values()].sort((a, b) => b.count - a.count).slice(0, 8),
+  };
+  driftCache.set(r.run.id, out);
+  return out;
+}
+
 function toRow(r: RunResult): ModelRow {
   const tasks: Record<string, TaskCell> = {};
   for (const t of r.tasks) {
@@ -153,6 +224,7 @@ function toRow(r: RunResult): ModelRow {
     temperature: r.settings.temperature,
     judge: r.judge,
     datasetHash: r.benchmark.datasetHash,
+    ptbr: driftOf(r),
   };
 }
 

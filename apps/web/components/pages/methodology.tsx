@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/chrome";
 import { Rich } from "@/components/rich";
-import { getLatestVersion } from "@/lib/data";
+import { getLatestVersion, getPtBrMarkers } from "@/lib/data";
 import { getMessages, type Locale, localePath } from "@/lib/i18n";
+import { REPO_URL } from "@/lib/links";
 import { pageMetadata } from "@/lib/metadata";
 import { SCORER_IDS, scorerInfo, TASKS, taskInfo } from "@/lib/tasks";
 
@@ -18,6 +19,7 @@ export function methodologyMetadata(locale: Locale): Metadata {
 export function MethodologyPage({ locale }: { locale: Locale }) {
   const m = getMessages(locale).methodology;
   const sample = getLatestVersion()?.rows[0];
+  const ptbr = getPtBrMarkers()?.file;
   return (
     <>
       <PageHeader title={m.title}>
@@ -85,6 +87,40 @@ export function MethodologyPage({ locale }: { locale: Locale }) {
 
         <h2>{m.costHeading}</h2>
         <p>{m.costBody}</p>
+
+        {ptbr ? (
+          <>
+            <h2>{m.ptbrHeading}</h2>
+            <p>
+              <Rich
+                text={m.ptbrBody(
+                  ptbr.terms.length,
+                  ptbr.patterns.length,
+                  ptbr.excluded.length,
+                  ptbr.version,
+                )}
+              />
+            </p>
+            <h3>{m.ptbrPatternsHeading}</h3>
+            <ul>
+              {ptbr.patterns.map((p) => (
+                <li key={p.id}>
+                  <strong>{p.label}</strong>: {p.description}
+                </li>
+              ))}
+            </ul>
+            <p>
+              {m.ptbrFile}{" "}
+              <a
+                href={`${REPO_URL}/blob/master/datasets/pt-language/ptbr-markers.json`}
+                className="text-accent hover:underline"
+              >
+                <code>datasets/pt-language/ptbr-markers.json</code>
+              </a>
+              .
+            </p>
+          </>
+        ) : null}
 
         <h2>{m.licensingHeading}</h2>
         <p>{m.licensingBody}</p>

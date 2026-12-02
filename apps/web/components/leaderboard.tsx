@@ -12,7 +12,7 @@ import { DraftNote, ModelDot, OpenWeightsBadge } from "./chrome";
 import { Rich } from "./rich";
 import { useVersion, VersionSelect } from "./version";
 
-type SortKey = "score" | "name" | "cost" | "latency" | `task:${string}`;
+type SortKey = "score" | "name" | "cost" | "latency" | "ptbr" | `task:${string}`;
 
 function scoreOf(row: ModelRow, rankBy: string) {
   return rankBy === "overall" ? row.overall : row.tasks[rankBy]?.metric;
@@ -23,6 +23,7 @@ function sortValue(row: ModelRow, key: SortKey, rankBy: string): number | string
   if (key === "name") return row.displayName.toLowerCase();
   if (key === "cost") return row.costUsd;
   if (key === "latency") return row.latencyP50Ms;
+  if (key === "ptbr") return row.ptbr?.per10k ?? null;
   return row.tasks[key.slice(5)]?.metric.score ?? null;
 }
 
@@ -105,7 +106,10 @@ export function Leaderboard({ locale, versions }: { locale: Locale; versions: Ve
     setSort((s) =>
       s.key === key
         ? { key, dir: s.dir === 1 ? -1 : 1 }
-        : { key, dir: key === "name" || key === "cost" || key === "latency" ? 1 : -1 },
+        : {
+            key,
+            dir: key === "name" || key === "cost" || key === "latency" || key === "ptbr" ? 1 : -1,
+          },
     );
   };
 
@@ -211,6 +215,9 @@ export function Leaderboard({ locale, versions }: { locale: Locale; versions: Ve
               <SortTh sort={sort} onSort={toggleSort} k="latency" className="text-right">
                 {t.common.latency}
               </SortTh>
+              <SortTh sort={sort} onSort={toggleSort} k="ptbr" className="text-right">
+                <span title={t.common.ptbrHeaderTitle}>{t.common.ptbr}</span>
+              </SortTh>
             </tr>
           </thead>
           <tbody>
@@ -278,6 +285,21 @@ export function Leaderboard({ locale, versions }: { locale: Locale; versions: Ve
                   })}
                   <td className="px-3 py-2 text-right tabular-nums">{f.usd(r.costUsd)}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{f.seconds(r.latencyP50Ms)}</td>
+                  <td
+                    className="px-3 py-2 text-right tabular-nums"
+                    title={
+                      r.ptbr
+                        ? t.common.ptbrTitle(
+                            r.ptbr.markers,
+                            f.int(r.ptbr.words),
+                            r.ptbr.answersWithMarkers,
+                            r.ptbr.answers,
+                          )
+                        : undefined
+                    }
+                  >
+                    {r.ptbr ? f.num(r.ptbr.per10k, 1) : "–"}
+                  </td>
                 </tr>
               );
             })}

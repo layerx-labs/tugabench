@@ -87,6 +87,10 @@ export const en = {
     cellTitle: (label: string, score: string, low: string, high: string, n: number) =>
       `${label}: ${score} (95% CI ${low}–${high}, n=${n})`,
     ciTitle: (low: string, high: string, n: number) => `95% CI ${low}–${high}, n=${n}`,
+    ptbrHeaderTitle: "Brazilian Portuguese markers per 10,000 words of answers; lower is better",
+    ptbr: "PT-BR",
+    ptbrTitle: (markers: number, words: string, withMarkers: number, answers: number) =>
+      `${markers} Brazilian Portuguese markers in ${words} words; ${withMarkers} of ${answers} answers have at least one. Per 10,000 words; lower is better.`,
   },
   extras: {
     attempted: { long: "Attempted", short: "Attempted" },
@@ -187,6 +191,14 @@ export const en = {
   },
   model: {
     fallbackTitle: "Model",
+    ptbrHeading: "PT-BR drift",
+    ptbrNote:
+      "Brazilian Portuguese forms in this model's answers across every task, found with the published marker list. Words the question itself contains are not counted.",
+    ptbrRate: "Markers per 10,000 words",
+    ptbrAnswers: (withMarkers: number, answers: number) =>
+      `${withMarkers} of ${answers} answers have at least one`,
+    ptbrNone: "No Brazilian Portuguese markers found in any answer.",
+    ptbrTop: "Most frequent markers",
     metaDescription: (model: string) =>
       `${model} on TugaBench: overall and per-task scores, category breakdown, cost, latency and sample answers.`,
     back: "Leaderboard",
@@ -292,6 +304,11 @@ export const en = {
     costHeading: "Cost and latency",
     costBody:
       "Cost is the model's token cost for one complete run (all tasks and epochs), as reported by the endpoint (or the list price per million tokens when it reports none); judge cost is reported separately. Self-hosted models have no per-token price and show n/a. Latency is the median time per request and depends on the endpoint used as much as on the model.",
+    ptbrHeading: "Brazilian Portuguese markers (PT-BR drift)",
+    ptbrBody: (terms: number, patterns: number, excluded: number, version: number) =>
+      `A fixed list of forms that natural European Portuguese text would not contain: **${terms} words and expressions** (vocabulary, spelling, Brazilian institutions) and **${patterns} grammar patterns**. **${excluded} words** that exist in both varieties with a different meaning (arquivo, time, fato, celular as an adjective…) are left out on purpose, with the reason. It is used twice: as 30% of the score of the PT-PT writing questions, and as the **PT-BR** column of the leaderboard, which counts markers per 10,000 words in every answer of every task (words the question contains do not count). List version ${version}; it still needs review by native speakers.`,
+    ptbrPatternsHeading: "Grammar patterns",
+    ptbrFile: "The full list, with the excluded words and the reasons, is in",
     licensingHeading: "Licensing",
     licensingBody:
       "Code is Apache-2.0. Data is CC-BY-4.0 where we own it; third-party sources are listed per item with their licence. Exames Nacionais items stay private until IAVE confirms reuse terms.",

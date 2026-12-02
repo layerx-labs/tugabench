@@ -85,6 +85,11 @@ export const pt: Messages = {
     noResults: "Ainda não há resultados.",
     cellTitle: (label, score, low, high, n) => `${label}: ${score} (IC 95% ${low}–${high}, n=${n})`,
     ciTitle: (low, high, n) => `IC 95% ${low}–${high}, n=${n}`,
+    ptbrHeaderTitle:
+      "Marcas de português do Brasil por 10 000 palavras de resposta; quanto menos, melhor",
+    ptbr: "PT-BR",
+    ptbrTitle: (markers, words, withMarkers, answers) =>
+      `${markers} marcas de português do Brasil em ${words} palavras; ${withMarkers} de ${answers} respostas têm pelo menos uma. Por 10 000 palavras; quanto menos, melhor.`,
   },
   extras: {
     attempted: { long: "Tentadas", short: "Tentadas" },
@@ -186,6 +191,14 @@ export const pt: Messages = {
   },
   model: {
     fallbackTitle: "Modelo",
+    ptbrHeading: "Desvio para PT-BR",
+    ptbrNote:
+      "Formas do português do Brasil nas respostas deste modelo, em todas as tarefas, detetadas com a lista de marcas publicada. Palavras que a própria pergunta contém não contam.",
+    ptbrRate: "Marcas por 10 000 palavras",
+    ptbrAnswers: (withMarkers, answers) =>
+      `${withMarkers} de ${answers} respostas têm pelo menos uma`,
+    ptbrNone: "Nenhuma marca de português do Brasil em nenhuma resposta.",
+    ptbrTop: "Marcas mais frequentes",
     metaDescription: (model) =>
       `${model} no TugaBench: pontuação global e por tarefa, análise por categoria, custo, latência e exemplos de respostas.`,
     back: "Classificação",
@@ -292,6 +305,11 @@ export const pt: Messages = {
     costHeading: "Custo e latência",
     costBody:
       "O custo é o custo em tokens do modelo numa execução completa (todas as tarefas e épocas), tal como indicado pelo endpoint (ou o preço de tabela por milhão de tokens, quando o endpoint não o indica); o custo do juiz é apresentado à parte. Os modelos alojados localmente não têm preço por token e aparecem como n/d. A latência é o tempo mediano por pedido e depende tanto do endpoint usado como do próprio modelo.",
+    ptbrHeading: "Marcas de português do Brasil (desvio para PT-BR)",
+    ptbrBody: (terms, patterns, excluded, version) =>
+      `Uma lista fixa de formas que um texto natural em português europeu não teria: **${terms} palavras e expressões** (vocabulário, ortografia, instituições brasileiras) e **${patterns} padrões gramaticais**. **${excluded} palavras** que existem nas duas variantes com outro sentido (arquivo, time, fato, celular como adjetivo…) ficam de fora de propósito, com a razão. Serve para duas coisas: 30% da nota das perguntas de escrita em PT-PT e a coluna **PT-BR** da classificação, que conta marcas por 10 000 palavras em todas as respostas de todas as tarefas (palavras que a pergunta contém não contam). Versão ${version} da lista; ainda precisa de revisão por falantes nativos.`,
+    ptbrPatternsHeading: "Padrões gramaticais",
+    ptbrFile: "A lista completa, com as palavras excluídas e as razões, está em",
     licensingHeading: "Licenças",
     licensingBody:
       "O código está sob a licença Apache-2.0. Os dados estão sob CC-BY-4.0 quando são nossos; as fontes de terceiros são indicadas em cada item, com a respetiva licença. Os itens dos Exames Nacionais mantêm-se privados até o IAVE confirmar as condições de reutilização.",

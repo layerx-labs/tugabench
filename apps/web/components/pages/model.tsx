@@ -268,6 +268,43 @@ export function ModelPage({ locale, id }: { locale: Locale; id: string }) {
         </Section>
       ) : null}
 
+      {row.ptbr ? (
+        <Section title={t.model.ptbrHeading} description={t.model.ptbrNote}>
+          <Card>
+            <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+              <div>
+                <div className="text-xs text-muted">{t.model.ptbrRate}</div>
+                <div className="text-2xl font-semibold tabular-nums">
+                  {f.num(row.ptbr.per10k, 1)}
+                </div>
+              </div>
+              <div className="text-sm text-muted">
+                {t.model.ptbrAnswers(row.ptbr.answersWithMarkers, row.ptbr.answers)}
+              </div>
+            </div>
+            {row.ptbr.top.length ? (
+              <div className="mt-4">
+                <div className="mb-2 text-xs text-muted">{t.model.ptbrTop}</div>
+                <ul className="flex flex-wrap gap-2 text-sm">
+                  {row.ptbr.top.map((m) => (
+                    <li
+                      key={`${m.kind}:${m.match}`}
+                      className="rounded border border-line px-2 py-1"
+                    >
+                      <span className="font-medium">{m.match}</span>{" "}
+                      <span className="text-muted">→ {m.hint}</span>{" "}
+                      <span className="tabular-nums text-faint">×{m.count}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <p className="mt-3 text-sm text-muted">{t.model.ptbrNone}</p>
+            )}
+          </Card>
+        </Section>
+      ) : null}
+
       <Section title={t.common.byCategory}>
         <div className="grid gap-4 lg:grid-cols-2">
           {version.tasks.map((task) => {

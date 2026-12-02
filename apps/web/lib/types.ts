@@ -11,6 +11,17 @@ export type TaskCell = {
   errors: number;
 };
 
+/** PT-BR markers found in a model's answers (all tasks, all epochs). */
+export type PtBrDrift = {
+  markers: number;
+  words: number;
+  /** Markers per 10,000 words of answer text. */
+  per10k: number;
+  answers: number;
+  answersWithMarkers: number;
+  top: { match: string; hint: string; kind: string; count: number }[];
+};
+
 export type ModelRow = {
   id: string;
   slug: string;
@@ -32,6 +43,7 @@ export type ModelRow = {
   temperature: number;
   judge: { model: string; promptVersion: string } | null;
   datasetHash: string;
+  ptbr: PtBrDrift | null;
 };
 
 export type VersionData = {
