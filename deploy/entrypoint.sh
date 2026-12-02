@@ -26,8 +26,11 @@ cat > /etc/caddy/Caddyfile <<CADDY
   $NOINDEX
   @outside not path /tugabench /tugabench/*
   redir @outside /tugabench{uri} 302
-  redir /tugabench /tugabench/ 308
-  file_server
+  # URLs have no trailing slash (/tugabench/compare is compare.html in the export).
+  try_files {path}.html {path} {path}/index.html
+  file_server {
+    disable_canonical_uris
+  }
   handle_errors {
     rewrite * /tugabench/404.html
     file_server

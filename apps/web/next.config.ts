@@ -6,7 +6,7 @@ const config: NextConfig = {
   // /ardaven and /ai-gateway), so every route and asset carries it.
   basePath: BASE_PATH,
   output: "export",
-  trailingSlash: true,
+  // No trailing slashes: the LayerX site redirects /tugabench/x/ to /tugabench/x before proxying.
   images: { unoptimized: true },
   transpilePackages: ["@tugabench/core"],
   // Two root layouts (PT in app/(pt), EN in app/en), so the 404 is app/global-not-found.tsx.

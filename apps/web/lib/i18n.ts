@@ -24,9 +24,13 @@ export function getMessages(locale: Locale): Messages {
   return MESSAGES[locale];
 }
 
-/** Path for a locale: `/compare/` → `/compare/` (pt) or `/en/compare/` (en). `path` starts with "/". */
+/**
+ * Path for a locale, without a trailing slash (the LayerX site that proxies /tugabench strips
+ * them): `/compare/` → `/compare` (pt) or `/en/compare` (en); `/` → `/` or `/en`.
+ */
 export function localePath(locale: Locale, path: string): string {
-  return locale === DEFAULT_LOCALE ? path : `/${locale}${path}`;
+  const p = path === "/" ? "" : path.replace(/\/$/, "");
+  return locale === DEFAULT_LOCALE ? p || "/" : `/${locale}${p}`;
 }
 
 /** Locale-neutral path for a pathname from either tree: `/en/compare/` → `/compare/`. */

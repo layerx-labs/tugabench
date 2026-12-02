@@ -37,7 +37,7 @@ function useActive(homeHref: string) {
   const path = usePathname() ?? "/";
   const norm = (p: string) => (p.endsWith("/") ? p : `${p}/`);
   return (i: NavItem) =>
-    i.href === homeHref ? norm(path) === homeHref : norm(path).startsWith(i.href);
+    i.href === homeHref ? norm(path) === norm(homeHref) : norm(path).startsWith(norm(i.href));
 }
 
 /**

@@ -4,4 +4,4 @@
  */
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "/tugabench").replace(/\/$/, "");
 
-export const withBase = (path: string) => `${BASE_PATH}${path}`;
+export const withBase = (path: string) => (path === "/" ? BASE_PATH || "/" : `${BASE_PATH}${path}`);
