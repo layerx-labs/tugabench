@@ -71,7 +71,6 @@ export const en = {
     title: "Fake data.",
     body: "No benchmark results have been published yet. Everything on this site is generated fixture data for previewing the design — scores, outputs and costs are invented.",
   },
-  drafts: "Includes draft items — not an official score.",
   notFound: {
     title: "Page not found",
     back: "Back to the leaderboard",
@@ -252,7 +251,6 @@ export const en = {
     source: "Source",
     excerpts: "Quoted excerpts (quotation exception, Portuguese Copyright Code art. 75(2)(g))",
     asOf: (date: string) => `as of ${date}`,
-    draft: "draft",
     answers: "Model answers",
     answersNote: (epochs: string) =>
       `Each model ran this item ${epochs} times (epochs). Sorted by mean score.`,
@@ -307,8 +305,6 @@ export const en = {
       "**Current affairs**: the winners of the 2025 local elections, checked against the official results map of the Comissão Nacional de Eleições (Mapa Oficial n.º 2-B/2025).",
       "**Civic** and **Language**: written by LayerX, with weighted grading criteria and, for civic questions, the law or official page they rely on.",
     ],
-    reviewBody:
-      "Questions start as drafts. So far only the Current affairs questions are reviewed (checked one by one against the official map); the others await review by native speakers and, for civic questions, by an accountant or lawyer. That is why current runs are marked as including drafts.",
     examGradeHeading: "Exam grade (out of 200)",
     examGradeBody:
       "The Exams task also shows a grade per paper, computed as the official criteria do: every compulsory item counts with its points, and of the optional items only the best ones count, as many as the paper says. Items left out (figures, images) are taken out of both the points earned and the points available, so the grade is the grade on the part of the paper we can ask, scaled to 0–200.",

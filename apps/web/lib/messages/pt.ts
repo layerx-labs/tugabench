@@ -70,7 +70,6 @@ export const pt: Messages = {
     title: "Dados fictícios.",
     body: "Ainda não foram publicados resultados do benchmark. Tudo o que aparece neste site são dados de exemplo, gerados para pré-visualizar o design — as pontuações, as respostas e os custos são inventados.",
   },
-  drafts: "Inclui itens em rascunho — não é uma pontuação oficial.",
   notFound: {
     title: "Página não encontrada",
     back: "Voltar à classificação",
@@ -253,7 +252,6 @@ export const pt: Messages = {
     source: "Fonte",
     excerpts: "Excertos citados (direito de citação, CDADC art. 75.º, n.º 2, al. g))",
     asOf: (date) => `à data de ${date}`,
-    draft: "rascunho",
     answers: "Respostas dos modelos",
     answersNote: (epochs) =>
       `Cada modelo executou este item ${epochs} vezes (épocas). Ordenado pela pontuação média.`,
@@ -308,8 +306,6 @@ export const pt: Messages = {
       "**Atualidade**: os vencedores das eleições autárquicas de 2025, confirmados contra o mapa oficial de resultados da Comissão Nacional de Eleições (Mapa Oficial n.º 2-B/2025).",
       "**Vida cívica** e **Língua**: escritas pela LayerX, com critérios de avaliação ponderados e, nas perguntas de vida cívica, a lei ou a página oficial em que se baseiam.",
     ],
-    reviewBody:
-      "As perguntas começam como rascunho. Até agora só as de Atualidade estão revistas (confirmadas uma a uma contra o mapa oficial); as restantes aguardam revisão por falantes nativos e, nas de vida cívica, por um contabilista ou jurista. É por isso que as execuções atuais estão marcadas como incluindo rascunhos.",
     examGradeHeading: "Nota de exame (0 a 200)",
     examGradeBody:
       "A tarefa Exames mostra também uma nota por prova, calculada como nos critérios oficiais: todos os itens obrigatórios contam com a sua cotação e, dos itens opcionais, só contam os melhores, tantos quantos a prova indica. Os itens deixados de fora (figuras, imagens) saem tanto dos pontos obtidos como dos pontos possíveis, por isso a nota é a nota na parte da prova que conseguimos perguntar, numa escala de 0 a 200.",
@@ -326,7 +322,7 @@ export const pt: Messages = {
       "Cada tarefa tem um subconjunto **dev** público, publicado com as perguntas, as respostas de todos os modelos e a avaliação, por uma questão de transparência e reprodutibilidade. Está previsto um subconjunto de **teste** privado, fora do repositório público, para limitar a contaminação: a v0.1 ainda não o tem, por isso todas as pontuações deste site vêm de perguntas públicas. Quando existir, os itens de teste manterão a pontuação nos resultados publicados, mas sem a pergunta nem a resposta. Os ficheiros de dados têm uma cadeia canário para poderem ser excluídos de dados de treino.",
     versioningHeading: "Versões",
     versioningBody:
-      "Cada ficheiro de resultados regista a versão do benchmark e um hash SHA-256 dos itens executados. As pontuações de versões diferentes do benchmark nunca se misturam na mesma tabela; o site mostra por omissão a versão mais recente e disponibiliza um seletor quando existem versões anteriores. Quando um modelo foi executado mais do que uma vez na mesma versão, é mostrada a execução mais recente. As execuções que incluem itens em rascunho (ainda não revistos) são assinaladas como não oficiais.",
+      "Cada ficheiro de resultados regista a versão do benchmark e um hash SHA-256 dos itens executados. As pontuações de versões diferentes do benchmark nunca se misturam na mesma tabela; o site mostra por omissão a versão mais recente e disponibiliza um seletor quando existem versões anteriores. Quando um modelo foi executado mais do que uma vez na mesma versão, é mostrada a execução mais recente.",
     asOfBody:
       "Os itens que dependem da data (taxas de imposto, prazos, titulares de cargos) indicam a data em que a resposta foi verificada.",
     costHeading: "Custo e latência",

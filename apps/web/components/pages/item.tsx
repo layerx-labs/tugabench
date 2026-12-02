@@ -148,7 +148,6 @@ export function ItemPage({ locale, task, item }: { locale: Locale; task: string;
             <p className="mt-3 text-xs text-faint">
               {t.item.source}: {question.source} · {question.licence}
               {question.asOf ? ` · ${t.item.asOf(question.asOf)}` : ""}
-              {question.status === "draft" ? ` · ${t.item.draft}` : ""}
             </p>
           ) : null}
           {question?.notes && /terceiros/i.test(question.licence ?? "") ? (

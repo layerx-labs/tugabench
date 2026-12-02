@@ -3,14 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CiBar, HBarChart } from "@/components/charts";
-import {
-  Card,
-  DraftNote,
-  ModelDot,
-  OpenWeightsBadge,
-  PageHeader,
-  Section,
-} from "@/components/chrome";
+import { Card, ModelDot, OpenWeightsBadge, PageHeader, Section } from "@/components/chrome";
 import { allModelSlugs, getModelRun, getQuestions } from "@/lib/data";
 import { fmt, isoDate, seriesColor } from "@/lib/format";
 import { getMessages, type Locale, localePath } from "@/lib/i18n";
@@ -114,11 +107,6 @@ export function ModelPage({ locale, id }: { locale: Locale; id: string }) {
             </>
           ) : null}
         </p>
-        {row.includesDrafts ? (
-          <p className="mt-2">
-            <DraftNote locale={locale} />
-          </p>
-        ) : null}
       </PageHeader>
 
       <div className="mb-10 grid grid-cols-2 gap-3 md:grid-cols-4">

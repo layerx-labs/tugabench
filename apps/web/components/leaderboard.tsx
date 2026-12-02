@@ -8,7 +8,7 @@ import { getMessages, type Locale, localePath } from "@/lib/i18n";
 import { taskInfo } from "@/lib/tasks";
 import type { ModelRow, VersionData } from "@/lib/types";
 import { CiBar, HBarChart } from "./charts";
-import { DraftNote, ModelDot, OpenWeightsBadge } from "./chrome";
+import { ModelDot, OpenWeightsBadge } from "./chrome";
 import { Rich } from "./rich";
 import { useVersion, VersionSelect } from "./version";
 
@@ -115,7 +115,6 @@ export function Leaderboard({ locale, versions }: { locale: Locale; versions: Ve
 
   const rankLabel =
     effectiveRankBy === "overall" ? t.common.overall : taskInfo(effectiveRankBy, locale).name;
-  const anyDrafts = data.rows.some((r) => r.includesDrafts);
 
   return (
     <div>
@@ -157,7 +156,6 @@ export function Leaderboard({ locale, versions }: { locale: Locale; versions: Ve
           />
           {t.leaderboard.onlyOpen}
         </label>
-        {anyDrafts ? <DraftNote locale={locale} /> : null}
       </div>
 
       <section className="mb-8 rounded-lg border border-line bg-surface p-4">

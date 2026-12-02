@@ -74,7 +74,6 @@ export function MethodologyPage({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
-        <p>{m.reviewBody}</p>
 
         <h2>{m.examGradeHeading}</h2>
         <p>{m.examGradeBody}</p>

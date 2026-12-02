@@ -254,11 +254,3 @@ export function ModelDot({ color }: { color: string }) {
     />
   );
 }
-
-export function DraftNote({ locale }: { locale: Locale }) {
-  return (
-    <span className="rounded border border-warn-line bg-warn-bg px-1.5 py-px text-[11px] text-warn-fg">
-      {getMessages(locale).drafts}
-    </span>
-  );
-}
