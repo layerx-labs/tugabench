@@ -3,16 +3,23 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAnalytics } from "@/lib/analytics";
-import { fmt, seriesColor } from "@/lib/format";
+import {
+  COMPARE_MAX,
+  type CompareSeries,
+  comparePatternId,
+  compareSeries,
+} from "@/lib/compare-series";
+import { fmt } from "@/lib/format";
 import { getMessages, type Locale, localePath } from "@/lib/i18n";
 import { categoryLabel, taskInfo } from "@/lib/tasks";
 import type { ModelRow, VersionData } from "@/lib/types";
 import { GroupedBarChart, Legend } from "./charts";
 import { ModelDot } from "./chrome";
+import { ComparePatternDefs, SeriesSwatch } from "./compare-patterns";
 import { useVersion, VersionSelect } from "./version";
 
 const MIN = 2;
-const MAX = 4;
+const MAX = COMPARE_MAX;
 
 function Delta({ locale, a, b }: { locale: Locale; a: number | undefined; b: number | undefined }) {
   if (a === undefined || b === undefined) return <span className="text-faint">–</span>;
@@ -72,14 +79,24 @@ export function Compare({ locale, versions }: { locale: Locale; versions: Versio
     });
   };
   const base = selected[0];
+  // Colour and pattern follow the position in the selection, never the model's colorSlot, so
+  // the selected models can't share a colour (the per-model palette wraps after 8 models).
+  const style = new Map<string, CompareSeries>(selected.map((r, i) => [r.id, compareSeries(i)]));
+  const seriesOf = (r: ModelRow) => style.get(r.id) ?? compareSeries(0);
+  const bar = (r: ModelRow) => {
+    const s = seriesOf(r);
+    return { color: s.color, pattern: comparePatternId(s.pattern) };
+  };
   const legend = selected.map((r) => ({
     key: r.id,
     label: r.displayName,
-    color: seriesColor(r.colorSlot),
+    color: seriesOf(r).color,
+    swatch: <SeriesSwatch series={seriesOf(r)} size={10} />,
   }));
 
   return (
     <div>
+      <ComparePatternDefs />
       <div className="mb-6 rounded-lg border border-line bg-surface p-3">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs text-muted">{t.compare.pick(MIN, MAX, selected.length)}</span>
@@ -107,7 +124,11 @@ export function Compare({ locale, versions }: { locale: Locale; versions: Versio
                     : "border-line text-muted hover:text-fg disabled:opacity-40"
                 }`}
               >
-                <ModelDot color={on ? seriesColor(r.colorSlot) : "var(--line-strong)"} />
+                {on ? (
+                  <SeriesSwatch series={seriesOf(r)} size={10} />
+                ) : (
+                  <ModelDot color="var(--line-strong)" />
+                )}
                 {r.displayName}
               </button>
             );
@@ -135,7 +156,7 @@ export function Compare({ locale, versions }: { locale: Locale; versions: Versio
                 value: r.overall.score,
                 low: r.overall.ciLow,
                 high: r.overall.ciHigh,
-                color: seriesColor(r.colorSlot),
+                ...bar(r),
               })),
             },
             ...data.tasks.map((task) => ({
@@ -149,7 +170,7 @@ export function Compare({ locale, versions }: { locale: Locale; versions: Versio
                   value: m?.score ?? null,
                   low: m?.ciLow,
                   high: m?.ciHigh,
-                  color: seriesColor(r.colorSlot),
+                  ...bar(r),
                 };
               }),
             })),
@@ -187,7 +208,7 @@ export function Compare({ locale, versions }: { locale: Locale; versions: Versio
                     value: m?.score ?? null,
                     low: m?.ciLow,
                     high: m?.ciHigh,
-                    color: seriesColor(r.colorSlot),
+                    ...bar(r),
                   };
                 }),
               }))}
@@ -210,7 +231,7 @@ export function Compare({ locale, versions }: { locale: Locale; versions: Versio
                   {selected.map((r) => (
                     <th key={r.id} scope="col" className="px-3 py-2 text-right font-medium">
                       <span className="inline-flex items-center gap-1.5">
-                        <ModelDot color={seriesColor(r.colorSlot)} />
+                        <SeriesSwatch series={seriesOf(r)} size={10} />
                         {r.displayName}
                       </span>
                     </th>

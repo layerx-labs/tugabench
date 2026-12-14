@@ -126,6 +126,8 @@ export type Group = {
     low?: number;
     high?: number;
     color: string;
+    /** Id of an SVG <pattern> laid over the bar: a second, non-colour cue per series. */
+    pattern?: string;
   }[];
 };
 
@@ -183,6 +185,9 @@ export function GroupedBarChart({
                   <g key={v.key}>
                     <title>{`${g.label} · ${v.label}: ${f.pct(v.value)}${v.low !== undefined && v.high !== undefined ? ` (${ci} ${f.pct(v.low)}–${f.pct(v.high)})` : ""}`}</title>
                     <path d={vbarPath(bx, barW, y(v.value), y(0))} fill={v.color} />
+                    {v.pattern ? (
+                      <path d={vbarPath(bx, barW, y(v.value), y(0))} fill={`url(#${v.pattern})`} />
+                    ) : null}
                     {v.low !== undefined && v.high !== undefined ? (
                       <g className="whisker" strokeWidth={1.25}>
                         <line x1={bx + barW / 2} x2={bx + barW / 2} y1={y(v.low)} y2={y(v.high)} />
@@ -418,16 +423,23 @@ export function CiBar({
   );
 }
 
-export function Legend({ items }: { items: { key: string; label: string; color: string }[] }) {
+export function Legend({
+  items,
+}: {
+  /** swatch replaces the default colour square, e.g. to show a series' pattern too. */
+  items: { key: string; label: string; color: string; swatch?: ReactNode }[];
+}) {
   return (
     <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
       {items.map((i) => (
         <li key={i.key} className="flex items-center gap-1.5">
-          <span
-            className="inline-block h-2.5 w-2.5 rounded-sm"
-            style={{ background: i.color }}
-            aria-hidden="true"
-          />
+          {i.swatch ?? (
+            <span
+              className="inline-block h-2.5 w-2.5 rounded-sm"
+              style={{ background: i.color }}
+              aria-hidden="true"
+            />
+          )}
           {i.label}
         </li>
       ))}
