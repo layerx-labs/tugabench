@@ -46,8 +46,9 @@
 
   /* Per-model chart series on --surface (#17171c). What the dataviz palette validator checked:
      the 8 colours as one ordered list pass OKLCH L 0.48–0.70, chroma >= 0.1 and >= 3:1 against
-     the card, and each neighbouring pair (1–2, 2–3, …) has CVD ΔE >= 10. Not checked or not met:
-     non-neighbouring pairs (3 and 5, teal and pink, are ΔE 0.4 for deutan readers), and models
+     the card, and each neighbouring pair (1–2, 2–3, …) has deutan/protan ΔE >= 10. Not met or not
+     checked: tritan ΔE is 5.1 for neighbours 6–7 (green, blue); non-neighbouring pairs (3 and 5,
+     teal and pink, are ΔE 0.4 for deutan readers); and models
      beyond 8 reuse colours 1–4 (seriesColor wraps). So two models can look alike; pages that
      set models side by side must not rely on these alone (the compare page uses --compare-*).
      Slot 1 is the LayerX purple. */
@@ -62,7 +63,7 @@
 
   /* Compare page: colour by position in the selection (max 4), see lib/compare-series.ts.
      Validator on --surface, all pairs: >= 3:1 contrast, chroma >= 0.1, normal-vision ΔE >= 20,
-     CVD ΔE >= 8.6 (deutan) and 6.6 (tritan, green–pink). Orange and green sit at OKLCH L 0.755,
+     CVD ΔE >= 8.6 (deutan, pink–green) and 6.6 (tritan, blue–green). Orange and green sit at OKLCH L 0.755,
      above the 0.70 band. Each position also has its own fill pattern, so colour is never the
      only cue. */
   --compare-1: #5aa0f2;

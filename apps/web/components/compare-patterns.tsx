@@ -18,13 +18,13 @@ export function ComparePatternDefs() {
           patternUnits="userSpaceOnUse"
           patternTransform="rotate(45)"
         >
-          <line x1={0} y1={0} x2={0} y2={5} {...INK} />
+          <line x1={2.5} y1={0} x2={2.5} y2={5} {...INK} />
         </pattern>
         <pattern id={comparePatternId("dots")} width={5} height={5} patternUnits="userSpaceOnUse">
           <circle cx={2.5} cy={2.5} r={1.3} fill={INK.stroke} fillOpacity={INK.strokeOpacity} />
         </pattern>
-        <pattern id={comparePatternId("cross")} width={5} height={5} patternUnits="userSpaceOnUse">
-          <path d="M0,2.5H5M2.5,0V5" fill="none" {...INK} />
+        <pattern id={comparePatternId("lines")} width={4} height={4} patternUnits="userSpaceOnUse">
+          <line x1={0} y1={2} x2={4} y2={2} {...INK} strokeWidth={1} />
         </pattern>
       </defs>
     </svg>
