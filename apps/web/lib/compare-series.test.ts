@@ -1,6 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { COMPARE_MAX, COMPARE_SERIES, compareSeries } from "./compare-series.ts";
+import {
+  assignCompareSeries,
+  COMPARE_MAX,
+  COMPARE_SERIES,
+  comparePatternId,
+  compareSeries,
+} from "./compare-series.ts";
+import { seriesColor } from "./format.ts";
 
 const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
 
@@ -23,15 +30,60 @@ describe("compareSeries", () => {
     expect(new Set(picked.map((s) => s.pattern)).size).toBe(COMPARE_MAX);
   });
 
-  it("ignores the model's colorSlot: the pair that collided before now differs", () => {
-    // Claude Fable 5.2 (slot 2) and GPT-6.2 Sol (slot 10) both wrapped to --series-2.
-    const selection = ["anthropic/claude-fable-5.2", "openai/gpt-6.2-sol"];
-    const [a, b] = selection.map((_, i) => compareSeries(i));
-    expect(a?.color).not.toBe(b?.color);
-  });
-
   it("rejects positions outside the selection", () => {
     expect(() => compareSeries(-1)).toThrow(RangeError);
     expect(() => compareSeries(COMPARE_MAX)).toThrow(RangeError);
+  });
+});
+
+describe("assignCompareSeries", () => {
+  // Claude Fable 5.2 (slot 2) and GPT-6.2 Sol (slot 10): the per-model palette wraps them to
+  // the same colour, which is the bug this replaces on the compare page.
+  const fable = { id: "anthropic/claude-fable-5.2", colorSlot: 2 };
+  const sol = { id: "openai/gpt-6.2-sol", colorSlot: 10 };
+  const neon = { id: "google/gemini-4-neon", colorSlot: 5 };
+  const mistral = { id: "mistralai/mistral-large-4-0", colorSlot: 11 };
+
+  it("gives models whose colorSlots collide different colours", () => {
+    expect(seriesColor(fable.colorSlot)).toBe(seriesColor(sol.colorSlot));
+    const style = assignCompareSeries([sol.id, fable.id]);
+    expect(style.get(sol.id)?.color).toBe("var(--compare-1)");
+    expect(style.get(fable.id)?.color).toBe("var(--compare-2)");
+  });
+
+  it("follows the selection order, not the model", () => {
+    const four = [sol, fable, neon, mistral].map((m) => m.id);
+    const style = assignCompareSeries(four);
+    expect(four.map((id) => style.get(id))).toEqual(COMPARE_SERIES);
+
+    const reordered = assignCompareSeries([mistral.id, sol.id]);
+    expect(reordered.get(mistral.id)).toEqual(compareSeries(0));
+    expect(reordered.get(sol.id)).toEqual(compareSeries(1));
+  });
+
+  it("moves later models up when an earlier one is removed", () => {
+    const style = assignCompareSeries([sol.id, neon.id, mistral.id]);
+    expect(style.get(neon.id)).toEqual(compareSeries(1));
+    expect(style.get(mistral.id)).toEqual(compareSeries(2));
+  });
+
+  it("does not let a repeated id take a slot", () => {
+    const style = assignCompareSeries([sol.id, sol.id, fable.id]);
+    expect(style.size).toBe(2);
+    expect(style.get(sol.id)).toEqual(compareSeries(0));
+    expect(style.get(fable.id)).toEqual(compareSeries(1));
+  });
+
+  it("refuses more than COMPARE_MAX models", () => {
+    expect(() => assignCompareSeries(["a", "b", "c", "d", "e"])).toThrow(RangeError);
+  });
+});
+
+describe("comparePatternId", () => {
+  it("has no overlay for solid and a distinct id for each other pattern", () => {
+    expect(comparePatternId("solid")).toBeUndefined();
+    const ids = COMPARE_SERIES.slice(1).map((s) => comparePatternId(s.pattern));
+    expect(new Set(ids).size).toBe(COMPARE_MAX - 1);
+    expect(ids.every((id) => id?.startsWith("compare-pattern-"))).toBe(true);
   });
 });

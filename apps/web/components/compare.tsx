@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAnalytics } from "@/lib/analytics";
 import {
+  assignCompareSeries,
   COMPARE_MAX,
   type CompareSeries,
   comparePatternId,
-  compareSeries,
 } from "@/lib/compare-series";
 import { fmt } from "@/lib/format";
 import { getMessages, type Locale, localePath } from "@/lib/i18n";
@@ -45,8 +45,9 @@ export function Compare({ locale, versions }: { locale: Locale; versions: Versio
   useEffect(() => {
     const all = data?.rows ?? [];
     const ids = new Set(all.map((r) => r.id));
-    const fromUrl = (new URLSearchParams(window.location.search).get("m") ?? "")
-      .split(",")
+    const fromUrl = [
+      ...new Set((new URLSearchParams(window.location.search).get("m") ?? "").split(",")),
+    ]
       .filter((id) => ids.has(id))
       .slice(0, MAX);
     setPicked((p) => {
@@ -81,8 +82,12 @@ export function Compare({ locale, versions }: { locale: Locale; versions: Versio
   const base = selected[0];
   // Colour and pattern follow the position in the selection, never the model's colorSlot, so
   // the selected models can't share a colour (the per-model palette wraps after 8 models).
-  const style = new Map<string, CompareSeries>(selected.map((r, i) => [r.id, compareSeries(i)]));
-  const seriesOf = (r: ModelRow) => style.get(r.id) ?? compareSeries(0);
+  const style = assignCompareSeries(selected.map((r) => r.id));
+  const seriesOf = (r: ModelRow): CompareSeries => {
+    const s = style.get(r.id);
+    if (!s) throw new Error(`${r.id} is not in the compare selection`);
+    return s;
+  };
   const bar = (r: ModelRow) => {
     const s = seriesOf(r);
     return { color: s.color, pattern: comparePatternId(s.pattern) };

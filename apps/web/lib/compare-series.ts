@@ -8,7 +8,7 @@
 export const COMPARE_MAX = 4;
 
 /** "solid" draws no overlay; the others reference the SVG patterns in <ComparePatternDefs>. */
-export type ComparePattern = "solid" | "diagonal" | "dots" | "cross";
+export type ComparePattern = "solid" | "diagonal" | "dots" | "lines";
 
 export type CompareSeries = { color: string; pattern: ComparePattern };
 
@@ -17,7 +17,9 @@ export const COMPARE_SERIES: readonly CompareSeries[] = [
   { color: "var(--compare-1)", pattern: "solid" },
   { color: "var(--compare-2)", pattern: "diagonal" },
   { color: "var(--compare-3)", pattern: "dots" },
-  { color: "var(--compare-4)", pattern: "cross" },
+  // Pink and green are the closest pair for deutan readers, so they get the two patterns that
+  // differ most in shape (dots vs horizontal lines).
+  { color: "var(--compare-4)", pattern: "lines" },
 ];
 
 /** Style for the model at `index` (0-based) in the compare selection. */
@@ -27,6 +29,18 @@ export function compareSeries(index: number): CompareSeries {
     throw new RangeError(`compare selection index ${index} outside 0..${COMPARE_MAX - 1}`);
   }
   return s;
+}
+
+/**
+ * Styles for a selection, keyed by model id. Position decides the style; a repeated id keeps its
+ * first position and does not take a slot, so no two models share a colour or pattern.
+ */
+export function assignCompareSeries(ids: readonly string[]): Map<string, CompareSeries> {
+  const unique = [...new Set(ids)];
+  if (unique.length > COMPARE_MAX) {
+    throw new RangeError(`compare selection has ${unique.length} models, max ${COMPARE_MAX}`);
+  }
+  return new Map(unique.map((id, i) => [id, compareSeries(i)]));
 }
 
 /** Element id of a pattern overlay, or undefined for the solid series. */
