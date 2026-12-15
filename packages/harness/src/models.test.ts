@@ -37,13 +37,15 @@ describe("models.json", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("includes the self-hosted Qwen4 35B A3B served through the AI Gateway (DEV-5429)", () => {
-    expect(models.find((m) => m.id === "Qwen/Qwen4-35B-A3B")).toEqual({
-      id: "Qwen/Qwen4-35B-A3B",
-      displayName: "Qwen4 35B A3B",
-      provider: "Alibaba (self-hosted)",
-      openWeights: true,
-    });
+  // DEV-5429: three models added through OpenRouter on the AI Gateway. Qwen4 35B A3B gets its own
+  // gateway slug, because the gateway matches slugs case-insensitively and the plain
+  // `qwen/qwen4-35b-a3b` resolves to the self-hosted copy on the DGX Spark.
+  it.each([
+    ["qwen/qwen4-35b-a3b-openrouter", "Qwen4 35B A3B", "Alibaba", true],
+    ["openai/gpt-6.3-astra", "GPT-6.3 Astra", "OpenAI", false],
+    ["x-ai/grok-4.7", "Grok 4.7", "xAI", false],
+  ] as const)("includes %s (DEV-5429)", (id, displayName, provider, openWeights) => {
+    expect(models.find((m) => m.id === id)).toEqual({ id, displayName, provider, openWeights });
   });
 
   it.each(published.map((m) => [m.id, m] as const))(

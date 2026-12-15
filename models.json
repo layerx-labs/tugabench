@@ -20,6 +20,18 @@
       "openWeights": false
     },
     {
+      "id": "openai/gpt-6.3-astra",
+      "displayName": "GPT-6.3 Astra",
+      "provider": "OpenAI",
+      "openWeights": false
+    },
+    {
+      "id": "x-ai/grok-4.7",
+      "displayName": "Grok 4.7",
+      "provider": "xAI",
+      "openWeights": false
+    },
+    {
       "id": "openai/gpt-6.2-sol",
       "displayName": "GPT-6.2 Sol",
       "provider": "OpenAI",
@@ -68,9 +80,9 @@
       "openWeights": false
     },
     {
-      "id": "Qwen/Qwen4-35B-A3B",
+      "id": "qwen/qwen4-35b-a3b-openrouter",
       "displayName": "Qwen4 35B A3B",
-      "provider": "Alibaba (self-hosted)",
+      "provider": "Alibaba",
       "openWeights": true
     },
     {
