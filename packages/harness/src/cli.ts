@@ -51,8 +51,8 @@ Run options:
   --rpm <n>             Max requests per minute per API key (default 50, env TUGABENCH_RPM)
   --timeout <s>         Seconds before a request is abandoned and retried (default 300,
                         env TUGABENCH_TIMEOUT); raise it for slow self-hosted models
-  --stream              Stream the model's answers (not the judge's). Needed when a proxy
-                        cuts off requests that run long, e.g. Cloudflare after ~100 s
+  --stream              Stream answers (model and judge). Needed when a proxy cuts off
+                        requests that run long, e.g. Cloudflare after ~100-120 s
   --limit <n>           Max items per task (smoke tests)
   --mock                Offline fake model and judge (no API calls)
   --no-cache            Do not read or write .cache/
@@ -147,7 +147,7 @@ async function cmdRun(args: string[]) {
   );
   const judgeClient = judgeModel
     ? new CachedClient(
-        makeClient(values.mock, true, limiters, rpm, timeoutMs),
+        makeClient(values.mock, true, limiters, rpm, timeoutMs, values.stream),
         cacheDir,
         `judge:${ns}`,
       )
@@ -364,7 +364,7 @@ async function cmdFilter(args: string[]) {
   );
   const judgeClient = judgeModel
     ? new CachedClient(
-        makeClient(values.mock, true, limiters, rpm, timeoutMs),
+        makeClient(values.mock, true, limiters, rpm, timeoutMs, values.stream),
         cacheDir,
         `judge:${ns}`,
       )
