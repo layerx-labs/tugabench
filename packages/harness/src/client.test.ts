@@ -55,3 +55,105 @@ describe("OpenAICompatibleClient timeout", () => {
     await expect(client.complete(req)).resolves.toMatchObject({ text: "olá" });
   });
 });
+
+describe("OpenAICompatibleClient streaming", () => {
+  let server: Server;
+  let baseUrl: string;
+  /** What the next request is answered with: SSE pieces, written with a short pause between. */
+  let pieces: (string | Buffer)[] = [];
+  let lastBody: Record<string, unknown> = {};
+
+  const event = (data: unknown) => `data: ${JSON.stringify(data)}\n\n`;
+
+  beforeAll(async () => {
+    server = createServer((req, res) => {
+      let raw = "";
+      req.on("data", (c) => {
+        raw += c;
+      });
+      req.on("end", async () => {
+        lastBody = JSON.parse(raw);
+        res.setHeader("content-type", "text/event-stream");
+        for (const p of pieces) {
+          res.write(p);
+          await new Promise((r) => setTimeout(r, 5));
+        }
+        res.end();
+      });
+    });
+    await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+    baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  });
+
+  afterAll(() => new Promise<void>((r) => server.close(() => r())));
+
+  const req = { model: "m", messages: [], temperature: 0, maxTokens: 10 };
+  const client = () =>
+    new OpenAICompatibleClient({ baseUrl, apiKey: "k", maxRetries: 0, stream: true });
+
+  it("asks for a stream with usage, and puts the answer back together", async () => {
+    const usage = {
+      prompt_tokens: 12,
+      completion_tokens: 40,
+      cost: 0.5,
+      completion_tokens_details: { reasoning_tokens: 30 },
+    };
+    const all = [
+      ": keep-alive comment\n\n",
+      event({ choices: [{ delta: { role: "assistant", reasoning_content: "hmm…" } }] }),
+      event({ choices: [{ delta: { content: "Olá, " } }] }),
+      event({ choices: [{ delta: { content: "Lisboa!" }, finish_reason: "stop" }] }),
+      event({ choices: [], usage }),
+      "data: [DONE]\n\n",
+    ].join("");
+    // Cut the stream at awkward places: inside an event, and between the two bytes of "á".
+    const bytes = Buffer.from(all);
+    const insideA = bytes.indexOf(Buffer.from("Olá")) + 3;
+    const cuts = [7, insideA, bytes.length - 20, bytes.length];
+    pieces = cuts.map((at, i) => bytes.subarray(i ? (cuts[i - 1] as number) : 0, at));
+
+    const res = await client().complete(req);
+    expect(lastBody).toMatchObject({ stream: true, stream_options: { include_usage: true } });
+    expect(res).toMatchObject({
+      text: "Olá, Lisboa!",
+      inputTokens: 12,
+      outputTokens: 40,
+      costUsd: 0.5,
+      finishReason: "stop",
+      reasoningTokens: 30,
+    });
+  });
+
+  it("returns an empty answer when the limit is hit while still thinking", async () => {
+    pieces = [
+      event({ choices: [{ delta: { reasoning_content: "a pensar…" } }] }),
+      event({ choices: [{ delta: {}, finish_reason: "length" }] }),
+      "data: [DONE]\n\n",
+    ];
+    await expect(client().complete(req)).resolves.toMatchObject({
+      text: "",
+      finishReason: "length",
+      costUsd: null,
+    });
+  });
+
+  it("fails on an error event in the stream", async () => {
+    pieces = [
+      event({ choices: [{ delta: { content: "Olá" } }] }),
+      event({ error: { message: "upstream went away" } }),
+    ];
+    await expect(client().complete(req)).rejects.toThrow(/upstream went away/);
+  });
+
+  it("fails when the stream ends without an answer", async () => {
+    pieces = [": keep-alive\n\n"];
+    await expect(client().complete(req)).rejects.toThrow(/no answer/);
+  });
+
+  it("does not stream unless asked", async () => {
+    pieces = [JSON.stringify({ choices: [{ message: { content: "olá" } }], usage: {} })];
+    const plain = new OpenAICompatibleClient({ baseUrl, apiKey: "k", maxRetries: 0 });
+    await expect(plain.complete(req)).resolves.toMatchObject({ text: "olá" });
+    expect(lastBody).not.toHaveProperty("stream");
+  });
+});

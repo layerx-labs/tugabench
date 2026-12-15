@@ -51,6 +51,8 @@ Run options:
   --rpm <n>             Max requests per minute per API key (default 50, env TUGABENCH_RPM)
   --timeout <s>         Seconds before a request is abandoned and retried (default 300,
                         env TUGABENCH_TIMEOUT); raise it for slow self-hosted models
+  --stream              Stream the model's answers (not the judge's). Needed when a proxy
+                        cuts off requests that run long, e.g. Cloudflare after ~100 s
   --limit <n>           Max items per task (smoke tests)
   --mock                Offline fake model and judge (no API calls)
   --no-cache            Do not read or write .cache/
@@ -76,6 +78,7 @@ function makeClient(
   limiters: Map<string, RateLimiter>,
   rpm: number,
   timeoutMs: number,
+  stream = false,
 ): ChatClient {
   if (mock) return new MockClient();
   const baseUrl = (judge && process.env.TUGABENCH_JUDGE_BASE_URL) || process.env.TUGABENCH_BASE_URL;
@@ -92,6 +95,7 @@ function makeClient(
     baseUrl,
     apiKey,
     timeoutMs,
+    stream,
     limiter: limiters.get(id) ?? null,
   });
 }
@@ -113,6 +117,7 @@ async function cmdRun(args: string[]) {
       rpm: { type: "string", default: process.env.TUGABENCH_RPM ?? "50" },
       timeout: { type: "string", default: process.env.TUGABENCH_TIMEOUT ?? `${DEFAULT_TIMEOUT_S}` },
       limit: { type: "string" },
+      stream: { type: "boolean", default: false },
       mock: { type: "boolean", default: false },
       "no-cache": { type: "boolean", default: false },
       out: { type: "string" },
@@ -136,7 +141,7 @@ async function cmdRun(args: string[]) {
   const rpm = Number(values.rpm);
   const timeoutMs = parseTimeoutMs(values.timeout);
   const modelClient = new CachedClient(
-    makeClient(values.mock, false, limiters, rpm, timeoutMs),
+    makeClient(values.mock, false, limiters, rpm, timeoutMs, values.stream),
     cacheDir,
     `model:${ns}`,
   );
@@ -323,6 +328,7 @@ async function cmdFilter(args: string[]) {
       concurrency: { type: "string", default: "8" },
       rpm: { type: "string", default: process.env.TUGABENCH_RPM ?? "50" },
       timeout: { type: "string", default: process.env.TUGABENCH_TIMEOUT ?? `${DEFAULT_TIMEOUT_S}` },
+      stream: { type: "boolean", default: false },
       mock: { type: "boolean", default: false },
     },
   });
@@ -352,7 +358,7 @@ async function cmdFilter(args: string[]) {
   const rpm = Number(values.rpm);
   const timeoutMs = parseTimeoutMs(values.timeout);
   const client = new CachedClient(
-    makeClient(values.mock, false, limiters, rpm, timeoutMs),
+    makeClient(values.mock, false, limiters, rpm, timeoutMs, values.stream),
     cacheDir,
     `model:${ns}`,
   );
