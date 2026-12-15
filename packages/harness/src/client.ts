@@ -99,6 +99,18 @@ export class RateLimiter {
 
 const RETRYABLE = new Set([408, 409, 425, 429, 500, 502, 503, 504]);
 
+/** Default per-request timeout. Slow self-hosted models that think at length may need more. */
+export const DEFAULT_TIMEOUT_S = 300;
+
+/** Parses a `--timeout` value (seconds, may be fractional) into milliseconds. */
+export function parseTimeoutMs(seconds: string): number {
+  const s = Number(seconds);
+  if (!seconds.trim() || !Number.isFinite(s) || s <= 0) {
+    throw new Error(`--timeout must be a positive number of seconds, got "${seconds}"`);
+  }
+  return Math.round(s * 1000);
+}
+
 /** Client for any OpenAI-compatible `/chat/completions` endpoint (LayerX AI Gateway, OpenRouter, …). */
 export class OpenAICompatibleClient implements ChatClient {
   readonly #baseUrl: string;
@@ -117,7 +129,7 @@ export class OpenAICompatibleClient implements ChatClient {
     this.#baseUrl = opts.baseUrl.replace(/\/+$/, "");
     this.#apiKey = opts.apiKey;
     this.#maxRetries = opts.maxRetries ?? 8;
-    this.#timeoutMs = opts.timeoutMs ?? 300_000;
+    this.#timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_S * 1000;
     this.#limiter = opts.limiter ?? null;
   }
 
