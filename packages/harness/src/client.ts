@@ -99,6 +99,23 @@ export class RateLimiter {
 
 const RETRYABLE = new Set([408, 409, 425, 429, 500, 502, 503, 504]);
 
+/** Default per-request timeout. Slow self-hosted models that think at length may need more. */
+export const DEFAULT_TIMEOUT_S = 300;
+
+/** Longest delay Node's timers accept; above it they fire at once (TimeoutOverflowWarning). */
+const MAX_TIMER_MS = 2_147_483_647;
+
+/** Parses a `--timeout` value (seconds, may be fractional) into milliseconds. */
+export function parseTimeoutMs(seconds: string): number {
+  const ms = Math.round(Number(seconds) * 1000);
+  if (!seconds.trim() || !Number.isFinite(ms) || ms < 1 || ms > MAX_TIMER_MS) {
+    throw new Error(
+      `--timeout must be a positive number of seconds up to ${Math.floor(MAX_TIMER_MS / 1000)}, got "${seconds}"`,
+    );
+  }
+  return ms;
+}
+
 /** Client for any OpenAI-compatible `/chat/completions` endpoint (LayerX AI Gateway, OpenRouter, …). */
 export class OpenAICompatibleClient implements ChatClient {
   readonly #baseUrl: string;
@@ -106,6 +123,7 @@ export class OpenAICompatibleClient implements ChatClient {
   readonly #maxRetries: number;
   readonly #timeoutMs: number;
   readonly #limiter: RateLimiter | null;
+  readonly #stream: boolean;
 
   constructor(opts: {
     baseUrl: string;
@@ -113,12 +131,19 @@ export class OpenAICompatibleClient implements ChatClient {
     maxRetries?: number;
     timeoutMs?: number;
     limiter?: RateLimiter | null;
+    /**
+     * Stream the response. Proxies such as Cloudflare drop a request that sends nothing for
+     * about 100–120 s, which a slow model that thinks at length easily exceeds; a stream keeps
+     * the connection busy. The result is the same as without streaming.
+     */
+    stream?: boolean;
   }) {
     this.#baseUrl = opts.baseUrl.replace(/\/+$/, "");
     this.#apiKey = opts.apiKey;
     this.#maxRetries = opts.maxRetries ?? 8;
-    this.#timeoutMs = opts.timeoutMs ?? 300_000;
+    this.#timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_S * 1000;
     this.#limiter = opts.limiter ?? null;
+    this.#stream = opts.stream ?? false;
   }
 
   async complete(req: CompletionRequest): Promise<CompletionResponse> {
@@ -158,6 +183,7 @@ export class OpenAICompatibleClient implements ChatClient {
         messages: req.messages,
         temperature: req.temperature,
         max_tokens: req.maxTokens,
+        ...(this.#stream ? { stream: true, stream_options: { include_usage: true } } : {}),
       }),
       signal: AbortSignal.timeout(this.#timeoutMs),
     });
@@ -165,7 +191,12 @@ export class OpenAICompatibleClient implements ChatClient {
       const ra = Number(res.headers.get("retry-after"));
       throw new HttpError(res.status, await res.text(), Number.isFinite(ra) && ra > 0 ? ra : null);
     }
-    const body = parseLenientJson(await res.text()) as ChatCompletionBody;
+    // An endpoint may ignore `stream: true` and answer with plain JSON, so go by content type.
+    const streamed =
+      this.#stream && /text\/event-stream/i.test(res.headers.get("content-type") ?? "");
+    const body = streamed
+      ? await readStream(res)
+      : (parseLenientJson(await res.text()) as ChatCompletionBody);
     const latencyMs = performance.now() - started;
     const choice = body.choices?.[0];
     const finishReason = choice?.finish_reason ?? null;
@@ -181,6 +212,63 @@ export class OpenAICompatibleClient implements ChatClient {
       reasoningTokens: body.usage?.completion_tokens_details?.reasoning_tokens ?? 0,
     };
   }
+}
+
+type StreamEvent = {
+  choices?: { delta?: { content?: string | null }; finish_reason?: string | null }[];
+  usage?: ChatCompletionBody["usage"];
+  error?: { message?: string };
+};
+
+/**
+ * Reads a `/chat/completions` server-sent event stream and returns it in the shape of a
+ * non-streamed response. Only `content` counts as the answer; `reasoning_content` is thinking.
+ */
+async function readStream(res: Response): Promise<ChatCompletionBody> {
+  if (!res.body) throw new Error("Stream has no body");
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let content: string | null = null;
+  let finishReason: string | null = null;
+  let usage: ChatCompletionBody["usage"];
+  let done = false;
+
+  const handle = (line: string) => {
+    if (!line.startsWith("data:")) return; // comments (keep-alives), event names, blank lines
+    const data = line.slice(5).trim();
+    if (data === "[DONE]") {
+      done = true;
+      return;
+    }
+    const ev = parseLenientJson(data) as StreamEvent;
+    if (ev.error) throw new Error(`Stream error: ${ev.error.message ?? JSON.stringify(ev.error)}`);
+    if (ev.usage) usage = ev.usage;
+    const choice = ev.choices?.[0];
+    if (typeof choice?.delta?.content === "string")
+      content = (content ?? "") + choice.delta.content;
+    if (choice?.finish_reason) finishReason = choice.finish_reason;
+  };
+
+  for await (const chunk of res.body) {
+    buffer += decoder.decode(chunk, { stream: true });
+    let nl = buffer.indexOf("\n");
+    while (nl >= 0) {
+      handle(buffer.slice(0, nl).replace(/\r$/, ""));
+      buffer = buffer.slice(nl + 1);
+      nl = buffer.indexOf("\n");
+    }
+    if (done) break;
+  }
+  buffer += decoder.decode();
+  if (buffer) handle(buffer.replace(/\r$/, ""));
+
+  // Every complete answer ends with a finish_reason. Without one the stream was cut short, and
+  // returning the partial text would score it and cache it for every later run, so fail (and retry).
+  if (finishReason === null) throw new Error("Stream ended before the answer finished");
+  return {
+    choices: [{ message: { content }, finish_reason: finishReason }],
+    usage,
+  };
 }
 
 /**
