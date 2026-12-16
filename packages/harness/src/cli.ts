@@ -4,7 +4,14 @@ import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { type ModelEntry, ModelRegistry, RunResult, type Split } from "@tugabench/core";
 import { CachedClient } from "./cache.ts";
-import { type ChatClient, MockClient, OpenAICompatibleClient, RateLimiter } from "./client.ts";
+import {
+  type ChatClient,
+  DEFAULT_TIMEOUT_S,
+  MockClient,
+  OpenAICompatibleClient,
+  parseTimeoutMs,
+  RateLimiter,
+} from "./client.ts";
 import { DatasetError, loadTasks, readJsonl } from "./datasets.ts";
 import { filterRows } from "./filter.ts";
 import {
@@ -42,6 +49,10 @@ Run options:
   --temperature <t>     Sampling temperature (default 0.7)
   --concurrency <n>     Parallel items (default 8)
   --rpm <n>             Max requests per minute per API key (default 50, env TUGABENCH_RPM)
+  --timeout <s>         Seconds before a request is abandoned and retried (default 300,
+                        env TUGABENCH_TIMEOUT); raise it for slow self-hosted models
+  --stream              Stream answers (model and judge). Needed when a proxy cuts off
+                        requests that run long, e.g. Cloudflare after ~100-120 s
   --limit <n>           Max items per task (smoke tests)
   --mock                Offline fake model and judge (no API calls)
   --no-cache            Do not read or write .cache/
@@ -66,6 +77,8 @@ function makeClient(
   judge: boolean,
   limiters: Map<string, RateLimiter>,
   rpm: number,
+  timeoutMs: number,
+  stream = false,
 ): ChatClient {
   if (mock) return new MockClient();
   const baseUrl = (judge && process.env.TUGABENCH_JUDGE_BASE_URL) || process.env.TUGABENCH_BASE_URL;
@@ -78,7 +91,13 @@ function makeClient(
   // Rate limits are per key, so model and judge share a limiter when they share a key.
   const id = `${baseUrl}|${apiKey}`;
   if (!limiters.has(id)) limiters.set(id, new RateLimiter(rpm));
-  return new OpenAICompatibleClient({ baseUrl, apiKey, limiter: limiters.get(id) ?? null });
+  return new OpenAICompatibleClient({
+    baseUrl,
+    apiKey,
+    timeoutMs,
+    stream,
+    limiter: limiters.get(id) ?? null,
+  });
 }
 
 const slug = (s: string) => s.replace(/[^a-zA-Z0-9.-]+/g, "_");
@@ -96,7 +115,9 @@ async function cmdRun(args: string[]) {
       temperature: { type: "string", default: "0.7" },
       concurrency: { type: "string", default: "8" },
       rpm: { type: "string", default: process.env.TUGABENCH_RPM ?? "50" },
+      timeout: { type: "string", default: process.env.TUGABENCH_TIMEOUT ?? `${DEFAULT_TIMEOUT_S}` },
       limit: { type: "string" },
+      stream: { type: "boolean", default: false },
       mock: { type: "boolean", default: false },
       "no-cache": { type: "boolean", default: false },
       out: { type: "string" },
@@ -118,13 +139,18 @@ async function cmdRun(args: string[]) {
   const ns = values.mock ? "mock" : (process.env.TUGABENCH_BASE_URL ?? "");
   const limiters = new Map<string, RateLimiter>();
   const rpm = Number(values.rpm);
+  const timeoutMs = parseTimeoutMs(values.timeout);
   const modelClient = new CachedClient(
-    makeClient(values.mock, false, limiters, rpm),
+    makeClient(values.mock, false, limiters, rpm, timeoutMs, values.stream),
     cacheDir,
     `model:${ns}`,
   );
   const judgeClient = judgeModel
-    ? new CachedClient(makeClient(values.mock, true, limiters, rpm), cacheDir, `judge:${ns}`)
+    ? new CachedClient(
+        makeClient(values.mock, true, limiters, rpm, timeoutMs, values.stream),
+        cacheDir,
+        `judge:${ns}`,
+      )
     : null;
 
   for (const model of runModels) {
@@ -301,6 +327,8 @@ async function cmdFilter(args: string[]) {
       temperature: { type: "string", default: "0.7" },
       concurrency: { type: "string", default: "8" },
       rpm: { type: "string", default: process.env.TUGABENCH_RPM ?? "50" },
+      timeout: { type: "string", default: process.env.TUGABENCH_TIMEOUT ?? `${DEFAULT_TIMEOUT_S}` },
+      stream: { type: "boolean", default: false },
       mock: { type: "boolean", default: false },
     },
   });
@@ -328,13 +356,18 @@ async function cmdFilter(args: string[]) {
   const ns = values.mock ? "mock" : (process.env.TUGABENCH_BASE_URL ?? "");
   const limiters = new Map<string, RateLimiter>();
   const rpm = Number(values.rpm);
+  const timeoutMs = parseTimeoutMs(values.timeout);
   const client = new CachedClient(
-    makeClient(values.mock, false, limiters, rpm),
+    makeClient(values.mock, false, limiters, rpm, timeoutMs, values.stream),
     cacheDir,
     `model:${ns}`,
   );
   const judgeClient = judgeModel
-    ? new CachedClient(makeClient(values.mock, true, limiters, rpm), cacheDir, `judge:${ns}`)
+    ? new CachedClient(
+        makeClient(values.mock, true, limiters, rpm, timeoutMs, values.stream),
+        cacheDir,
+        `judge:${ns}`,
+      )
     : null;
 
   const runs: RunResult[] = [];
