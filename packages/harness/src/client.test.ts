@@ -10,7 +10,8 @@ describe("parseTimeoutMs", () => {
     expect(parseTimeoutMs(String(DEFAULT_TIMEOUT_S))).toBe(300_000);
   });
 
-  it.each(["", " ", "0", "-5", "abc", "Infinity"])("rejects %j", (v) => {
+  // 0.0001 s rounds to 0 ms, and 3,000,000 s overflows Node's timer: both would abort at once.
+  it.each(["", " ", "0", "-5", "abc", "Infinity", "0.0001", "3000000"])("rejects %j", (v) => {
     expect(() => parseTimeoutMs(v)).toThrow(/--timeout must be a positive number of seconds/);
   });
 });
@@ -62,6 +63,7 @@ describe("OpenAICompatibleClient streaming", () => {
   /** What the next request is answered with: SSE pieces, written with a short pause between. */
   let pieces: (string | Buffer)[] = [];
   let lastBody: Record<string, unknown> = {};
+  let contentType = "text/event-stream";
 
   const event = (data: unknown) => `data: ${JSON.stringify(data)}\n\n`;
 
@@ -73,7 +75,7 @@ describe("OpenAICompatibleClient streaming", () => {
       });
       req.on("end", async () => {
         lastBody = JSON.parse(raw);
-        res.setHeader("content-type", "text/event-stream");
+        res.setHeader("content-type", contentType);
         for (const p of pieces) {
           res.write(p);
           await new Promise((r) => setTimeout(r, 5));
@@ -147,7 +149,31 @@ describe("OpenAICompatibleClient streaming", () => {
 
   it("fails when the stream ends without an answer", async () => {
     pieces = [": keep-alive\n\n"];
-    await expect(client().complete(req)).rejects.toThrow(/no answer/);
+    await expect(client().complete(req)).rejects.toThrow(/ended before the answer finished/);
+  });
+
+  it("fails when the stream is cut off mid-answer, so half an answer is never cached", async () => {
+    pieces = [event({ choices: [{ delta: { content: "Lisboa é a capital de" } }] })];
+    await expect(client().complete(req)).rejects.toThrow(/ended before the answer finished/);
+  });
+
+  it("reads a plain JSON answer when the endpoint does not stream", async () => {
+    contentType = "application/json";
+    try {
+      pieces = [
+        JSON.stringify({
+          choices: [{ message: { content: "olá" }, finish_reason: "stop" }],
+          usage: { prompt_tokens: 3, completion_tokens: 1 },
+        }),
+      ];
+      await expect(client().complete(req)).resolves.toMatchObject({
+        text: "olá",
+        inputTokens: 3,
+        finishReason: "stop",
+      });
+    } finally {
+      contentType = "text/event-stream";
+    }
   });
 
   it("does not stream unless asked", async () => {

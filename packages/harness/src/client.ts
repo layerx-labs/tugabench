@@ -102,13 +102,18 @@ const RETRYABLE = new Set([408, 409, 425, 429, 500, 502, 503, 504]);
 /** Default per-request timeout. Slow self-hosted models that think at length may need more. */
 export const DEFAULT_TIMEOUT_S = 300;
 
+/** Longest delay Node's timers accept; above it they fire at once (TimeoutOverflowWarning). */
+const MAX_TIMER_MS = 2_147_483_647;
+
 /** Parses a `--timeout` value (seconds, may be fractional) into milliseconds. */
 export function parseTimeoutMs(seconds: string): number {
-  const s = Number(seconds);
-  if (!seconds.trim() || !Number.isFinite(s) || s <= 0) {
-    throw new Error(`--timeout must be a positive number of seconds, got "${seconds}"`);
+  const ms = Math.round(Number(seconds) * 1000);
+  if (!seconds.trim() || !Number.isFinite(ms) || ms < 1 || ms > MAX_TIMER_MS) {
+    throw new Error(
+      `--timeout must be a positive number of seconds up to ${Math.floor(MAX_TIMER_MS / 1000)}, got "${seconds}"`,
+    );
   }
-  return Math.round(s * 1000);
+  return ms;
 }
 
 /** Client for any OpenAI-compatible `/chat/completions` endpoint (LayerX AI Gateway, OpenRouter, …). */
@@ -186,7 +191,10 @@ export class OpenAICompatibleClient implements ChatClient {
       const ra = Number(res.headers.get("retry-after"));
       throw new HttpError(res.status, await res.text(), Number.isFinite(ra) && ra > 0 ? ra : null);
     }
-    const body = this.#stream
+    // An endpoint may ignore `stream: true` and answer with plain JSON, so go by content type.
+    const streamed =
+      this.#stream && /text\/event-stream/i.test(res.headers.get("content-type") ?? "");
+    const body = streamed
       ? await readStream(res)
       : (parseLenientJson(await res.text()) as ChatCompletionBody);
     const latencyMs = performance.now() - started;
@@ -254,7 +262,9 @@ async function readStream(res: Response): Promise<ChatCompletionBody> {
   buffer += decoder.decode();
   if (buffer) handle(buffer.replace(/\r$/, ""));
 
-  if (content === null && finishReason === null) throw new Error("Stream ended with no answer");
+  // Every complete answer ends with a finish_reason. Without one the stream was cut short, and
+  // returning the partial text would score it and cache it for every later run, so fail (and retry).
+  if (finishReason === null) throw new Error("Stream ended before the answer finished");
   return {
     choices: [{ message: { content }, finish_reason: finishReason }],
     usage,
