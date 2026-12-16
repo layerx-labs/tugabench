@@ -47,3 +47,21 @@ export function assignCompareSeries(ids: readonly string[]): Map<string, Compare
 export function comparePatternId(pattern: ComparePattern): string | undefined {
   return pattern === "solid" ? undefined : `compare-pattern-${pattern}`;
 }
+
+/** AMALIA, the Portuguese model, is always in the default comparison when it has a result. */
+export const FEATURED_COMPARE_MODEL = "layerx-labs/AMALIA-9B-0626-DPO-GGUF";
+
+/**
+ * Models the compare page starts with: the top three of the ranking plus the featured model. When
+ * the featured model is already in the top three, the fourth model takes its place; without a
+ * result for it, the top three alone.
+ */
+export function defaultCompareSelection(
+  rows: readonly { id: string }[],
+  featured: string = FEATURED_COMPARE_MODEL,
+): string[] {
+  const ids = rows.map((r) => r.id);
+  if (!ids.includes(featured)) return ids.slice(0, 3);
+  const top = ids.filter((id) => id !== featured).slice(0, COMPARE_MAX - 1);
+  return ids.filter((id) => id === featured || top.includes(id));
+}

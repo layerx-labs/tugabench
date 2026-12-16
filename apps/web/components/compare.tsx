@@ -8,6 +8,7 @@ import {
   COMPARE_MAX,
   type CompareSeries,
   comparePatternId,
+  defaultCompareSelection,
 } from "@/lib/compare-series";
 import { fmt } from "@/lib/format";
 import { getMessages, type Locale, localePath } from "@/lib/i18n";
@@ -39,7 +40,7 @@ export function Compare({ locale, versions }: { locale: Locale; versions: Versio
   const [data, setVersion] = useVersion(versions);
   const rows = data?.rows ?? [];
   const track = useAnalytics();
-  const [picked, setPicked] = useState<string[]>(() => rows.slice(0, 3).map((r) => r.id));
+  const [picked, setPicked] = useState<string[]>(() => defaultCompareSelection(rows));
 
   // Keep the selection valid when the version changes; read ?m= once on mount.
   useEffect(() => {
@@ -53,7 +54,7 @@ export function Compare({ locale, versions }: { locale: Locale; versions: Versio
     setPicked((p) => {
       if (fromUrl.length >= MIN) return fromUrl;
       const kept = p.filter((id) => ids.has(id));
-      return kept.length >= MIN ? kept : all.slice(0, 3).map((r) => r.id);
+      return kept.length >= MIN ? kept : defaultCompareSelection(all);
     });
   }, [data]);
 

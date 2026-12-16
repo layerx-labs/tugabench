@@ -6,6 +6,8 @@ import {
   COMPARE_SERIES,
   comparePatternId,
   compareSeries,
+  defaultCompareSelection,
+  FEATURED_COMPARE_MODEL,
 } from "./compare-series.ts";
 import { seriesColor } from "./format.ts";
 
@@ -85,5 +87,37 @@ describe("comparePatternId", () => {
     const ids = COMPARE_SERIES.slice(1).map((s) => comparePatternId(s.pattern));
     expect(new Set(ids).size).toBe(COMPARE_MAX - 1);
     expect(ids.every((id) => id?.startsWith("compare-pattern-"))).toBe(true);
+  });
+});
+
+describe("defaultCompareSelection", () => {
+  const rows = (...ids: string[]) => ids.map((id) => ({ id }));
+  const A = FEATURED_COMPARE_MODEL;
+
+  it("is the AMALIA model, the Portuguese one", () => {
+    expect(A).toBe("layerx-labs/AMALIA-9B-0626-DPO-GGUF");
+  });
+
+  it("picks the top three plus the featured model", () => {
+    expect(defaultCompareSelection(rows("a", "b", "c", "d", "e", A, "f"))).toEqual([
+      "a",
+      "b",
+      "c",
+      A,
+    ]);
+  });
+
+  it("fills with the next model when the featured one is already in the top three", () => {
+    expect(defaultCompareSelection(rows("a", A, "b", "c", "d"))).toEqual(["a", A, "b", "c"]);
+  });
+
+  it("falls back to the top three when the featured model has no result", () => {
+    expect(defaultCompareSelection(rows("a", "b", "c", "d"))).toEqual(["a", "b", "c"]);
+  });
+
+  it("never picks more than COMPARE_MAX or more models than there are", () => {
+    expect(defaultCompareSelection(rows("a", A))).toEqual(["a", A]);
+    expect(defaultCompareSelection(rows())).toEqual([]);
+    expect(defaultCompareSelection(rows("a", "b", "c", "d", "e", A)).length).toBe(COMPARE_MAX);
   });
 });
